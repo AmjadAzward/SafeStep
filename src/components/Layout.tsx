@@ -188,9 +188,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <strong className="font-semibold text-ink-muted">SafeStep</strong> · Competition prototype. {t.disclaimer}.
           </p>
           <div className="flex items-center gap-3">
-            <span className="font-mono text-[11px]">
-              {mode === 'supabase' ? 'Connected to Supabase' : 'Local Demo Storage'}
-            </span>
             {mode === 'demo' && (
               <button
                 type="button"
@@ -198,7 +195,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 text-[11px] font-semibold text-ink-muted hover:border-line-strong hover:text-ink"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                <span>{resetDone ? 'Demo reset' : 'Reset demo data'}</span>
+                <span>{resetDone ? 'Data reset' : 'Reset data'}</span>
               </button>
             )}
           </div>
