@@ -85,7 +85,7 @@ export function SmsLogPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
-      <header className="hero-surface relative overflow-hidden rounded-[28px] p-6 text-white shadow-[var(--shadow-hero)] sm:p-7">
+      <header className="hero-surface relative overflow-hidden rounded-[24px] p-5 text-white shadow-[var(--shadow-hero)] sm:rounded-[28px] sm:p-7">
         <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
@@ -114,8 +114,12 @@ export function SmsLogPage() {
       </header>
 
       {decorated.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by language">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div
+            className="no-scrollbar -mx-3 flex flex-nowrap gap-1.5 overflow-x-auto px-3 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+            role="tablist"
+            aria-label="Filter by language"
+          >
             {(
               [
                 { key: 'all', label: 'All' },
@@ -130,7 +134,7 @@ export function SmsLogPage() {
                 role="tab"
                 aria-selected={langFilter === chip.key}
                 onClick={() => setLangFilter(chip.key)}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-all tabular-nums ${
+                className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
                   langFilter === chip.key
                     ? 'border-obsidian bg-obsidian text-white shadow-xs'
                     : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink'
@@ -227,7 +231,7 @@ export function SmsLogPage() {
                     </button>
                   </div>
                 </div>
-                <p className="rounded-2xl border border-line bg-canvas px-4 py-3 font-mono text-xs leading-relaxed text-ink">
+                <p className="break-words rounded-2xl border border-line bg-canvas px-3.5 py-3 font-mono text-xs leading-relaxed text-ink [overflow-wrap:anywhere] sm:px-4">
                   {entry.message}
                 </p>
               </article>

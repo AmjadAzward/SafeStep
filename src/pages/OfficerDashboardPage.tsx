@@ -218,21 +218,21 @@ export function OfficerDashboardPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-2.5">
             <button
               type="button"
               onClick={() => setShowAssistedReg(true)}
-              className="press-scale inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/18"
+              className="press-scale inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/18"
             >
-              <UserPlus className="h-4 w-4 text-teal-200" aria-hidden="true" />
+              <UserPlus className="h-4 w-4 shrink-0 text-teal-200" aria-hidden="true" />
               <span>Register household</span>
             </button>
             <button
               type="button"
               onClick={() => setShowCreateAlert(true)}
-              className="press-scale inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-extrabold text-obsidian shadow-sm hover:bg-teal-50"
+              className="press-scale inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-extrabold text-obsidian shadow-sm hover:bg-teal-50"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Create alert</span>
             </button>
           </div>
@@ -253,9 +253,9 @@ export function OfficerDashboardPage() {
         </div>
       )}
 
-      {/* Alert selector strip */}
+      {/* Alert selector strip — swipeable snap carousel on mobile */}
       {alerts.length > 0 ? (
-        <div className="flex gap-2.5 overflow-x-auto pb-1">
+        <div className="no-scrollbar -mx-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
           {alerts.map((al) => {
             const area = areaMap.get(al.area_id);
             const active = selectedAlert?.id === al.id;
@@ -264,7 +264,7 @@ export function OfficerDashboardPage() {
                 key={al.id}
                 type="button"
                 onClick={() => setSelectedAlertId(al.id)}
-                className={`press-scale flex min-w-[248px] shrink-0 flex-col gap-2 rounded-2xl border p-4 text-left transition-all ${
+                className={`press-scale flex w-[82vw] max-w-[268px] shrink-0 snap-start flex-col gap-2 rounded-2xl border p-4 text-left transition-all sm:w-auto sm:min-w-[248px] ${
                   active
                     ? 'border-obsidian bg-obsidian text-white shadow-[var(--shadow-card-hover)]'
                     : 'border-line bg-surface text-ink hover:border-line-strong hover:shadow-[var(--shadow-xs)]'
@@ -350,7 +350,7 @@ export function OfficerDashboardPage() {
               <button
                 type="button"
                 onClick={() => setShowCloseConfirm(true)}
-                className="press-scale inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface px-4.5 text-xs font-bold text-obsidian hover:bg-surface-subtle"
+                className="press-scale inline-flex min-h-[44px] w-full shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface px-4.5 text-xs font-bold text-obsidian hover:bg-surface-subtle sm:min-h-[42px] sm:w-auto"
               >
                 Close alert &amp; view summary
               </button>
@@ -554,9 +554,13 @@ export function OfficerDashboardPage() {
           )}
 
           {/* Filter bar + Ranked Household Queue */}
-          <section className="space-y-4 rounded-[28px] border border-line bg-surface p-4 shadow-[var(--shadow-card)] sm:p-6">
+          <section className="space-y-4 rounded-[24px] border border-line bg-surface p-3.5 shadow-[var(--shadow-card)] sm:rounded-[28px] sm:p-6">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-              <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter households">
+              <div
+                className="no-scrollbar -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+                role="tablist"
+                aria-label="Filter households"
+              >
                 {(
                   [
                     { key: 'all', label: 'All', count: summary.total },
@@ -572,7 +576,7 @@ export function OfficerDashboardPage() {
                     role="tab"
                     aria-selected={filter === chip.key}
                     onClick={() => setFilter(chip.key)}
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-all tabular-nums ${
+                    className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
                       filter === chip.key
                         ? 'border-obsidian bg-obsidian text-white shadow-xs'
                         : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
@@ -713,25 +717,25 @@ export function OfficerDashboardPage() {
                           </div>
                         </div>
 
-                        <div className="flex shrink-0 flex-wrap gap-2 pl-[60px] sm:pl-0">
+                        <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto">
                           <button
                             type="button"
                             onClick={() => setReplyModalItem(item)}
-                            className="press-scale inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-xs font-bold text-ink hover:border-brand hover:text-brand"
+                            className="press-scale inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-bold text-ink hover:border-brand hover:text-brand sm:min-h-[38px] sm:px-3.5"
                           >
-                            <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
+                            <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>Record reply</span>
                           </button>
                           <button
                             type="button"
                             onClick={() => void handleToggleFollowUp(item)}
-                            className={`press-scale inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors ${
+                            className={`press-scale inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors sm:min-h-[38px] sm:px-3.5 ${
                               item.response.followed_up
                                 ? 'border-safe-border bg-safe-soft text-safe'
                                 : 'border-line bg-surface-subtle text-ink-muted hover:text-ink'
                             }`}
                           >
-                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                            <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>{item.response.followed_up ? 'Done' : 'Follow up'}</span>
                           </button>
                         </div>
@@ -1207,7 +1211,7 @@ function AssistedRegistrationModal({
           </label>
           <input id="ar-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Jayawardena Household" className="input-modern h-11 w-full rounded-xl px-4 text-sm" />
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="ar-area" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
               Area
@@ -1229,7 +1233,7 @@ function AssistedRegistrationModal({
             </select>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="ar-phone" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
               Phone (optional)
@@ -1244,7 +1248,7 @@ function AssistedRegistrationModal({
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {[
             { id: 'ar-eld', label: 'Elderly', val: hasElderly, set: setHasElderly },
             { id: 'ar-inf', label: 'Infant', val: hasInfant, set: setHasInfant },

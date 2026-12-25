@@ -409,9 +409,9 @@ export function ResidentHomePage() {
 
       {/* Signature Alert Action Card */}
       {openAlert ? (
-        <section className="overflow-hidden rounded-[28px] border border-line bg-surface shadow-[var(--shadow-card)]">
+        <section className="overflow-hidden rounded-[24px] border border-line bg-surface shadow-[var(--shadow-card)] sm:rounded-[28px]">
           {/* Deep Ocean Command Alert Header */}
-          <div className="hero-surface relative overflow-hidden p-5 text-white sm:p-7">
+          <div className="hero-surface relative overflow-hidden p-4 text-white sm:p-7">
             <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
             <div
               className={`pointer-events-none absolute inset-x-0 top-0 h-1.5 ${
@@ -482,7 +482,7 @@ export function ResidentHomePage() {
           </div>
 
           {/* Light tactile action body */}
-          <div className="space-y-5 p-5 sm:p-7">
+          <div className="space-y-4 p-4 sm:space-y-5 sm:p-7">
             {language === 'en' && (
               <ul className="space-y-2.5 rounded-2xl border border-line bg-canvas p-4">
                 {getActionSteps(openAlert.hazard, openAlert.level, openAlert.safe_location).map(
@@ -583,7 +583,7 @@ export function ResidentHomePage() {
                   <p className="mt-0.5 text-xs text-ink-muted">{t.helpTypeSubtitle}</p>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-2.5">
                   {(
                     [
                       { key: 'medical', label: t.needMedical, icon: Ambulance, hint: '+20 pts' },
@@ -598,15 +598,17 @@ export function ResidentHomePage() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setSelectedNeedType(selected ? null : key)}
-                        className={`press-scale flex min-h-[78px] flex-col items-center justify-center gap-1 rounded-xl border-2 px-2 py-2.5 transition-all ${
+                        className={`press-scale flex min-h-[56px] w-full flex-row items-center justify-between gap-2 rounded-xl border-2 px-4 py-2.5 text-left transition-all sm:min-h-[78px] sm:flex-col sm:justify-center sm:gap-1 sm:px-2 sm:text-center ${
                           selected
                             ? 'border-danger bg-danger text-white shadow-sm'
                             : 'border-line bg-surface text-ink hover:border-danger-border'
                         }`}
                       >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                        <span className="text-center text-xs font-bold leading-tight">{label}</span>
-                        <span className={`font-mono text-[10px] font-semibold ${selected ? 'text-red-100' : 'text-ink-subtle'}`}>
+                        <div className="flex items-center gap-2.5 sm:flex-col sm:gap-1">
+                          <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                          <span className="text-sm font-bold leading-tight sm:text-xs">{label}</span>
+                        </div>
+                        <span className={`font-mono text-[10.5px] font-semibold sm:text-[10px] ${selected ? 'text-red-100' : 'text-ink-subtle'}`}>
                           {hint}
                         </span>
                       </button>

@@ -82,9 +82,9 @@ export function AuthPage() {
   };
 
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-1 items-stretch gap-6 py-1 lg:grid-cols-12 lg:gap-8 lg:py-6">
-      {/* Dramatic Deep Ocean Editorial Showcase */}
-      <section className="hero-surface relative flex flex-col justify-between overflow-hidden rounded-[28px] p-6 text-white shadow-[var(--shadow-hero)] sm:p-8 lg:col-span-6">
+    <div className="mx-auto grid max-w-5xl grid-cols-1 items-stretch gap-5 py-1 sm:gap-6 lg:grid-cols-12 lg:gap-8 lg:py-6">
+      {/* Dramatic Deep Ocean Editorial Showcase (appears below sign-in on mobile) */}
+      <section className="hero-surface relative order-2 flex flex-col justify-between overflow-hidden rounded-[24px] p-5 text-white shadow-[var(--shadow-hero)] sm:rounded-[28px] sm:p-8 lg:order-1 lg:col-span-6">
         <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div
           className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-400/20 blur-3xl"
@@ -161,25 +161,25 @@ export function AuthPage() {
         </div>
 
         {/* Bottom capability pills */}
-        <div className="relative mt-7 grid grid-cols-3 gap-2 border-t border-white/12 pt-5 text-[11.5px] font-semibold text-teal-50/90">
-          <div className="space-y-1">
-            <BellRing className="h-4 w-4 text-teal-300" aria-hidden="true" />
+        <div className="relative mt-6 grid grid-cols-1 gap-3 border-t border-white/12 pt-4 text-[12px] font-semibold text-teal-50/90 sm:mt-7 sm:grid-cols-3 sm:gap-2 sm:pt-5 sm:text-[11.5px]">
+          <div className="flex items-center gap-2.5 sm:block sm:space-y-1">
+            <BellRing className="h-4 w-4 shrink-0 text-teal-300" aria-hidden="true" />
             <p className="leading-snug">EN · සිංහල · தமிழ்</p>
           </div>
-          <div className="space-y-1">
-            <Users className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 sm:block sm:space-y-1">
+            <Users className="h-4 w-4 shrink-0 text-indigo-300" aria-hidden="true" />
             <p className="leading-snug">Private Buddy Check</p>
           </div>
-          <div className="space-y-1">
-            <ClipboardCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 sm:block sm:space-y-1">
+            <ClipboardCheck className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
             <p className="leading-snug">Offline Saved Reply</p>
           </div>
         </div>
       </section>
 
-      {/* Clean Elevated Auth Column */}
-      <section className="flex flex-col justify-center space-y-5 lg:col-span-6">
-        <div className="rounded-[28px] border border-line bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
+      {/* Clean Elevated Auth Column (first on mobile for immediate sign-in) */}
+      <section className="order-1 flex flex-col justify-center space-y-5 lg:order-2 lg:col-span-6">
+        <div className="rounded-[24px] border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:rounded-[28px] sm:p-8">
           <div className="mb-6">
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-obsidian">
               {tab === 'signin' ? 'Welcome back' : 'Create resident account'}

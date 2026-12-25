@@ -64,12 +64,21 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    overflow-x: hidden;
+    overflow-x: clip;
     background-image:
       radial-gradient(ellipse 65% 42% at 10% -4%, rgba(11, 107, 104, 0.09) 0%, transparent 65%),
       radial-gradient(ellipse 52% 38% at 92% 0%, rgba(4, 120, 87, 0.06) 0%, transparent 60%),
       radial-gradient(ellipse 40% 35% at 50% 100%, rgba(11, 31, 36, 0.035) 0%, transparent 65%);
     background-attachment: fixed;
+  }
+
+  /* Prevent iOS Safari zoom on input focus while staying crisp on desktop */
+  @media (max-width: 639px) {
+    input:not([type='checkbox']):not([type='radio']),
+    select,
+    textarea {
+      font-size: 16px;
+    }
   }
 
   h1,
@@ -99,6 +108,14 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Signature deep ocean command card surface */

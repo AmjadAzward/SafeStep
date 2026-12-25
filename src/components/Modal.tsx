@@ -35,9 +35,10 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`animate-modal-in max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] border border-line bg-surface p-5 shadow-[var(--shadow-elevated)] sm:rounded-[28px] sm:p-7 ${maxWidth}`}
+        className={`animate-modal-in max-h-[92dvh] w-full overflow-y-auto rounded-t-[28px] border border-line bg-surface px-4 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-[var(--shadow-elevated)] sm:rounded-[28px] sm:p-7 ${maxWidth}`}
       >
-        <div className="mb-5 flex items-start justify-between gap-3">
+        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line-strong sm:hidden" aria-hidden="true" />
+        <div className="mb-4 flex items-start justify-between gap-3 sm:mb-5">
           <div className="flex min-w-0 items-center gap-3">
             {icon}
             <div className="min-w-0">

@@ -60,16 +60,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh flex-col text-ink">
       <DisclaimerBanner />
 
-      <header className="sticky top-0 z-30 border-b border-line/80 bg-white/82 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
+      <header className="sticky top-0 z-30 border-b border-line/80 bg-white/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-1.5 px-3 sm:h-16 sm:gap-2 sm:px-4">
           <NavLink
             to={isOfficer ? '/officer' : '/'}
-            className="flex min-w-0 items-center gap-2.5 text-ink no-underline"
+            className="flex min-w-0 items-center gap-2 text-ink no-underline sm:gap-2.5"
           >
             <BrandMark size="sm" />
             <div className="min-w-0 leading-tight">
-              <div className="flex items-center gap-2">
-                <span className="font-display text-[18px] font-extrabold tracking-tight text-obsidian">
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="font-display truncate text-[16px] font-extrabold tracking-tight text-obsidian sm:text-[18px]">
                   SafeStep
                 </span>
                 {profile && (
@@ -156,7 +156,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage(opt.code)}
                   aria-label={opt.label}
                   aria-pressed={language === opt.code}
-                  className={`min-h-[30px] min-w-[30px] rounded-full px-2 text-xs font-bold transition-all ${
+                  className={`min-h-[30px] min-w-[28px] rounded-full px-1.5 text-[11px] font-bold transition-all sm:min-w-[32px] sm:px-2 sm:text-xs ${
                     language === opt.code
                       ? 'bg-surface text-obsidian shadow-xs'
                       : 'text-ink-subtle hover:text-ink'
@@ -172,9 +172,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => void signOut()}
                 aria-label={t.signOut}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-bold text-ink-muted transition-all hover:border-line-strong hover:bg-surface-subtle hover:text-ink"
+                className="inline-flex h-9 w-9 items-center justify-center gap-1.5 rounded-full border border-line bg-surface text-xs font-bold text-ink-muted transition-all hover:border-line-strong hover:bg-surface-subtle hover:text-ink sm:w-auto sm:px-3"
               >
-                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">{t.signOut}</span>
               </button>
             )}
@@ -182,7 +182,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:pt-8 md:pb-10">
+      <main
+        className={`mx-auto w-full max-w-6xl flex-1 px-3 pt-4 sm:px-4 sm:pt-7 md:pb-10 ${
+          profile ? 'pb-[calc(5.5rem+env(safe-area-inset-bottom))]' : 'pb-8'
+        }`}
+      >
         {children}
       </main>
 

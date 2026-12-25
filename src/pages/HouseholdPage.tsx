@@ -116,7 +116,7 @@ export function HouseholdPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       {/* Dark editorial header card */}
-      <header className="hero-surface relative overflow-hidden rounded-[28px] p-6 text-white shadow-[var(--shadow-hero)] sm:p-7">
+      <header className="hero-surface relative overflow-hidden rounded-[24px] p-5 text-white shadow-[var(--shadow-hero)] sm:rounded-[28px] sm:p-7">
         <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="relative flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1.5">
@@ -145,7 +145,7 @@ export function HouseholdPage() {
 
       <form
         onSubmit={handleSave}
-        className="space-y-7 rounded-[28px] border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-7"
+        className="space-y-6 rounded-[24px] border border-line bg-surface p-4 shadow-[var(--shadow-card)] sm:space-y-7 sm:rounded-[28px] sm:p-7"
       >
         {error && (
           <div role="alert" className="rounded-2xl border border-danger-border bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
