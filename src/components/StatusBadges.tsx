@@ -21,8 +21,8 @@ export function ResponseStatusBadge({
 }) {
   const { t } = useApp();
   const base = compact
-    ? 'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap'
-    : 'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold whitespace-nowrap';
+    ? 'inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap'
+    : 'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold whitespace-nowrap';
 
   if (status === 'need_help') {
     const needLabel =
@@ -74,15 +74,15 @@ export function HazardPill({
   const Icon = hazard === 'flood' ? Waves : Mountain;
   const levelClass = inverse
     ? level === 'high'
-      ? 'border-red-400/40 bg-red-500/20 text-red-100'
+      ? 'border-rose-400/35 bg-rose-500/20 text-rose-100'
       : level === 'medium'
-        ? 'border-amber-400/40 bg-amber-500/20 text-amber-100'
-        : 'border-teal-300/40 bg-teal-400/20 text-teal-100'
+        ? 'border-amber-400/35 bg-amber-500/20 text-amber-100'
+        : 'border-teal-300/35 bg-teal-400/20 text-teal-100'
     : level === 'high'
       ? 'border-danger-border bg-danger-soft text-danger'
       : level === 'medium'
         ? 'border-warn-border bg-warn-soft text-warn'
-        : 'border-brand-border bg-brand-soft text-brand';
+        : 'border-brand-border bg-brand-soft text-brand-hover';
 
   const levelWord =
     level === 'high' ? t.levelHigh : level === 'medium' ? t.levelMedium : t.levelLow;
@@ -90,9 +90,9 @@ export function HazardPill({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold tracking-wider uppercase ${levelClass}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-bold tracking-wide uppercase ${levelClass}`}
     >
-      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+      <Icon className="h-3 w-3" aria-hidden="true" />
       <span>
         {levelWord} · {hazardWord}
       </span>
@@ -105,42 +105,42 @@ export function SourceBadge({ source, status }: { source: ReportSource; status: 
 
   if (source === 'buddy') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10.5px] font-bold text-indigo-800 whitespace-nowrap">
+      <span className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10.5px] font-semibold text-indigo-700 whitespace-nowrap">
         <Users className="h-3 w-3" aria-hidden="true" />
-        Buddy report
+        Buddy
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-brand-border bg-brand-soft px-2 py-0.5 text-[10.5px] font-bold text-brand whitespace-nowrap">
+    <span className="inline-flex items-center gap-1 rounded-md border border-brand-border bg-brand-soft px-2 py-0.5 text-[10.5px] font-semibold text-brand-hover whitespace-nowrap">
       <PhoneCall className="h-3 w-3" aria-hidden="true" />
-      Officer entry
+      Officer
     </span>
   );
 }
 
 export function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const dim =
-    size === 'sm' ? 'h-8 w-8 rounded-xl' : size === 'lg' ? 'h-12 w-12 rounded-2xl' : 'h-10 w-10 rounded-xl';
-  const iconDim = size === 'sm' ? 'h-4.5 w-4.5' : size === 'lg' ? 'h-6.5 w-6.5' : 'h-5.5 w-5.5';
+    size === 'sm' ? 'h-8 w-8 rounded-lg' : size === 'lg' ? 'h-11 w-11 rounded-xl' : 'h-9 w-9 rounded-lg';
+  const iconDim = size === 'sm' ? 'h-4.5 w-4.5' : size === 'lg' ? 'h-6 w-6' : 'h-5 w-5';
   return (
     <div
-      className={`${dim} flex shrink-0 items-center justify-center bg-gradient-to-br from-[#0B1F24] via-[#0B5A58] to-[#0B6B68] text-white shadow-[0_6px_16px_-6px_rgba(11,107,104,0.6)] ring-1 ring-white/20`}
+      className={`${dim} flex shrink-0 items-center justify-center bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-sm ring-1 ring-black/5`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 24 24" className={iconDim} fill="none">
         <path
           d="M12 2.8L4.5 6.2v5.8c0 4.7 3.2 8.9 7.5 10 4.3-1.1 7.5-5.3 7.5-10V6.2L12 2.8z"
           fill="currentColor"
-          fillOpacity="0.16"
+          fillOpacity="0.18"
           stroke="currentColor"
-          strokeWidth="1.9"
+          strokeWidth="2"
           strokeLinejoin="round"
         />
         <path
           d="M8.7 12.2l2.3 2.3 4.5-4.8"
-          stroke="#6EE7B7"
+          stroke="#ffffff"
           strokeWidth="2.3"
           strokeLinecap="round"
           strokeLinejoin="round"

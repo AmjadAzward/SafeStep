@@ -4,11 +4,13 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  FileText,
   MapPin,
   Mountain,
   PhoneCall,
   Plus,
   Search,
+  Sparkles,
   UserPlus,
   Users,
   Waves,
@@ -31,6 +33,53 @@ import type {
 
 type FilterTab = 'all' | 'need_help' | 'none' | 'safe' | 'buddy';
 const INITIAL_VISIBLE = 50;
+
+const ALERT_TEMPLATES: Array<{
+  id: string;
+  title: string;
+  summary: string;
+  hazard: HazardType;
+  level: AlertLevel;
+  replyMinutes: number;
+  locationHint: string;
+}> = [
+  {
+    id: 'flood-high',
+    title: 'High Flood Evac',
+    summary: 'Immediate move to high ground',
+    hazard: 'flood',
+    level: 'high',
+    replyMinutes: 15,
+    locationHint: 'Central School Hall',
+  },
+  {
+    id: 'flood-med',
+    title: 'Flood Watch',
+    summary: 'Prepare essentials & stay ready',
+    hazard: 'flood',
+    level: 'medium',
+    replyMinutes: 30,
+    locationHint: 'Community Pavilion',
+  },
+  {
+    id: 'landslide-high',
+    title: 'Landslide Evac',
+    summary: 'Clear steep slopes immediately',
+    hazard: 'landslide',
+    level: 'high',
+    replyMinutes: 15,
+    locationHint: 'Town Ground Shelter',
+  },
+  {
+    id: 'rain-low',
+    title: 'Advisory Notice',
+    summary: 'Low-risk drainage monitoring',
+    hazard: 'flood',
+    level: 'low',
+    replyMinutes: 45,
+    locationHint: 'District Assembly Point',
+  },
+];
 
 export function OfficerDashboardPage() {
   const { profile, officerAreas, dataVersion, bumpData } = useApp();
@@ -172,14 +221,14 @@ export function OfficerDashboardPage() {
   if (loading) {
     return (
       <div className="space-y-4">
-        <div className="skeleton h-32 rounded-[28px]" />
+        <div className="skeleton h-16 rounded-2xl" />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="skeleton h-28 rounded-2xl" />
           <div className="skeleton h-28 rounded-2xl" />
           <div className="skeleton h-28 rounded-2xl" />
           <div className="skeleton h-28 rounded-2xl" />
         </div>
-        <div className="skeleton h-64 rounded-[28px]" />
+        <div className="skeleton h-80 rounded-2xl" />
       </div>
     );
   }
@@ -191,69 +240,58 @@ export function OfficerDashboardPage() {
 
   return (
     <div className="space-y-5">
-      {/* Dark Ocean Command Deck Header */}
-      <header className="hero-surface relative overflow-hidden rounded-[28px] p-5 text-white shadow-[var(--shadow-hero)] sm:p-7">
-        <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div
-          className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 rounded-full bg-teal-400/20 blur-3xl"
-          aria-hidden="true"
-        />
-
-        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-emerald-200 uppercase">
-                <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
-                Live Command
-              </span>
-              <span className="font-mono text-[11px] text-teal-200/85">
-                {officerAreas.length} assigned {officerAreas.length === 1 ? 'area' : 'areas'}
-              </span>
-            </div>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
-              Officer Dashboard
+      {/* Crisp Modern Page Header */}
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-obsidian sm:text-[28px]">
+              Command Dashboard
             </h1>
-            <p className="text-sm text-teal-50/80">
-              {officerAreas.map((a) => a.name).join(' · ') || 'No assigned areas'}
-            </p>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-safe-border bg-safe-soft px-2.5 py-0.5 text-[11px] font-bold text-safe">
+              <span className="live-dot h-1.5 w-1.5 rounded-full bg-safe" aria-hidden="true" />
+              Live
+            </span>
           </div>
+          <p className="text-sm text-ink-muted">
+            {officerAreas.map((a) => a.name).join(' · ') || 'No assigned areas'}
+          </p>
+        </div>
 
-          <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:gap-2.5">
-            <button
-              type="button"
-              onClick={() => setShowAssistedReg(true)}
-              className="press-scale inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/18"
-            >
-              <UserPlus className="h-4 w-4 shrink-0 text-teal-200" aria-hidden="true" />
-              <span>Register household</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowCreateAlert(true)}
-              className="press-scale inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-extrabold text-obsidian shadow-sm hover:bg-teal-50"
-            >
-              <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Create alert</span>
-            </button>
-          </div>
+        <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+          <button
+            type="button"
+            onClick={() => setShowAssistedReg(true)}
+            className="press-scale inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-[13px] font-bold text-ink shadow-[var(--shadow-xs)] hover:border-line-strong hover:bg-surface-subtle"
+          >
+            <UserPlus className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+            <span>Assisted register</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowCreateAlert(true)}
+            className="press-scale inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-obsidian px-4 text-[13px] font-bold text-white shadow-sm hover:bg-obsidian-soft"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Issue alert</span>
+          </button>
         </div>
       </header>
 
       {toast && (
-        <div role="status" className="animate-slide-up flex items-center gap-2 rounded-2xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-bold text-safe shadow-[var(--shadow-xs)]">
-          <CheckCircle2 className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+        <div role="status" className="animate-slide-up flex items-center gap-2 rounded-xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-semibold text-safe">
+          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{toast}</span>
         </div>
       )}
 
       {error && (
-        <div role="alert" className="flex items-start gap-2 rounded-2xl border border-danger-border bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
+        <div role="alert" className="flex items-start gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
 
-      {/* Alert selector strip — swipeable snap carousel on mobile */}
+      {/* Alert Switcher Tabs */}
       {alerts.length > 0 ? (
         <div className="no-scrollbar -mx-3 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
           {alerts.map((al) => {
@@ -264,10 +302,10 @@ export function OfficerDashboardPage() {
                 key={al.id}
                 type="button"
                 onClick={() => setSelectedAlertId(al.id)}
-                className={`press-scale flex w-[82vw] max-w-[268px] shrink-0 snap-start flex-col gap-2 rounded-2xl border p-4 text-left transition-all sm:w-auto sm:min-w-[248px] ${
+                className={`press-scale flex w-[80vw] max-w-[268px] shrink-0 snap-start flex-col gap-2 rounded-2xl border p-3.5 text-left transition-all sm:w-auto sm:min-w-[244px] ${
                   active
-                    ? 'border-obsidian bg-obsidian text-white shadow-[var(--shadow-card-hover)]'
-                    : 'border-line bg-surface text-ink hover:border-line-strong hover:shadow-[var(--shadow-xs)]'
+                    ? 'border-obsidian bg-obsidian text-white shadow-sm'
+                    : 'border-line bg-surface text-ink hover:border-line-strong'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -276,7 +314,7 @@ export function OfficerDashboardPage() {
                     className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                       al.status === 'open'
                         ? active
-                          ? 'bg-red-500/25 text-red-100'
+                          ? 'bg-rose-500/25 text-rose-100'
                           : 'bg-danger-soft text-danger'
                         : active
                           ? 'bg-white/15 text-slate-200'
@@ -286,11 +324,11 @@ export function OfficerDashboardPage() {
                     {al.status}
                   </span>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className={`font-display truncate text-sm font-extrabold ${active ? 'text-white' : 'text-obsidian'}`}>
                     {area?.name ?? 'Assigned area'}
                   </p>
-                  <p className={`truncate text-xs ${active ? 'text-teal-100/80' : 'text-ink-subtle'}`}>
+                  <p className={`truncate text-xs ${active ? 'text-slate-300' : 'text-ink-subtle'}`}>
                     {al.safe_location}
                   </p>
                 </div>
@@ -299,253 +337,203 @@ export function OfficerDashboardPage() {
           })}
         </div>
       ) : (
-        <div className="rounded-[28px] border border-line bg-surface p-10 text-center shadow-[var(--shadow-xs)]">
-          <p className="font-display text-lg font-extrabold text-obsidian">No alerts yet</p>
+        <div className="panel-lg p-10 text-center">
+          <p className="font-display text-lg font-extrabold text-obsidian">No alerts issued yet</p>
           <p className="mt-1 text-sm text-ink-muted">
-            Create an alert to dispatch response rows and localized SMS previews atomically.
+            Use one of the alert templates to dispatch response rows and SMS previews atomically.
           </p>
+          <button
+            type="button"
+            onClick={() => setShowCreateAlert(true)}
+            className="press-scale mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-obsidian px-4 text-sm font-bold text-white hover:bg-obsidian-soft"
+          >
+            <Plus className="h-4 w-4" />
+            <span>Issue first alert</span>
+          </button>
         </div>
       )}
 
       {selectedAlert && summary && (
         <>
-          {/* Selected Alert Detail & Close action */}
-          <section className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface p-5 shadow-[var(--shadow-xs)] sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <HazardPill hazard={selectedAlert.hazard} level={selectedAlert.level} />
-                <span className="font-display text-base font-extrabold text-obsidian">
-                  {areaMap.get(selectedAlert.area_id)?.name}
+          {/* Modern Bento KPI Strip */}
+          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <button
+              type="button"
+              onClick={() => setFilter(filter === 'need_help' ? 'all' : 'need_help')}
+              className={`panel panel-interactive press-scale p-4 text-left ${
+                filter === 'need_help' ? 'ring-2 ring-danger border-danger' : ''
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                  Need help
                 </span>
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider ${
-                    selectedAlert.status === 'open'
-                      ? 'border-danger-border bg-danger-soft text-danger'
-                      : 'border-line bg-surface-subtle text-ink-muted'
-                  }`}
-                >
-                  {selectedAlert.status === 'open' ? 'Open alert' : 'Closed alert'}
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-danger-soft text-danger">
+                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-muted">
-                <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+              <p className="font-display mt-2 text-3xl font-extrabold text-obsidian tabular-nums sm:text-4xl">
+                {summary.needHelpCount}
+              </p>
+              <p className="mt-1 text-xs font-medium text-danger tabular-nums">
+                {needPct}% of area
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFilter(filter === 'none' ? 'all' : 'none')}
+              className={`panel panel-interactive press-scale p-4 text-left ${
+                filter === 'none' ? 'ring-2 ring-warn border-warn' : ''
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                  No response
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn-soft text-warn">
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </div>
+              <p className="font-display mt-2 text-3xl font-extrabold text-obsidian tabular-nums sm:text-4xl">
+                {summary.noResponseCount}
+              </p>
+              <p className="mt-1 text-xs font-medium text-warn tabular-nums">
+                {nonePct}% awaiting reply
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setFilter(filter === 'safe' ? 'all' : 'safe')}
+              className={`panel panel-interactive press-scale p-4 text-left ${
+                filter === 'safe' ? 'ring-2 ring-safe border-safe' : ''
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                  Safe
+                </span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-safe-soft text-safe">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </div>
+              <p className="font-display mt-2 text-3xl font-extrabold text-obsidian tabular-nums sm:text-4xl">
+                {summary.safeCount}
+              </p>
+              <p className="mt-1 text-xs font-medium text-safe tabular-nums">
+                {safePct}% confirmed safe
+              </p>
+            </button>
+
+            <div className="stage-dark relative overflow-hidden rounded-2xl border border-obsidian-border p-4 text-white shadow-[var(--shadow-card)]">
+              <div className="dot-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+              <div className="relative">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-teal-300">
+                    Accounted
+                  </span>
+                  <span className="font-mono text-[10.5px] font-bold text-slate-300 tabular-nums">
+                    {summary.accountedCount}/{summary.total}
+                  </span>
+                </div>
+                <p className="font-display mt-2 text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
+                  {summary.accountedPercent}%
+                </p>
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
+                  <div
+                    className="h-full rounded-full bg-emerald-400 transition-all duration-500"
+                    style={{ width: `${summary.accountedPercent}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Active Alert Context Bar */}
+          <section className="panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <HazardPill hazard={selectedAlert.hazard} level={selectedAlert.level} />
+                <span className="font-display text-sm font-extrabold text-obsidian">
+                  {areaMap.get(selectedAlert.area_id)?.name}
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted">
                   <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                   {selectedAlert.safe_location}
                 </span>
-                <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  Reply window: {selectedAlert.reply_minutes}m
+                <span className="font-mono text-[11px] text-ink-subtle tabular-nums">
+                  {selectedAlert.reply_minutes}m window
                 </span>
-                <span className="font-mono text-ink-subtle tabular-nums">
-                  Issued{' '}
-                  {new Date(selectedAlert.created_at).toLocaleTimeString([], {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                  })}
-                </span>
+              </div>
+
+              {/* Thin stacked distribution strip */}
+              <div className="flex h-2 w-full max-w-md overflow-hidden rounded-full bg-surface-subtle" role="img" aria-label={`Need help ${needPct} percent, No response ${nonePct} percent, Safe ${safePct} percent`}>
+                {summary.needHelpCount > 0 && (
+                  <div className="h-full bg-danger transition-all duration-500" style={{ width: `${(summary.needHelpCount / totalForBar) * 100}%` }} />
+                )}
+                {summary.noResponseCount > 0 && (
+                  <div className="h-full bg-warn transition-all duration-500" style={{ width: `${(summary.noResponseCount / totalForBar) * 100}%` }} />
+                )}
+                {summary.safeCount > 0 && (
+                  <div className="h-full bg-safe transition-all duration-500" style={{ width: `${(summary.safeCount / totalForBar) * 100}%` }} />
+                )}
               </div>
             </div>
 
-            {selectedAlert.status === 'open' && (
+            {selectedAlert.status === 'open' ? (
               <button
                 type="button"
                 onClick={() => setShowCloseConfirm(true)}
-                className="press-scale inline-flex min-h-[44px] w-full shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface px-4.5 text-xs font-bold text-obsidian hover:bg-surface-subtle sm:min-h-[42px] sm:w-auto"
+                className="press-scale inline-flex h-10 w-full shrink-0 items-center justify-center rounded-xl border border-line-strong bg-surface px-4 text-xs font-bold text-obsidian hover:bg-surface-subtle sm:w-auto"
               >
-                Close alert &amp; view summary
+                Close alert &amp; summary
               </button>
+            ) : (
+              <span className="inline-flex h-9 shrink-0 items-center justify-center rounded-xl border border-brand-border bg-brand-soft px-3.5 text-xs font-bold text-brand-hover">
+                Closed · Summary active
+              </span>
             )}
           </section>
 
-          {/* KPI Strip + Proportional Bar */}
-          <section className="space-y-3">
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-              <button
-                type="button"
-                onClick={() => setFilter('need_help')}
-                className={`press-scale card-interactive rounded-[22px] border bg-surface p-4.5 text-left ${
-                  filter === 'need_help'
-                    ? 'border-danger ring-2 ring-danger/20'
-                    : 'border-line'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-danger">
-                    Need help
-                  </span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-danger-soft text-danger">
-                    <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-                <p className="font-display mt-2 text-4xl font-extrabold text-obsidian tabular-nums">
-                  {summary.needHelpCount}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-ink-subtle tabular-nums">
-                  {needPct}% of households
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setFilter('none')}
-                className={`press-scale card-interactive rounded-[22px] border bg-surface p-4.5 text-left ${
-                  filter === 'none'
-                    ? 'border-warn ring-2 ring-warn/20'
-                    : 'border-line'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-warn">
-                    No response
-                  </span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn-soft text-warn">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-                <p className="font-display mt-2 text-4xl font-extrabold text-obsidian tabular-nums">
-                  {summary.noResponseCount}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-ink-subtle tabular-nums">
-                  {nonePct}% awaiting reply
-                </p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setFilter('safe')}
-                className={`press-scale card-interactive rounded-[22px] border bg-surface p-4.5 text-left ${
-                  filter === 'safe'
-                    ? 'border-safe ring-2 ring-safe/20'
-                    : 'border-line'
-                }`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-safe">
-                    Safe
-                  </span>
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-safe-soft text-safe">
-                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
-                <p className="font-display mt-2 text-4xl font-extrabold text-obsidian tabular-nums">
-                  {summary.safeCount}
-                </p>
-                <p className="mt-0.5 text-[11px] font-medium text-ink-subtle tabular-nums">
-                  {safePct}% confirmed safe
-                </p>
-              </button>
-
-              <div className="hero-surface relative overflow-hidden rounded-[22px] p-4.5 text-white shadow-[var(--shadow-card)]">
-                <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-                <div className="relative">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
-                    Accounted for
-                  </span>
-                  <p className="font-display mt-2 text-4xl font-extrabold text-white tabular-nums">
-                    {summary.accountedPercent}%
-                  </p>
-                  <p className="mt-0.5 text-[11px] font-medium text-teal-100/80 tabular-nums">
-                    {summary.accountedCount} of {summary.total} households
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {summary.total > 0 && (
-              <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-[var(--shadow-xs)]">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-ink-muted tabular-nums">
-                  <span>Distribution across {summary.total} households</span>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1.5 text-danger">
-                      <span className="h-2 w-2 rounded-full bg-danger" />
-                      Need help {needPct}%
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-warn">
-                      <span className="h-2 w-2 rounded-full bg-warn" />
-                      No response {nonePct}%
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-safe">
-                      <span className="h-2 w-2 rounded-full bg-safe" />
-                      Safe {safePct}%
-                    </span>
-                  </div>
-                </div>
-                <div
-                  className="flex h-2.5 w-full overflow-hidden rounded-full bg-surface-subtle"
-                  role="img"
-                  aria-label={`Need help ${needPct} percent, No response ${nonePct} percent, Safe ${safePct} percent`}
-                >
-                  {summary.needHelpCount > 0 && (
-                    <div
-                      className="h-full bg-danger transition-all duration-500"
-                      style={{ width: `${(summary.needHelpCount / totalForBar) * 100}%` }}
-                    />
-                  )}
-                  {summary.noResponseCount > 0 && (
-                    <div
-                      className="h-full bg-warn/85 transition-all duration-500"
-                      style={{ width: `${(summary.noResponseCount / totalForBar) * 100}%` }}
-                    />
-                  )}
-                  {summary.safeCount > 0 && (
-                    <div
-                      className="h-full bg-safe transition-all duration-500"
-                      style={{ width: `${(summary.safeCount / totalForBar) * 100}%` }}
-                    />
-                  )}
-                </div>
-              </div>
-            )}
-          </section>
-
-          {/* Closed Alert Response Summary */}
+          {/* Closed Alert Response Summary Bento */}
           {selectedAlert.status === 'closed' && (
-            <section className="rounded-[28px] border border-brand-border bg-brand-soft/65 p-5 shadow-[var(--shadow-xs)] sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="font-display text-lg font-extrabold text-obsidian">
+            <section className="panel border-brand-border bg-brand-soft/60 p-5">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <FileText className="h-4 w-4 text-brand-hover" aria-hidden="true" />
+                  <h2 className="font-display text-sm font-extrabold text-obsidian">
                     Closed Alert Response Summary
                   </h2>
-                  <p className="text-xs text-ink-muted">
-                    Final accountability report for {areaMap.get(selectedAlert.area_id)?.name}
-                  </p>
                 </div>
                 {selectedAlert.closed_at && (
-                  <span className="rounded-full border border-brand-border bg-surface px-3 py-1 font-mono text-[11px] font-semibold text-brand tabular-nums">
+                  <span className="font-mono text-[11px] font-semibold text-brand-hover tabular-nums">
                     Closed {new Date(selectedAlert.closed_at).toLocaleString()}
                   </span>
                 )}
               </div>
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-2xl border border-brand-border bg-surface p-4">
-                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
-                    Accounted
-                  </p>
-                  <p className="font-display mt-1 text-3xl font-extrabold text-brand tabular-nums">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-xl border border-brand-border/80 bg-surface p-3.5">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-ink-subtle">Accounted</p>
+                  <p className="font-display mt-1 text-2xl font-extrabold text-brand-hover tabular-nums">
                     {summary.accountedPercent}%
                   </p>
                 </div>
-                <div className="rounded-2xl border border-brand-border bg-surface p-4">
-                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
-                    Median reply
-                  </p>
-                  <p className="font-display mt-1 text-3xl font-extrabold text-obsidian tabular-nums">
+                <div className="rounded-xl border border-brand-border/80 bg-surface p-3.5">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-ink-subtle">Median reply</p>
+                  <p className="font-display mt-1 text-2xl font-extrabold text-obsidian tabular-nums">
                     {summary.medianReplyMinutes !== null ? `${summary.medianReplyMinutes}m` : '—'}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-brand-border bg-surface p-4">
-                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
-                    Buddy reports
-                  </p>
-                  <p className="font-display mt-1 text-3xl font-extrabold text-indigo-700 tabular-nums">
+                <div className="rounded-xl border border-brand-border/80 bg-surface p-3.5">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-ink-subtle">Buddy reports</p>
+                  <p className="font-display mt-1 text-2xl font-extrabold text-indigo-700 tabular-nums">
                     {summary.buddyReportsCount}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-brand-border bg-surface p-4">
-                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
-                    Never reached
-                  </p>
-                  <p className="font-display mt-1 text-3xl font-extrabold text-warn tabular-nums">
+                <div className="rounded-xl border border-brand-border/80 bg-surface p-3.5">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wider text-ink-subtle">Never reached</p>
+                  <p className="font-display mt-1 text-2xl font-extrabold text-warn tabular-nums">
                     {summary.neverReachedCount}
                   </p>
                 </div>
@@ -553,11 +541,12 @@ export function OfficerDashboardPage() {
             </section>
           )}
 
-          {/* Filter bar + Ranked Household Queue */}
-          <section className="space-y-4 rounded-[24px] border border-line bg-surface p-3.5 shadow-[var(--shadow-card)] sm:rounded-[28px] sm:p-6">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          {/* Ranked Household Table / Mobile Cards */}
+          <section className="panel overflow-hidden">
+            {/* Toolbar */}
+            <div className="flex flex-col gap-3 border-b border-line p-4 md:flex-row md:items-center md:justify-between">
               <div
-                className="no-scrollbar -mx-1 flex flex-nowrap gap-1.5 overflow-x-auto px-1 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+                className="no-scrollbar flex flex-nowrap gap-1 overflow-x-auto rounded-xl border border-line bg-canvas p-1 sm:w-fit"
                 role="tablist"
                 aria-label="Filter households"
               >
@@ -565,7 +554,7 @@ export function OfficerDashboardPage() {
                   [
                     { key: 'all', label: 'All', count: summary.total },
                     { key: 'need_help', label: 'Need help', count: summary.needHelpCount },
-                    { key: 'none', label: 'No response', count: summary.noResponseCount },
+                    { key: 'none', label: 'Silent', count: summary.noResponseCount },
                     { key: 'safe', label: 'Safe', count: summary.safeCount },
                     { key: 'buddy', label: 'Buddy', count: summary.buddyReportsCount },
                   ] as const
@@ -576,20 +565,14 @@ export function OfficerDashboardPage() {
                     role="tab"
                     aria-selected={filter === chip.key}
                     onClick={() => setFilter(chip.key)}
-                    className={`inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
+                    className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
                       filter === chip.key
-                        ? 'border-obsidian bg-obsidian text-white shadow-xs'
-                        : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
+                        ? 'bg-surface text-obsidian shadow-xs'
+                        : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     <span>{chip.label}</span>
-                    <span
-                      className={`rounded-full px-1.5 text-[10px] font-extrabold ${
-                        filter === chip.key
-                          ? 'bg-white/20 text-white'
-                          : 'bg-surface text-ink-subtle'
-                      }`}
-                    >
+                    <span className={`font-mono text-[10.5px] ${filter === chip.key ? 'text-brand' : 'text-ink-subtle'}`}>
                       {chip.count}
                     </span>
                   </button>
@@ -597,27 +580,27 @@ export function OfficerDashboardPage() {
               </div>
 
               <div className="relative w-full md:w-72">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true" />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search household, phone or reason…"
-                  className="input-modern h-10 w-full rounded-full pl-9 pr-4 text-sm placeholder:text-ink-subtle"
+                  className="input-modern h-9.5 w-full rounded-xl pl-9 pr-3 text-xs sm:text-sm"
                 />
               </div>
             </div>
 
             {loadingList ? (
-              <div className="space-y-2.5 py-2">
-                <div className="skeleton h-18 rounded-2xl" />
-                <div className="skeleton h-18 rounded-2xl" />
-                <div className="skeleton h-18 rounded-2xl" />
+              <div className="space-y-2 p-4">
+                <div className="skeleton h-14 rounded-xl" />
+                <div className="skeleton h-14 rounded-xl" />
+                <div className="skeleton h-14 rounded-xl" />
               </div>
             ) : filtered.length === 0 ? (
-              <div className="space-y-3 py-12 text-center">
+              <div className="space-y-3 py-14 text-center">
                 <p className="font-display text-base font-bold text-obsidian">
-                  No households match this filter.
+                  No households match this filter
                 </p>
                 <button
                   type="button"
@@ -625,53 +608,167 @@ export function OfficerDashboardPage() {
                     setFilter('all');
                     setSearch('');
                   }}
-                  className="inline-flex min-h-[38px] items-center rounded-full border border-line bg-canvas px-4 text-xs font-bold text-ink hover:border-line-strong"
+                  className="inline-flex h-9 items-center rounded-lg border border-line bg-canvas px-4 text-xs font-bold text-ink hover:border-line-strong"
                 >
                   Clear filters
                 </button>
               </div>
             ) : (
               <>
-                <div className="space-y-2">
+                {/* Desktop Modern SaaS Data Table */}
+                <div className="hidden overflow-x-auto lg:block">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-line bg-canvas/80 text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                        <th className="w-16 py-2.5 pl-4 pr-2">Rank</th>
+                        <th className="w-20 px-2 py-2.5">Score</th>
+                        <th className="px-3 py-2.5">Household</th>
+                        <th className="px-3 py-2.5">Status</th>
+                        <th className="px-3 py-2.5">Priority reasons</th>
+                        <th className="px-3 py-2.5">Updated</th>
+                        <th className="py-2.5 pl-3 pr-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-line">
+                      {visibleRows.map((item, idx) => {
+                        const isSafe = item.response.status === 'safe';
+                        const isHelp = item.response.status === 'need_help';
+                        return (
+                          <tr
+                            key={item.response.id}
+                            className={`transition-colors hover:bg-canvas/70 ${
+                              isHelp ? 'bg-danger-soft/20' : isSafe ? 'opacity-80' : ''
+                            }`}
+                          >
+                            <td className="py-3 pl-4 pr-2 font-mono text-xs font-semibold text-ink-subtle tabular-nums">
+                              #{idx + 1}
+                            </td>
+                            <td className="px-2 py-3">
+                              <span
+                                className={`inline-flex min-w-[44px] items-center justify-center rounded-md border px-2 py-0.5 font-mono text-xs font-extrabold tabular-nums ${
+                                  isHelp
+                                    ? 'border-danger-border bg-danger-soft text-danger'
+                                    : isSafe
+                                      ? 'border-line bg-surface-subtle text-ink-subtle'
+                                      : 'border-warn-border bg-warn-soft text-warn'
+                                }`}
+                              >
+                                {item.score}
+                              </span>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="truncate font-bold text-obsidian">
+                                    {item.household.name}
+                                  </span>
+                                  <SourceBadge
+                                    source={item.response.reported_by}
+                                    status={item.response.status}
+                                  />
+                                </div>
+                                <div className="mt-0.5 flex items-center gap-2 text-[11px] text-ink-subtle">
+                                  {item.household.contact_phone && (
+                                    <a
+                                      href={`tel:${item.household.contact_phone.replace(/\s+/g, '')}`}
+                                      className="font-mono font-medium text-brand-hover hover:underline"
+                                    >
+                                      {item.household.contact_phone}
+                                    </a>
+                                  )}
+                                  {item.household.address && (
+                                    <span className="truncate max-w-[190px]">{item.household.address}</span>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-3 py-3">
+                              <div className="flex flex-col items-start gap-1">
+                                <ResponseStatusBadge
+                                  status={item.response.status}
+                                  needType={item.response.need_type}
+                                  compact
+                                />
+                                {item.response.followed_up && (
+                                  <span className="inline-flex items-center gap-1 text-[10.5px] font-bold text-safe">
+                                    <Check className="h-3 w-3" />
+                                    Followed up
+                                  </span>
+                                )}
+                              </div>
+                            </td>
+                            <td className="px-3 py-3 text-xs font-medium text-ink-muted">
+                              {item.reasons.join(', ')}
+                            </td>
+                            <td className="px-3 py-3 font-mono text-[11px] text-ink-subtle tabular-nums whitespace-nowrap">
+                              {new Date(item.response.updated_at).toLocaleTimeString([], {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                            </td>
+                            <td className="py-3 pl-3 pr-4">
+                              <div className="flex justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => setReplyModalItem(item)}
+                                  className="press-scale inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink hover:border-brand hover:text-brand-hover"
+                                >
+                                  <PhoneCall className="h-3 w-3" aria-hidden="true" />
+                                  Reply
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => void handleToggleFollowUp(item)}
+                                  className={`press-scale inline-flex h-8 items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold transition-colors ${
+                                    item.response.followed_up
+                                      ? 'border-safe-border bg-safe-soft text-safe'
+                                      : 'border-line bg-canvas text-ink-muted hover:text-ink'
+                                  }`}
+                                >
+                                  <Check className="h-3 w-3" aria-hidden="true" />
+                                  {item.response.followed_up ? 'Done' : 'Follow up'}
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Mobile & Tablet Clean Card Rows */}
+                <div className="divide-y divide-line lg:hidden">
                   {visibleRows.map((item, idx) => {
                     const isSafe = item.response.status === 'safe';
                     const isHelp = item.response.status === 'need_help';
-                    const stripeCls = isHelp
-                      ? 'border-l-4 border-l-danger bg-danger-soft/25'
-                      : isSafe
-                        ? 'border-l-4 border-l-safe/70 bg-canvas/60 opacity-90'
-                        : 'border-l-4 border-l-warn bg-surface';
-
                     return (
                       <div
                         key={item.response.id}
-                        className={`flex flex-col gap-3 rounded-2xl border border-line p-3.5 transition-all hover:border-line-strong sm:flex-row sm:items-center sm:justify-between sm:p-4 ${stripeCls}`}
+                        className={`space-y-3 p-4 ${
+                          isHelp ? 'bg-danger-soft/25' : isSafe ? 'opacity-85' : 'bg-surface'
+                        }`}
                       >
-                        <div className="flex min-w-0 items-start gap-3">
+                        <div className="flex items-start gap-3">
                           <div className="flex shrink-0 flex-col items-center gap-1">
-                            <div
-                              className={`flex h-11 w-12 flex-col items-center justify-center rounded-xl border font-mono leading-none tabular-nums ${
+                            <span
+                              className={`flex h-10 w-11 items-center justify-center rounded-lg border font-mono text-sm font-extrabold tabular-nums ${
                                 isHelp
                                   ? 'border-danger-border bg-danger-soft text-danger'
                                   : isSafe
                                     ? 'border-line bg-surface-subtle text-ink-subtle'
                                     : 'border-warn-border bg-warn-soft text-warn'
                               }`}
-                              title={`Priority score: ${item.score}`}
                             >
-                              <span className="text-sm font-extrabold">{item.score}</span>
-                              <span className="mt-0.5 text-[8.5px] font-bold uppercase tracking-wider">
-                                pts
-                              </span>
-                            </div>
+                              {item.score}
+                            </span>
                             <span className="font-mono text-[10px] font-semibold text-ink-subtle tabular-nums">
                               #{idx + 1}
                             </span>
                           </div>
-
-                          <div className="min-w-0 space-y-1.5">
+                          <div className="min-w-0 flex-1 space-y-1.5">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-display truncate text-[15px] font-extrabold text-obsidian">
+                              <span className="font-display text-sm font-extrabold text-obsidian">
                                 {item.household.name}
                               </span>
                               <ResponseStatusBadge
@@ -683,60 +780,44 @@ export function OfficerDashboardPage() {
                                 source={item.response.reported_by}
                                 status={item.response.status}
                               />
-                              {item.response.followed_up && (
-                                <span className="inline-flex items-center gap-1 rounded-full border border-safe-border bg-safe-soft px-2 py-0.5 text-[10.5px] font-bold text-safe">
-                                  <Check className="h-3 w-3" aria-hidden="true" />
-                                  Followed up
-                                </span>
-                              )}
                             </div>
-
-                            <p className="text-xs font-semibold text-ink-muted">
+                            <p className="text-xs font-medium text-ink-muted">
                               {item.reasons.join(', ')}
                             </p>
-
-                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-subtle">
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-ink-subtle">
                               {item.household.contact_phone && (
                                 <a
                                   href={`tel:${item.household.contact_phone.replace(/\s+/g, '')}`}
-                                  className="inline-flex items-center gap-1 font-mono font-semibold text-brand hover:underline"
+                                  className="font-mono font-semibold text-brand-hover"
                                 >
-                                  <PhoneCall className="h-3 w-3" aria-hidden="true" />
                                   {item.household.contact_phone}
                                 </a>
                               )}
                               {item.household.address && <span>{item.household.address}</span>}
-                              <span className="font-mono tabular-nums">
-                                Updated{' '}
-                                {new Date(item.response.updated_at).toLocaleTimeString([], {
-                                  hour: '2-digit',
-                                  minute: '2-digit',
-                                })}
-                              </span>
                             </div>
                           </div>
                         </div>
 
-                        <div className="grid w-full shrink-0 grid-cols-2 gap-2 sm:flex sm:w-auto">
+                        <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
                             onClick={() => setReplyModalItem(item)}
-                            className="press-scale inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-bold text-ink hover:border-brand hover:text-brand sm:min-h-[38px] sm:px-3.5"
+                            className="press-scale inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 text-xs font-bold text-ink"
                           >
-                            <PhoneCall className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>Record reply</span>
+                            <PhoneCall className="h-3.5 w-3.5" />
+                            Record reply
                           </button>
                           <button
                             type="button"
                             onClick={() => void handleToggleFollowUp(item)}
-                            className={`press-scale inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors sm:min-h-[38px] sm:px-3.5 ${
+                            className={`press-scale inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-bold ${
                               item.response.followed_up
                                 ? 'border-safe-border bg-safe-soft text-safe'
-                                : 'border-line bg-surface-subtle text-ink-muted hover:text-ink'
+                                : 'border-line bg-canvas text-ink-muted'
                             }`}
                           >
-                            <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                            <span>{item.response.followed_up ? 'Done' : 'Follow up'}</span>
+                            <Check className="h-3.5 w-3.5" />
+                            {item.response.followed_up ? 'Done' : 'Follow up'}
                           </button>
                         </div>
                       </div>
@@ -745,13 +826,13 @@ export function OfficerDashboardPage() {
                 </div>
 
                 {remainingRows > 0 && (
-                  <div className="flex items-center justify-center pt-2">
+                  <div className="border-t border-line bg-canvas/50 p-3 text-center">
                     <button
                       type="button"
                       onClick={() => setVisibleCount((prev) => prev + 100)}
-                      className="press-scale inline-flex min-h-[42px] items-center rounded-full border border-line bg-canvas px-6 text-xs font-bold text-obsidian hover:border-line-strong tabular-nums"
+                      className="press-scale inline-flex h-9 items-center rounded-lg border border-line bg-surface px-5 text-xs font-bold text-obsidian hover:border-line-strong tabular-nums"
                     >
-                      Show more households ({remainingRows} remaining)
+                      Load more ({remainingRows} remaining)
                     </button>
                   </div>
                 )}
@@ -761,7 +842,7 @@ export function OfficerDashboardPage() {
         </>
       )}
 
-      {/* Modal: Close Alert confirmation */}
+      {/* Modal: Close Alert */}
       {showCloseConfirm && selectedAlert && (
         <Modal
           title="Close this alert?"
@@ -770,14 +851,14 @@ export function OfficerDashboardPage() {
           onClose={() => !closingAlert && setShowCloseConfirm(false)}
         >
           <p className="text-sm leading-relaxed text-ink-muted">
-            Residents will no longer be able to change their replies, and the final Response Summary (accounted %, median reply time, buddy reports, and never reached) will be displayed.
+            Residents will no longer be able to update their replies, and the final Response Summary (accounted %, median reply time, buddy reports, and never reached) will be displayed.
           </p>
           <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button
               type="button"
               disabled={closingAlert}
               onClick={() => setShowCloseConfirm(false)}
-              className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink hover:bg-surface-subtle"
+              className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink hover:bg-surface-subtle"
             >
               Keep open
             </button>
@@ -785,15 +866,14 @@ export function OfficerDashboardPage() {
               type="button"
               disabled={closingAlert}
               onClick={() => void handleCloseAlert()}
-              className="press-scale min-h-[44px] rounded-full bg-obsidian px-5 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
+              className="press-scale min-h-[42px] rounded-xl bg-obsidian px-5 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
             >
-              {closingAlert ? 'Closing…' : 'Close alert now'}
+              {closingAlert ? 'Closing…' : 'Close alert'}
             </button>
           </div>
         </Modal>
       )}
 
-      {/* Modal: Create Alert */}
       {showCreateAlert && profile && (
         <CreateAlertModal
           officerId={profile.id}
@@ -802,13 +882,12 @@ export function OfficerDashboardPage() {
           onCreated={(created) => {
             setShowCreateAlert(false);
             setSelectedAlertId(created.id);
-            setToast('Alert issued! Responses and simulated SMS log created in one transaction.');
+            setToast('Alert issued! Responses and simulated SMS log created atomically.');
             bumpData();
           }}
         />
       )}
 
-      {/* Modal: Record Phone/Visit Reply */}
       {replyModalItem && selectedAlert && (
         <OfficerReplyModal
           alertId={selectedAlert.id}
@@ -822,7 +901,6 @@ export function OfficerDashboardPage() {
         />
       )}
 
-      {/* Modal: Assisted Household Registration */}
       {showAssistedReg && profile && (
         <AssistedRegistrationModal
           officerId={profile.id}
@@ -855,8 +933,20 @@ function CreateAlertModal({
   const [level, setLevel] = useState<AlertLevel>('high');
   const [safeLocation, setSafeLocation] = useState('');
   const [replyMinutes, setReplyMinutes] = useState(15);
+  const [activeTemplateId, setActiveTemplateId] = useState<string>('');
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+
+  const selectedArea = areas.find((a) => a.id === areaId);
+
+  const applyTemplate = (tpl: (typeof ALERT_TEMPLATES)[number]) => {
+    setActiveTemplateId(tpl.id);
+    setHazard(tpl.hazard);
+    setLevel(tpl.level);
+    setReplyMinutes(tpl.replyMinutes);
+    const prefix = selectedArea?.district ? `${selectedArea.district} ` : '';
+    setSafeLocation(`${prefix}${tpl.locationHint}`);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -879,8 +969,46 @@ function CreateAlertModal({
   };
 
   return (
-    <Modal title="Issue Alert" subtitle="Creates response rows and SMS log atomically" onClose={onClose}>
-      <p className="mb-4 rounded-2xl border border-warn-border bg-warn-soft px-3.5 py-2.5 text-xs font-semibold text-warn">
+    <Modal
+      title="Issue Alert"
+      subtitle="Atomic dispatch: alert + responses + SMS log"
+      onClose={onClose}
+      icon={
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-obsidian text-teal-300">
+          <Sparkles className="h-4.5 w-4.5" aria-hidden="true" />
+        </div>
+      }
+    >
+      {/* Quick-start Alert Templates */}
+      <div className="mb-4 space-y-2">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+          Quick templates
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          {ALERT_TEMPLATES.map((tpl) => {
+            const active = activeTemplateId === tpl.id;
+            return (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() => applyTemplate(tpl)}
+                className={`press-scale rounded-xl border p-2.5 text-left transition-all ${
+                  active
+                    ? 'border-obsidian bg-obsidian text-white'
+                    : 'border-line bg-canvas text-ink hover:border-line-strong'
+                }`}
+              >
+                <p className="text-xs font-bold leading-tight">{tpl.title}</p>
+                <p className={`mt-0.5 text-[10.5px] ${active ? 'text-slate-300' : 'text-ink-subtle'}`}>
+                  {tpl.summary}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <p className="mb-4 rounded-xl border border-warn-border bg-warn-soft px-3 py-2 text-xs font-semibold text-warn">
         Simulated alert, not an official warning.
       </p>
 
@@ -910,7 +1038,7 @@ function CreateAlertModal({
           <legend className="text-xs font-bold uppercase tracking-wider text-ink-muted">
             Hazard type
           </legend>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-2">
             {[
               { id: 'flood' as const, label: 'Flood', icon: Waves },
               { id: 'landslide' as const, label: 'Landslide', icon: Mountain },
@@ -920,13 +1048,13 @@ function CreateAlertModal({
                 type="button"
                 aria-pressed={hazard === id}
                 onClick={() => setHazard(id)}
-                className={`press-scale flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold transition-all ${
+                className={`press-scale flex min-h-[44px] items-center justify-center gap-2 rounded-xl border text-sm font-bold transition-all ${
                   hazard === id
-                    ? 'border-obsidian bg-obsidian text-white shadow-xs'
+                    ? 'border-obsidian bg-obsidian text-white'
                     : 'border-line bg-canvas text-ink-muted hover:border-line-strong'
                 }`}
               >
-                <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                <Icon className="h-4 w-4" aria-hidden="true" />
                 <span>{label}</span>
               </button>
             ))}
@@ -941,67 +1069,68 @@ function CreateAlertModal({
             {[
               { id: 'high' as const, label: 'High', pts: '+30 pts', active: 'border-danger bg-danger-soft text-danger' },
               { id: 'medium' as const, label: 'Medium', pts: '+20 pts', active: 'border-warn bg-warn-soft text-warn' },
-              { id: 'low' as const, label: 'Low', pts: '+10 pts', active: 'border-brand bg-brand-soft text-brand' },
+              { id: 'low' as const, label: 'Low', pts: '+10 pts', active: 'border-brand bg-brand-soft text-brand-hover' },
             ].map((item) => (
               <button
                 key={item.id}
                 type="button"
                 aria-pressed={level === item.id}
                 onClick={() => setLevel(item.id)}
-                className={`press-scale flex min-h-[56px] flex-col items-center justify-center rounded-xl border-2 px-2 transition-all ${
+                className={`press-scale flex min-h-[52px] flex-col items-center justify-center rounded-xl border px-2 transition-all ${
                   level === item.id
-                    ? item.active
+                    ? `${item.active} ring-1 ring-current`
                     : 'border-line bg-canvas text-ink-muted hover:border-line-strong'
                 }`}
               >
-                <span className="text-sm font-extrabold">{item.label}</span>
+                <span className="text-xs font-extrabold">{item.label}</span>
                 <span className="font-mono text-[10px] font-bold">{item.pts}</span>
               </button>
             ))}
           </div>
         </fieldset>
 
-        <div>
-          <label htmlFor="ca-loc" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
-            Safe location
-          </label>
-          <input
-            id="ca-loc"
-            type="text"
-            required
-            value={safeLocation}
-            onChange={(e) => setSafeLocation(e.target.value)}
-            placeholder="e.g. Kalutara Town School Hall"
-            className="input-modern h-11 w-full rounded-xl px-4 text-sm"
-          />
-        </div>
-
-        <div>
-          <label htmlFor="ca-min" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
-            Reply window (minutes)
-          </label>
-          <input
-            id="ca-min"
-            type="number"
-            min={1}
-            max={180}
-            required
-            value={replyMinutes}
-            onChange={(e) => setReplyMinutes(Number(e.target.value))}
-            className="input-modern h-11 w-full rounded-xl px-4 font-mono text-sm tabular-nums"
-          />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="sm:col-span-2">
+            <label htmlFor="ca-loc" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+              Safe location
+            </label>
+            <input
+              id="ca-loc"
+              type="text"
+              required
+              value={safeLocation}
+              onChange={(e) => setSafeLocation(e.target.value)}
+              placeholder="e.g. Kalutara School Hall"
+              className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
+            />
+          </div>
+          <div>
+            <label htmlFor="ca-min" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+              Window (min)
+            </label>
+            <input
+              id="ca-min"
+              type="number"
+              min={1}
+              max={180}
+              required
+              value={replyMinutes}
+              onChange={(e) => setReplyMinutes(Number(e.target.value))}
+              className="input-modern h-11 w-full rounded-xl px-3.5 font-mono text-sm tabular-nums"
+            />
+          </div>
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink-muted hover:text-ink">
+          <button type="button" onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="press-scale min-h-[44px] rounded-full bg-obsidian px-6 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
+            className="press-scale min-h-[42px] rounded-xl bg-obsidian px-5 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
           >
-            {submitting ? 'Sending…' : 'Issue alert'}
+            {submitting ? 'Dispatching…' : 'Dispatch alert'}
           </button>
         </div>
       </form>
@@ -1055,7 +1184,7 @@ function OfficerReplyModal({
       maxWidth="max-w-md"
       onClose={onClose}
       icon={
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand ring-1 ring-brand-border">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-hover ring-1 ring-brand-border">
           <PhoneCall className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
       }
@@ -1063,29 +1192,29 @@ function OfficerReplyModal({
       {err && <p role="alert" className="mb-3 rounded-xl bg-danger-soft p-3 text-xs font-semibold text-danger">{err}</p>}
 
       <form onSubmit={handleSave} className="space-y-4">
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => setStatus('safe')}
-            className={`press-scale flex min-h-[54px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold ${
+            className={`press-scale flex min-h-[50px] items-center justify-center gap-2 rounded-xl border text-sm font-bold ${
               status === 'safe'
-                ? 'border-safe bg-safe text-white shadow-xs'
+                ? 'border-safe bg-safe text-white'
                 : 'border-line bg-canvas text-ink hover:border-safe-border'
             }`}
           >
-            <CheckCircle2 className="h-4.5 w-4.5" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
             <span>Safe</span>
           </button>
           <button
             type="button"
             onClick={() => setStatus('need_help')}
-            className={`press-scale flex min-h-[54px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold ${
+            className={`press-scale flex min-h-[50px] items-center justify-center gap-2 rounded-xl border text-sm font-bold ${
               status === 'need_help'
-                ? 'border-danger bg-danger text-white shadow-xs'
+                ? 'border-danger bg-danger text-white'
                 : 'border-line bg-canvas text-ink hover:border-danger-border'
             }`}
           >
-            <AlertTriangle className="h-4.5 w-4.5" aria-hidden="true" />
+            <AlertTriangle className="h-4 w-4" aria-hidden="true" />
             <span>Need help</span>
           </button>
         </div>
@@ -1118,19 +1247,19 @@ function OfficerReplyModal({
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="e.g. Spoke by phone at 10:15"
-            className="input-modern h-11 w-full rounded-xl px-4 text-sm"
+            placeholder="e.g. Confirmed by phone at 10:15"
+            className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
           />
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink-muted hover:text-ink">
+          <button type="button" onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="press-scale min-h-[44px] rounded-full bg-obsidian px-6 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
+            className="press-scale min-h-[42px] rounded-xl bg-obsidian px-5 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
           >
             {saving ? 'Saving…' : 'Save reply'}
           </button>
@@ -1197,7 +1326,7 @@ function AssistedRegistrationModal({
       subtitle="For households without a smartphone"
       onClose={onClose}
       icon={
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand ring-1 ring-brand-border">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-hover ring-1 ring-brand-border">
           <Users className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
       }
@@ -1209,7 +1338,7 @@ function AssistedRegistrationModal({
           <label htmlFor="ar-name" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
             Household name
           </label>
-          <input id="ar-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Jayawardena Household" className="input-modern h-11 w-full rounded-xl px-4 text-sm" />
+          <input id="ar-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Jayawardena Household" className="input-modern h-11 w-full rounded-xl px-3.5 text-sm" />
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
@@ -1238,13 +1367,13 @@ function AssistedRegistrationModal({
             <label htmlFor="ar-phone" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
               Phone (optional)
             </label>
-            <input id="ar-phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+94 77 ..." className="input-modern h-11 w-full rounded-xl px-4 text-sm" />
+            <input id="ar-phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+94 77 ..." className="input-modern h-11 w-full rounded-xl px-3.5 text-sm" />
           </div>
           <div>
             <label htmlFor="ar-addr" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
               Address (optional)
             </label>
-            <input id="ar-addr" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street / lane" className="input-modern h-11 w-full rounded-xl px-4 text-sm" />
+            <input id="ar-addr" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street / lane" className="input-modern h-11 w-full rounded-xl px-3.5 text-sm" />
           </div>
         </div>
 
@@ -1254,27 +1383,27 @@ function AssistedRegistrationModal({
             { id: 'ar-inf', label: 'Infant', val: hasInfant, set: setHasInfant },
             { id: 'ar-mob', label: 'Mobility', val: needsMobilityHelp, set: setNeedsMobilityHelp },
           ].map((item) => (
-            <label key={item.id} htmlFor={item.id} className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-line bg-canvas px-3 text-xs font-bold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand">
+            <label key={item.id} htmlFor={item.id} className="flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl border border-line bg-canvas px-3 text-xs font-bold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand-hover">
               <input id={item.id} type="checkbox" checked={item.val} onChange={(e) => item.set(e.target.checked)} className="h-4 w-4 accent-brand" />
               {item.label}
             </label>
           ))}
         </div>
 
-        <label htmlFor="ar-consent" className="flex cursor-pointer items-start gap-2.5 rounded-2xl border-2 border-warn-border bg-warn-soft/75 p-3.5 text-xs font-semibold text-ink has-[:checked]:border-brand has-[:checked]:bg-brand-soft/60">
+        <label htmlFor="ar-consent" className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-warn-border bg-warn-soft/75 p-3 text-xs font-semibold text-ink has-[:checked]:border-brand has-[:checked]:bg-brand-soft/60">
           <input
             id="ar-consent"
             type="checkbox"
             checked={consentTicked}
             onChange={(e) => setConsentTicked(e.target.checked)}
-            className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-brand"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-brand"
           />
           <span>The household gave explicit consent to store their details for simulated alerts.</span>
         </label>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink-muted hover:text-ink">Cancel</button>
-          <button type="submit" disabled={saving} className="press-scale min-h-[44px] rounded-full bg-obsidian px-6 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60">
+          <button type="button" onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">Cancel</button>
+          <button type="submit" disabled={saving} className="press-scale min-h-[42px] rounded-xl bg-obsidian px-5 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60">
             {saving ? 'Saving…' : 'Register household'}
           </button>
         </div>

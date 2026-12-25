@@ -1,54 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  /* Coastal Civic Precision palette */
-  --color-canvas: #f6f7f5;
+  /* SafeStep Signal — Modern SaaS / Civic Command palette */
+  --color-canvas: #f6f7f9;
   --color-surface: #ffffff;
-  --color-surface-subtle: #eff2ee;
-  --color-line: #e2e6df;
-  --color-line-strong: #c8d0c4;
+  --color-surface-subtle: #eff1f4;
+  --color-line: #e4e7ec;
+  --color-line-strong: #cdd3dc;
 
-  --color-ink: #0f1b1f;
-  --color-ink-muted: #465459;
-  --color-ink-subtle: #64747a;
+  --color-ink: #0a0f1c;
+  --color-ink-muted: #4b5565;
+  --color-ink-subtle: #697586;
 
-  /* Signature dark ocean command surface */
-  --color-obsidian: #0b1f24;
-  --color-obsidian-soft: #133138;
-  --color-obsidian-border: #1e464f;
+  --color-obsidian: #0a0f1c;
+  --color-obsidian-soft: #172033;
+  --color-obsidian-border: #253047;
 
-  /* Marine emerald primary brand */
-  --color-brand: #0b6b68;
-  --color-brand-hover: #085452;
-  --color-brand-soft: #e6f4f3;
-  --color-brand-border: #a7d6d3;
+  /* Teal-emerald brand accent */
+  --color-brand: #0d9488;
+  --color-brand-hover: #0f766e;
+  --color-brand-soft: #f0fdfa;
+  --color-brand-border: #99f6e4;
 
-  /* High-contrast semantic signals */
-  --color-danger: #c62828;
-  --color-danger-hover: #9f1d1d;
-  --color-danger-soft: #fef2f2;
-  --color-danger-border: #fecaca;
+  /* Crisp modern semantic colors */
+  --color-danger: #e11d48;
+  --color-danger-hover: #be123c;
+  --color-danger-soft: #fff1f2;
+  --color-danger-border: #fecdd3;
 
-  --color-safe: #047857;
-  --color-safe-hover: #065f46;
+  --color-safe: #059669;
+  --color-safe-hover: #047857;
   --color-safe-soft: #ecfdf5;
   --color-safe-border: #a7f3d0;
 
-  --color-warn: #b45309;
+  --color-warn: #d97706;
   --color-warn-soft: #fffbeb;
   --color-warn-border: #fde68a;
 
-  /* Modern editorial typography pairing */
+  /* Typography */
   --font-display: "Bricolage Grotesque", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Layered tactile elevation */
-  --shadow-xs: 0 1px 2px rgba(11, 31, 36, 0.04);
-  --shadow-card: 0 1px 2px rgba(11, 31, 36, 0.04), 0 8px 24px -10px rgba(11, 31, 36, 0.08);
-  --shadow-card-hover: 0 2px 6px rgba(11, 31, 36, 0.06), 0 16px 34px -12px rgba(11, 31, 36, 0.14);
-  --shadow-hero: 0 18px 42px -18px rgba(11, 31, 36, 0.45), 0 2px 8px rgba(11, 31, 36, 0.14);
-  --shadow-elevated: 0 24px 60px -14px rgba(11, 31, 36, 0.28), 0 6px 16px rgba(11, 31, 36, 0.08);
+  /* Refined layered shadows */
+  --shadow-xs: 0 1px 2px rgba(10, 15, 28, 0.04);
+  --shadow-card: 0 1px 3px rgba(10, 15, 28, 0.04), 0 1px 2px rgba(10, 15, 28, 0.02);
+  --shadow-card-hover: 0 4px 14px -4px rgba(10, 15, 28, 0.08), 0 2px 4px rgba(10, 15, 28, 0.03);
+  --shadow-elevated: 0 24px 60px -16px rgba(10, 15, 28, 0.24), 0 4px 12px rgba(10, 15, 28, 0.06);
+  --shadow-hero: 0 20px 50px -20px rgba(10, 15, 28, 0.45);
 }
 
 @layer base {
@@ -65,14 +64,9 @@
     margin: 0;
     min-height: 100dvh;
     overflow-x: clip;
-    background-image:
-      radial-gradient(ellipse 65% 42% at 10% -4%, rgba(11, 107, 104, 0.09) 0%, transparent 65%),
-      radial-gradient(ellipse 52% 38% at 92% 0%, rgba(4, 120, 87, 0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 35% at 50% 100%, rgba(11, 31, 36, 0.035) 0%, transparent 65%);
-    background-attachment: fixed;
+    background-color: var(--color-canvas);
   }
 
-  /* Prevent iOS Safari zoom on input focus while staying crisp on desktop */
   @media (max-width: 639px) {
     input:not([type='checkbox']):not([type='radio']),
     select,
@@ -118,54 +112,69 @@
   display: none;
 }
 
-/* Signature deep ocean command card surface */
-.hero-surface {
+/* Signature dark stage (used exclusively on split auth hero & high-emphasis showcase) */
+.stage-dark {
   background:
-    radial-gradient(ellipse 80% 70% at 95% 0%, rgba(20, 184, 166, 0.22) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(4, 120, 87, 0.16) 0%, transparent 55%),
-    linear-gradient(145deg, #0b1f24 0%, #0e2c33 52%, #103940 100%);
+    radial-gradient(ellipse 70% 55% at 85% 15%, rgba(13, 148, 136, 0.24) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 45% at 15% 90%, rgba(79, 70, 229, 0.16) 0%, transparent 60%),
+    #0a0f1c;
 }
 
-/* Architectural dot/grid overlay for dark surfaces */
-.mesh-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 28px 28px;
+.dot-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-/* Crisp glass input & card feel */
+.dot-grid-light {
+  background-image: radial-gradient(rgba(10, 15, 28, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Modern bordered surface card */
+.panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-lg {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+.panel-interactive {
+  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 160ms ease, border-color 160ms ease;
+}
+.panel-interactive:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Crisp SaaS form controls */
 .input-modern {
   border: 1px solid var(--color-line);
-  background-color: var(--color-canvas);
+  background-color: #ffffff;
   color: var(--color-ink);
-  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
 }
 .input-modern:hover {
   border-color: var(--color-line-strong);
 }
 .input-modern:focus {
   outline: none;
-  background-color: #ffffff;
   border-color: var(--color-brand);
-  box-shadow: 0 0 0 3.5px rgba(11, 107, 104, 0.14);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
 }
 
-/* Tactile button feedback */
+/* Tactile button press */
 .press-scale {
-  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease, opacity 150ms ease;
+  transition: transform 110ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 140ms ease, box-shadow 140ms ease, border-color 140ms ease, opacity 140ms ease;
 }
 .press-scale:active:not(:disabled) {
-  transform: scale(0.978);
-}
-
-.card-interactive {
-  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, border-color 180ms ease;
-}
-.card-interactive:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-card-hover);
-  border-color: var(--color-line-strong);
+  transform: scale(0.98);
 }
 
 @keyframes pulse-dot {
@@ -174,11 +183,10 @@
     transform: scale(1);
   }
   50% {
-    opacity: 0.4;
+    opacity: 0.35;
     transform: scale(1.3);
   }
 }
-
 .live-dot {
   animation: pulse-dot 2s ease-in-out infinite;
 }
@@ -186,31 +194,29 @@
 @keyframes slide-up {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
 .animate-slide-up {
-  animation: slide-up 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: slide-up 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes modal-in {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(10px);
+    transform: scale(0.96) translateY(8px);
   }
   to {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
 }
-
 .animate-modal-in {
-  animation: modal-in 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes shimmer {
@@ -221,9 +227,8 @@
     background-position: 200% 0;
   }
 }
-
 .skeleton {
-  background: linear-gradient(90deg, #eaeee8 25%, #f3f6f2 50%, #eaeee8 75%);
+  background: linear-gradient(90deg, #eceff2 25%, #f5f7f9 50%, #eceff2 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
@@ -236,7 +241,7 @@
     animation: none;
   }
   .press-scale,
-  .card-interactive {
+  .panel-interactive {
     transition: none;
   }
 }
