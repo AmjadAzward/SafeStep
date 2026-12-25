@@ -315,14 +315,14 @@ export function AuthPage() {
       </section>
 
       {/* Left Architectural Product Showcase Stage */}
-      <section className="stage-dark relative order-2 flex flex-col justify-between overflow-hidden px-6 py-10 text-white sm:px-10 lg:order-1 lg:col-span-7 lg:px-14 lg:py-12">
+      <section className="stage-dark relative order-2 flex flex-col gap-10 overflow-hidden px-6 py-10 text-white sm:px-10 lg:order-1 lg:col-span-7 lg:gap-12 lg:px-14 lg:py-12">
         <div className="dot-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
 
-        {/* Desktop Brand Lockup */}
-        <div className="relative flex items-center gap-3">
+        {/* Brand Lockup */}
+        <div className="relative flex shrink-0 items-center gap-3.5">
           <BrandMark size="md" />
-          <div>
-            <p className="font-display text-xl font-extrabold tracking-tight text-white leading-none">
+          <div className="leading-tight">
+            <p className="font-display text-xl font-extrabold tracking-tight text-white">
               SafeStep
             </p>
             <p className="mt-0.5 text-xs font-medium text-slate-400">
@@ -332,12 +332,14 @@ export function AuthPage() {
         </div>
 
         {/* Hero Headline & Floating Product Bento */}
-        <div className="relative my-10 max-w-xl space-y-8 lg:my-auto">
+        <div className="relative flex flex-1 flex-col justify-center max-w-xl space-y-8">
           <div className="space-y-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/25 bg-teal-400/10 px-3 py-1 text-[11px] font-semibold text-teal-200">
-              <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Real-time household triage
-            </span>
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/25 bg-teal-400/10 px-3 py-1 text-[11px] font-semibold text-teal-200">
+                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                Real-time household triage
+              </span>
+            </div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.06]">
               Turn every alert into a verified response.
             </h2>
