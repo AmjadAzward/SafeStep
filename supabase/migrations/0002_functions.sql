@@ -31,9 +31,12 @@ create trigger on_auth_user_created
 create or replace function public.prevent_role_change()
 returns trigger
 language plpgsql
+set search_path = public
 as $$
 begin
-  if new.role is distinct from old.role and coalesce(current_setting('role', true), '') <> 'service_role' then
+  if new.role is distinct from old.role
+    and coalesce(current_setting('role', true), '') not in ('service_role', 'postgres')
+    and current_user not in ('postgres', 'supabase_admin') then
     raise exception 'Users cannot change their own role.';
   end if;
   new.updated_at := now();
@@ -183,6 +186,7 @@ create or replace function public.format_simulated_sms(
 returns text
 language sql
 immutable
+set search_path = public
 as $$
   select case p_lang
     -- NEEDS REVIEW: Sinhala simulated SMS template
@@ -446,3 +450,36 @@ begin
   return v_resp;
 end;
 $$;
+
+-- Tighten function execution privileges: never expose privileged RPCs to anon/public.
+revoke execute on function public.is_officer_for_area(uuid) from public, anon;
+grant execute on function public.is_officer_for_area(uuid) to authenticated;
+
+revoke execute on function public.my_household_area_id() from public, anon;
+grant execute on function public.my_household_area_id() to authenticated;
+
+revoke execute on function public.create_alert(uuid, public.hazard_type, public.alert_level, text, integer) from public, anon;
+grant execute on function public.create_alert(uuid, public.hazard_type, public.alert_level, text, integer) to authenticated;
+
+revoke execute on function public.close_alert(uuid) from public, anon;
+grant execute on function public.close_alert(uuid) to authenticated;
+
+revoke execute on function public.list_area_buddies(uuid) from public, anon;
+grant execute on function public.list_area_buddies(uuid) to authenticated;
+
+revoke execute on function public.get_pending_buddy_nominations() from public, anon;
+grant execute on function public.get_pending_buddy_nominations() to authenticated;
+
+revoke execute on function public.respond_buddy_nomination(uuid, boolean) from public, anon;
+grant execute on function public.respond_buddy_nomination(uuid, boolean) to authenticated;
+
+revoke execute on function public.get_buddy_check_requests() from public, anon;
+grant execute on function public.get_buddy_check_requests() to authenticated;
+
+revoke execute on function public.submit_buddy_report(uuid, uuid, public.response_status, public.need_type) from public, anon;
+grant execute on function public.submit_buddy_report(uuid, uuid, public.response_status, public.need_type) to authenticated;
+
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+revoke execute on function public.prevent_role_change() from public, anon, authenticated;
+revoke execute on function public.validate_household_buddy() from public, anon, authenticated;
+revoke execute on function public.enforce_response_update() from public, anon, authenticated;

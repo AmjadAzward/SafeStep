@@ -81,6 +81,8 @@ create table if not exists public.households (
 
 create index if not exists idx_households_area on public.households (area_id);
 create index if not exists idx_households_buddy on public.households (buddy_household_id);
+create index if not exists idx_households_registered_by on public.households (registered_by);
+create index if not exists idx_officer_areas_area on public.officer_areas (area_id);
 
 create table if not exists public.alerts (
   id uuid primary key default gen_random_uuid(),
@@ -96,6 +98,7 @@ create table if not exists public.alerts (
 );
 
 create index if not exists idx_alerts_area_status on public.alerts (area_id, status, created_at desc);
+create index if not exists idx_alerts_created_by on public.alerts (created_by);
 
 create table if not exists public.responses (
   id uuid primary key default gen_random_uuid(),
