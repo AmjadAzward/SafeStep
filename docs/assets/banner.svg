@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="SafeStep — Community Alert and Accountability Prototype">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B3E40"/>
+      <stop offset="52%" stop-color="#0F5C5E"/>
+      <stop offset="100%" stop-color="#134E4A"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B42318"/>
+      <stop offset="33%" stop-color="#D97706"/>
+      <stop offset="66%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Main canvas -->
+  <rect width="1280" height="340" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="340" rx="20" fill="url(#grid)"/>
+
+  <!-- Subtle contour rings on right -->
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5">
+    <circle cx="1070" cy="170" r="95"/>
+    <circle cx="1070" cy="170" r="155"/>
+    <circle cx="1070" cy="170" r="215"/>
+    <circle cx="1070" cy="170" r="280"/>
+  </g>
+
+  <!-- Top severity accent rail -->
+  <rect x="0" y="0" width="1280" height="8" rx="4" fill="url(#accentBar)"/>
+
+  <!-- Left brand shield mark -->
+  <g transform="translate(76, 86)">
+    <rect width="92" height="92" rx="24" fill="url(#cardGlow)" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5"/>
+    <path d="M46 18L22 28.4v18.4c0 14.6 10.2 27.9 24 31.2 13.8-3.3 24-16.6 24-31.2V28.4L46 18z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+    <path d="M35.5 47.5l7.2 7.2 14.4-15" fill="none" stroke="#6EE7B7" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Brand title & tagline -->
+  <text x="196" y="128" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">SafeStep</text>
+  <text x="198" y="168" fill="#D1FAE5" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.2">Community Alert &amp; Accountability Prototype</text>
+
+  <!-- Subtitle -->
+  <text x="76" y="226" fill="#E2E8F0" font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif" font-size="18" font-weight="400">Clear actions for every household. Live priority ranking for duty officers.</text>
+  <text x="76" y="256" fill="#99F6E4" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="600">ENGLISH · SINHALA · TAMIL  |  RLS  |  BUDDY CHECK  |  OFFLINE QUEUE</text>
+
+  <!-- Simulated disclaimer pill -->
+  <g transform="translate(76, 276)">
+    <rect width="336" height="32" rx="16" fill="#FEF3C7" fill-opacity="0.16" stroke="#FCD34D" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="18" cy="16" r="4" fill="#FCD34D"/>
+    <text x="32" y="21" fill="#FDE68A" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.2">SIMULATED ALERT, NOT AN OFFICIAL WARNING</text>
+  </g>
+
+  <!-- Right-side compact status card preview -->
+  <g transform="translate(888, 66)">
+    <rect width="316" height="208" rx="20" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+    <text x="24" y="38" fill="#CCFBF1" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2">LIVE PRIORITY QUEUE</text>
+
+    <!-- Row 1: Need help -->
+    <rect x="24" y="56" width="268" height="40" rx="10" fill="#B42318" fill-opacity="0.88"/>
+    <text x="38" y="81" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" font-weight="700">Need help · Medical</text>
+    <text x="278" y="81" text-anchor="end" fill="#FEE4E2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">190 pts</text>
+
+    <!-- Row 2: No response -->
+    <rect x="24" y="106" width="268" height="40" rx="10" fill="#B54708" fill-opacity="0.86"/>
+    <text x="38" y="131" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" font-weight="700">No response · Elderly</text>
+    <text x="278" y="131" text-anchor="end" fill="#FEF0C7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">90 pts</text>
+
+    <!-- Row 3: Safe -->
+    <rect x="24" y="156" width="268" height="40" rx="10" fill="#067647" fill-opacity="0.86"/>
+    <text x="38" y="181" fill="#FFFFFF" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-size="13" font-weight="700">Safe · Buddy confirmed</text>
+    <text x="278" y="181" text-anchor="end" fill="#D1FADF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">Last</text>
+  </g>
+</svg>
