@@ -401,12 +401,6 @@ export function AuthPage() {
             </div>
           </div>
         </div>
-
-        {/* Footer metadata */}
-        <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400">
-          <span>English · සිංහල · தமிழ்</span>
-          <span>PostgreSQL · Auth · RLS · Realtime</span>
-        </div>
       </section>
     </div>
   );
