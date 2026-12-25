@@ -22,7 +22,6 @@ export interface Translations {
   authSignupSubtitle: string;
   authSecurityNote: string;
   authPlatformLabel: string;
-  authHeroBadge: string;
   authHeroTitle: string;
   authHeroBody: string;
   authPreviewQueueTitle: string;
@@ -314,7 +313,6 @@ const en: Translations = {
   authSignupSubtitle: 'Register once to receive alerts and protect your household.',
   authSecurityNote: 'Public sign-up creates resident accounts only. Protected by Row Level Security.',
   authPlatformLabel: 'SafeStep Platform',
-  authHeroBadge: 'Real-time household triage',
   authHeroTitle: 'Turn every alert into a verified response.',
   authHeroBody:
     'Clear flood and landslide actions for residents in English, Sinhala, and Tamil. Transparent priority ranking and accountability for duty officers.',
@@ -663,7 +661,6 @@ const si: Translations = {
   authSignupSubtitle: 'අනතුරු ඇඟවීම් ලබා ගැනීමට සහ ඔබේ නිවස ආරක්ෂා කිරීමට ලියාපදිංචි වන්න.', // NEEDS REVIEW
   authSecurityNote: 'පොදු ලියාපදිංචිය නිවැසි ගිණුම් පමණක් සාදයි. RLS මගින් ආරක්ෂිතයි.', // NEEDS REVIEW
   authPlatformLabel: 'SafeStep වේදිකාව', // NEEDS REVIEW
-  authHeroBadge: 'සජීවී නිවෙස් ප්‍රමුඛතාකරණය', // NEEDS REVIEW
   authHeroTitle: 'සෑම අනතුරු ඇඟවීමක්ම තහවුරු කළ ප්‍රතිචාරයක් බවට පත් කරන්න.', // NEEDS REVIEW
   authHeroBody:
     'සිංහල, දෙමළ සහ ඉංග්‍රීසි භාෂාවලින් ගංවතුර සහ නායයෑම් පියවර. නිලධාරීන් සඳහා විනිවිද පෙනෙන ප්‍රමුඛතා ලැයිස්තුව.', // NEEDS REVIEW
@@ -1011,7 +1008,6 @@ const ta: Translations = {
   authSignupSubtitle: 'எச்சரிக்கைகளைப் பெறவும் உங்கள் வீட்டைப் பாதுகாக்கவும் ஒருமுறை பதிவு செய்யுங்கள்.', // NEEDS REVIEW
   authSecurityNote: 'பொதுப் பதிவு குடியிருப்பாளர் கணக்குகளை மட்டுமே உருவாக்கும். RLS மூலம் பாதுகாக்கப்படுகிறது.', // NEEDS REVIEW
   authPlatformLabel: 'SafeStep தளம்', // NEEDS REVIEW
-  authHeroBadge: 'நேரடி வீட்டு முன்னுரிமை', // NEEDS REVIEW
   authHeroTitle: 'ஒவ்வொரு எச்சரிக்கையையும் உறுதியான பதிலாக மாற்றுங்கள்.', // NEEDS REVIEW
   authHeroBody:
     'தமிழ், சிங்களம் மற்றும் ஆங்கிலத்தில் தெளிவான வெள்ளம் மற்றும் மண்சரிவு நடவடிக்கைகள். அதிகாரிகளுக்கு வெளிப்படையான முன்னுரிமைப் பட்டியல்.', // NEEDS REVIEW

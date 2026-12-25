@@ -10,7 +10,6 @@ import {
   Eye,
   EyeOff,
   Lock,
-  ShieldCheck,
   Users,
   WifiOff,
 } from 'lucide-react';
@@ -332,12 +331,6 @@ export function AuthPage() {
         {/* Hero Headline & Floating Product Bento */}
         <div className="relative flex flex-1 flex-col justify-center max-w-xl space-y-8">
           <div className="space-y-4">
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/25 bg-teal-400/10 px-3 py-1 text-[11px] font-semibold text-teal-200">
-                <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                {t.authHeroBadge}
-              </span>
-            </div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.06]">
               {t.authHeroTitle}
             </h2>
