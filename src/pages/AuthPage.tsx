@@ -92,7 +92,7 @@ export function AuthPage() {
             </span>
           </div>
           <span className="hidden text-xs font-semibold text-ink-subtle lg:inline-block">
-            SafeStep Platform
+            {t.authPlatformLabel}
           </span>
 
           <div
@@ -129,12 +129,10 @@ export function AuthPage() {
         <div className="mx-auto my-8 w-full max-w-[400px] lg:my-auto">
           <div className="mb-7 space-y-1.5">
             <h1 className="font-display text-[28px] font-extrabold tracking-tight text-obsidian sm:text-3xl">
-              {tab === 'signin' ? 'Sign in to SafeStep' : 'Create resident account'}
+              {tab === 'signin' ? t.authWelcomeTitle : t.authSignupTitle}
             </h1>
             <p className="text-sm text-ink-muted">
-              {tab === 'signin'
-                ? 'Access live alerts for your area or manage household responses.'
-                : 'Register once to receive alerts and protect your household.'}
+              {tab === 'signin' ? t.authWelcomeSubtitle : t.authSignupSubtitle}
             </p>
           </div>
 
@@ -165,7 +163,7 @@ export function AuthPage() {
                   : 'text-ink-muted hover:text-ink'
               }`}
             >
-              Sign up
+              {t.signUpTab}
             </button>
           </div>
 
@@ -241,13 +239,13 @@ export function AuthPage() {
                   autoComplete={tab === 'signin' ? 'current-password' : 'new-password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 6 characters"
+                  placeholder={t.passwordPlaceholder}
                   className="input-modern h-11 w-full rounded-xl pl-3.5 pr-10 text-sm placeholder:text-ink-subtle"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? t.authHidePassword : t.authShowPassword}
                   className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-ink-subtle hover:bg-surface-subtle hover:text-ink"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -269,7 +267,7 @@ export function AuthPage() {
           {mode === 'demo' && (
             <div className="mt-7 space-y-2.5 border-t border-line pt-6">
               <p className="text-[11px] font-bold uppercase tracking-widest text-ink-subtle">
-                Quick Access Accounts
+                {t.authQuickAccess}
               </p>
               {DEMO_ACCOUNTS.map((acct) => {
                 const isBuddy = acct.email.startsWith('buddy@');
@@ -310,7 +308,7 @@ export function AuthPage() {
 
         <p className="flex items-center justify-center gap-1.5 text-center text-[11.5px] text-ink-subtle">
           <Lock className="h-3 w-3 shrink-0 text-brand" aria-hidden="true" />
-          <span>Public sign-up creates resident accounts only. Protected by Row Level Security.</span>
+          <span>{t.authSecurityNote}</span>
         </p>
       </section>
 
@@ -326,7 +324,7 @@ export function AuthPage() {
               SafeStep
             </p>
             <p className="mt-0.5 text-xs font-medium text-slate-400">
-              Community Alert &amp; Accountability
+              {t.brandSubtitle}
             </p>
           </div>
         </div>
@@ -337,15 +335,14 @@ export function AuthPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-400/25 bg-teal-400/10 px-3 py-1 text-[11px] font-semibold text-teal-200">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                Real-time household triage
+                {t.authHeroBadge}
               </span>
             </div>
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.06]">
-              Turn every alert into a verified response.
+              {t.authHeroTitle}
             </h2>
             <p className="text-[15px] leading-relaxed text-slate-300 sm:text-base">
-              Clear flood and landslide actions for residents in English, Sinhala, and Tamil.
-              Transparent priority ranking and accountability for duty officers.
+              {t.authHeroBody}
             </p>
           </div>
 
@@ -354,51 +351,51 @@ export function AuthPage() {
             <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-4 backdrop-blur-md sm:col-span-2">
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-mono text-[10.5px] font-semibold uppercase tracking-widest text-teal-300">
-                  Live Priority Queue
+                  {t.authPreviewQueueTitle}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-300">
                   <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  Synced
+                  {t.authPreviewSynced}
                 </span>
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between rounded-xl border border-rose-400/20 bg-rose-500/15 px-3 py-2 text-xs">
                   <span className="flex items-center gap-2 font-semibold text-rose-100">
                     <AlertTriangle className="h-3.5 w-3.5 text-rose-300" />
-                    Need help · Medical · Elderly
+                    {t.authPreviewNeedHelp}
                   </span>
-                  <span className="font-mono font-bold text-rose-200 tabular-nums">180 pts</span>
+                  <span className="font-mono font-bold text-rose-200 tabular-nums">{t.authPreviewNeedHelpSub}</span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl border border-amber-400/20 bg-amber-500/15 px-3 py-2 text-xs">
                   <span className="flex items-center gap-2 font-semibold text-amber-100">
                     <Clock className="h-3.5 w-3.5 text-amber-300" />
-                    No response · High · Mobility
+                    {t.authPreviewNoResponse}
                   </span>
-                  <span className="font-mono font-bold text-amber-200 tabular-nums">100 pts</span>
+                  <span className="font-mono font-bold text-amber-200 tabular-nums">{t.authPreviewNoResponseSub}</span>
                 </div>
                 <div className="flex items-center justify-between rounded-xl border border-emerald-400/20 bg-emerald-500/12 px-3 py-2 text-xs">
                   <span className="flex items-center gap-2 font-semibold text-emerald-100">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
-                    Safe · Confirmed
+                    {t.authPreviewSafe}
                   </span>
-                  <span className="font-mono text-[10.5px] font-bold uppercase text-emerald-200">Last</span>
+                  <span className="font-mono text-[10.5px] font-bold uppercase text-emerald-200">{t.authPreviewLast}</span>
                 </div>
               </div>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <Users className="mb-2 h-4.5 w-4.5 text-indigo-300" aria-hidden="true" />
-              <p className="font-display text-sm font-bold text-white">Privacy-first Buddy Check</p>
+              <p className="font-display text-sm font-bold text-white">{t.authFeatureBuddyTitle}</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                Neighbours see only the household name once the reply window expires.
+                {t.authFeatureBuddyBody}
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
               <WifiOff className="mb-2 h-4.5 w-4.5 text-amber-300" aria-hidden="true" />
-              <p className="font-display text-sm font-bold text-white">Offline Saved Reply</p>
+              <p className="font-display text-sm font-bold text-white">{t.authFeatureOfflineTitle}</p>
               <p className="mt-1 text-xs leading-relaxed text-slate-400">
-                Failed replies stay queued locally and auto-send on reconnect without duplicates.
+                {t.authFeatureOfflineBody}
               </p>
             </div>
           </div>

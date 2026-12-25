@@ -101,13 +101,14 @@ export function HazardPill({
 }
 
 export function SourceBadge({ source, status }: { source: ReportSource; status: ResponseStatus }) {
+  const { t } = useApp();
   if (status === 'none' || source === 'self') return null;
 
   if (source === 'buddy') {
     return (
       <span className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[10.5px] font-semibold text-indigo-700 whitespace-nowrap">
         <Users className="h-3 w-3" aria-hidden="true" />
-        Buddy
+        {t.buddySourceBadge}
       </span>
     );
   }
@@ -115,7 +116,7 @@ export function SourceBadge({ source, status }: { source: ReportSource; status: 
   return (
     <span className="inline-flex items-center gap-1 rounded-md border border-brand-border bg-brand-soft px-2 py-0.5 text-[10.5px] font-semibold text-brand-hover whitespace-nowrap">
       <PhoneCall className="h-3 w-3" aria-hidden="true" />
-      Officer
+      {t.officerSourceBadge}
     </span>
   );
 }

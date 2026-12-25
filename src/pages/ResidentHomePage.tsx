@@ -27,17 +27,16 @@ import {
 import { HazardPill, ResponseStatusBadge } from '../components/StatusBadges';
 import type {
   Alert,
-  AlertLevel,
   BuddyCheckRequest,
-  HazardType,
   HouseholdResponse,
   NeedType,
   PendingBuddyNomination,
   PendingReply,
   ResponseStatus,
 } from '../types/domain';
+import type { Translations } from '../i18n/translations';
 
-function computeWindowState(iso: string, replyMinutes: number, nowMs: number) {
+function computeWindowState(iso: string, replyMinutes: number, nowMs: number, t: Translations) {
   const totalMs = replyMinutes * 60000;
   const elapsedMs = Math.max(0, nowMs - Date.parse(iso));
   const diffMin = Math.floor(elapsedMs / 60000);
@@ -45,17 +44,18 @@ function computeWindowState(iso: string, replyMinutes: number, nowMs: number) {
   const percent = Math.min(100, Math.round((elapsedMs / totalMs) * 100));
 
   if (remaining <= 0) {
+    const overdue = Math.abs(remaining);
     return {
-      label: `${Math.abs(remaining)}m overdue`,
-      fullLabel: `${Math.abs(remaining)} min past reply window`,
+      label: t.timeOverdueShort(overdue),
+      fullLabel: t.timeOverdueFull(overdue),
       expired: true,
       percent: 100,
       remaining,
     };
   }
   return {
-    label: `${remaining}m left`,
-    fullLabel: `${remaining} min left to reply`,
+    label: t.timeLeftShort(remaining),
+    fullLabel: t.timeLeftFull(remaining),
     expired: false,
     percent,
     remaining,
@@ -104,54 +104,12 @@ function CountdownRing({
   );
 }
 
-function getActionSteps(hazard: HazardType, level: AlertLevel, safeLocation: string): string[] {
-  if (hazard === 'flood') {
-    if (level === 'high') {
-      return [
-        `Move household members to ${safeLocation} using high ground.`,
-        'Never walk or drive through moving floodwater.',
-        'Switch off main power only if it is safe to reach.',
-      ];
-    }
-    if (level === 'medium') {
-      return [
-        'Pack medicines, key documents, water, and a torch.',
-        `Be ready to leave for ${safeLocation} if water rises.`,
-        'Keep mobile phones charged.',
-      ];
-    }
-    return [
-      'Watch drains and low-lying roads for rising water.',
-      `Keep ${safeLocation} noted as your assembly point.`,
-    ];
-  }
-  if (level === 'high') {
-    return [
-      `Leave steep slopes and embankments for ${safeLocation}.`,
-      'Watch for wall cracks, leaning trees, or muddy runoff.',
-      'Check on elderly or mobility-impaired members first.',
-    ];
-  }
-  if (level === 'medium') {
-    return [
-      'Move sleeping and resting areas away from hillside walls.',
-      `Prepare essentials to evacuate to ${safeLocation}.`,
-      'Listen for cracking or rumbling ground sounds.',
-    ];
-  }
-  return [
-    'Keep away from saturated embankments during heavy rain.',
-    `Keep ${safeLocation} noted as your assembly point.`,
-  ];
-}
-
 export function ResidentHomePage() {
   const {
     profile,
     household,
     areas,
     t,
-    language,
     dataVersion,
     isEffectivelyOnline,
     simulatedOffline,
@@ -275,7 +233,7 @@ export function ResidentHomePage() {
     setBuddyMessage(null);
     try {
       await api.respondBuddyNomination(profile.id, targetHouseholdId, accept);
-      setBuddyMessage(accept ? 'Buddy check invitation accepted.' : 'Invitation declined.');
+      setBuddyMessage(accept ? t.buddyAcceptedNotice : t.buddyDeclinedNotice);
       bumpData();
       await loadData();
     } catch (err) {
@@ -300,7 +258,7 @@ export function ResidentHomePage() {
         status,
         needType: null,
       });
-      setBuddyMessage(`Buddy report recorded for ${req.household_name}.`);
+      setBuddyMessage(t.buddyReportRecorded(req.household_name));
       bumpData();
       await loadData();
     } catch (err) {
@@ -329,16 +287,16 @@ export function ResidentHomePage() {
           <Home className="h-7 w-7" aria-hidden="true" />
         </div>
         <h1 className="font-display text-2xl font-extrabold text-obsidian">
-          Complete your household profile
+          {t.completeProfileTitle}
         </h1>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-muted">
-          Register your area, preferred language, and support needs to receive alerts and send one-tap replies.
+          {t.completeProfileBody}
         </p>
         <Link
           to="/household"
           className="press-scale mt-7 inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-obsidian px-6 text-sm font-bold text-white hover:bg-obsidian-soft"
         >
-          <span>Register household</span>
+          <span>{t.registerHouseholdBtn}</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
@@ -346,7 +304,7 @@ export function ResidentHomePage() {
   }
 
   const windowInfo = openAlert
-    ? computeWindowState(openAlert.created_at, openAlert.reply_minutes, nowMs)
+    ? computeWindowState(openAlert.created_at, openAlert.reply_minutes, nowMs, t)
     : null;
   const currentStatus = activeResponse?.status ?? 'none';
   const needTypeLabel =
@@ -359,9 +317,9 @@ export function ResidentHomePage() {
           : null;
 
   const vulnerabilityTags = [
-    household.needs_mobility_help ? 'Mobility help' : null,
-    household.has_elderly ? 'Elderly (65+)' : null,
-    household.has_infant ? 'Infant' : null,
+    household.needs_mobility_help ? t.assistedMobilityShort : null,
+    household.has_elderly ? t.hasElderly : null,
+    household.has_infant ? t.hasInfant : null,
   ].filter((x): x is string => Boolean(x));
 
   return (
@@ -370,7 +328,7 @@ export function ResidentHomePage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-obsidian sm:text-[26px]">
-            {openAlert ? 'Active Alert' : 'Safety Status'}
+            {openAlert ? t.activeAlertHeading : t.safetyStatusHeading}
           </h1>
           <p className="text-sm text-ink-muted">
             {household.name} · {area ? `${area.name}, ${area.district}` : 'Assigned area'}
@@ -409,16 +367,24 @@ export function ResidentHomePage() {
               <div>
                 <h2 className="font-display text-sm font-extrabold text-warn">{t.replySavedLocallyTitle}</h2>
                 <p className="mt-1 text-xs leading-relaxed text-ink">
-                  Queued:{' '}
+                  {t.queuedLabel}:{' '}
                   <strong>
                     {pendingReply.status === 'safe' ? t.statusSafe : t.statusNeedHelp}
-                    {pendingReply.needType ? ` · ${pendingReply.needType}` : ''}
+                    {pendingReply.needType
+                      ? ` · ${
+                          pendingReply.needType === 'medical'
+                            ? t.needMedical
+                            : pendingReply.needType === 'transport'
+                              ? t.needTransport
+                              : t.needSupplies
+                        }`
+                      : ''}
                   </strong>
                   . {t.replySavedLocallyBody}
                 </p>
                 <p className="mt-1 font-mono text-[11px] text-warn tabular-nums">
                   {new Date(pendingReply.queuedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                  {' · '}Attempt {pendingReply.attempts}
+                  {' · '}{t.attemptLabel} {pendingReply.attempts}
                   {sendError ? ` · ${sendError}` : ''}
                 </p>
               </div>
@@ -484,7 +450,7 @@ export function ResidentHomePage() {
                       <CountdownRing
                         percent={windowInfo.percent}
                         expired={windowInfo.expired}
-                        label={windowInfo.expired ? 'Due' : windowInfo.label}
+                        label={windowInfo.expired ? t.dueLabel : windowInfo.label}
                       />
                     </div>
                   )}
@@ -506,28 +472,26 @@ export function ResidentHomePage() {
                 </div>
 
                 {/* Action Steps Template */}
-                {language === 'en' && (
-                  <div className="space-y-2.5">
-                    <p className="text-[11px] font-bold uppercase tracking-widest text-ink-subtle">
-                      Recommended steps
-                    </p>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                      {getActionSteps(openAlert.hazard, openAlert.level, openAlert.safe_location).map(
-                        (step, idx) => (
-                          <div
-                            key={step}
-                            className="rounded-xl border border-line bg-canvas p-3.5 text-xs leading-relaxed text-ink"
-                          >
-                            <span className="mb-1.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-obsidian font-mono text-[10.5px] font-bold text-white">
-                              0{idx + 1}
-                            </span>
-                            <p className="font-medium">{step}</p>
-                          </div>
-                        ),
-                      )}
-                    </div>
+                <div className="space-y-2.5">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-ink-subtle">
+                    {t.recommendedStepsLabel}
+                  </p>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {t.actionSteps(openAlert.hazard, openAlert.level, openAlert.safe_location).map(
+                      (step, idx) => (
+                        <div
+                          key={step}
+                          className="rounded-xl border border-line bg-canvas p-3.5 text-xs leading-relaxed text-ink"
+                        >
+                          <span className="mb-1.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-obsidian font-mono text-[10.5px] font-bold text-white">
+                            0{idx + 1}
+                          </span>
+                          <p className="font-medium">{step}</p>
+                        </div>
+                      ),
+                    )}
                   </div>
-                )}
+                </div>
 
                 {/* Response Dock */}
                 <div className="space-y-4 rounded-2xl border border-line bg-canvas p-4 sm:p-5">
@@ -603,9 +567,9 @@ export function ResidentHomePage() {
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                         {(
                           [
-                            { key: 'medical', label: t.needMedical, icon: Ambulance, hint: '+20 pts' },
-                            { key: 'transport', label: t.needTransport, icon: Car, hint: 'Evacuation' },
-                            { key: 'supplies', label: t.needSupplies, icon: Package, hint: 'Essentials' },
+                            { key: 'medical', label: t.needMedical, icon: Ambulance, hint: t.hintPriority20 },
+                            { key: 'transport', label: t.needTransport, icon: Car, hint: t.hintEvacuation },
+                            { key: 'supplies', label: t.needSupplies, icon: Package, hint: t.hintEssentials },
                           ] as const
                         ).map(({ key, label, icon: Icon, hint }) => {
                           const selected = selectedNeedType === key;
@@ -706,7 +670,7 @@ export function ResidentHomePage() {
                 to="/household"
                 className="inline-flex items-center gap-0.5 rounded-lg border border-line bg-canvas px-2.5 py-1 text-[11px] font-bold text-ink hover:border-line-strong"
               >
-                Edit
+                {t.editShort}
                 <ChevronRight className="h-3 w-3" />
               </Link>
             </div>
@@ -723,7 +687,7 @@ export function ResidentHomePage() {
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-ink-subtle">No extra support needs recorded.</p>
+              <p className="text-xs text-ink-subtle">{t.noExtraNeeds}</p>
             )}
           </section>
 
@@ -759,7 +723,7 @@ export function ResidentHomePage() {
             {pendingNominations.map((nom) => (
               <div key={nom.household_id} className="space-y-2 rounded-xl border border-line bg-canvas p-3">
                 <p className="text-xs font-semibold text-ink">
-                  <strong className="text-obsidian">{nom.household_name}</strong> invited you to be their buddy.
+                  {t.buddyInvitedYou(nom.household_name)}
                 </p>
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
@@ -768,7 +732,7 @@ export function ResidentHomePage() {
                     onClick={() => void handleNomination(nom.household_id, true)}
                     className="min-h-[36px] rounded-lg bg-obsidian px-2 text-xs font-bold text-white hover:bg-obsidian-soft"
                   >
-                    Accept
+                    {t.buddyAccept}
                   </button>
                   <button
                     type="button"
@@ -776,7 +740,7 @@ export function ResidentHomePage() {
                     onClick={() => void handleNomination(nom.household_id, false)}
                     className="min-h-[36px] rounded-lg border border-line bg-surface px-2 text-xs font-semibold text-ink-muted hover:text-ink"
                   >
-                    Decline
+                    {t.buddyDecline}
                   </button>
                 </div>
               </div>
@@ -795,7 +759,7 @@ export function ResidentHomePage() {
                         <HazardPill hazard={req.hazard} level={req.level} />
                       </div>
                       <p className="text-[11.5px] leading-relaxed text-ink-muted">
-                        No reply within {req.reply_minutes}m. Phone first, then report:
+                        {t.buddyCheckShort(req.reply_minutes)}
                       </p>
                       <div className="grid grid-cols-2 gap-1.5">
                         <button
@@ -804,7 +768,7 @@ export function ResidentHomePage() {
                           onClick={() => void handleBuddyReport(req, 'safe')}
                           className="min-h-[38px] rounded-lg bg-safe px-2 text-xs font-bold text-white hover:bg-safe-hover disabled:opacity-60"
                         >
-                          Safe
+                          {t.buddyReportSafe}
                         </button>
                         <button
                           type="button"
@@ -812,7 +776,7 @@ export function ResidentHomePage() {
                           onClick={() => void handleBuddyReport(req, 'need_help')}
                           className="min-h-[38px] rounded-lg bg-danger px-2 text-xs font-bold text-white hover:bg-danger-hover disabled:opacity-60"
                         >
-                          Need help
+                          {t.buddyReportHelp}
                         </button>
                       </div>
                     </div>

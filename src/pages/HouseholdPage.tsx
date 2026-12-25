@@ -89,7 +89,7 @@ export function HouseholdPage() {
       setLanguage(prefLang);
       await refreshHousehold();
       bumpData();
-      setSavedNotice('Household details saved.');
+      setSavedNotice(t.householdSavedNotice);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to save household details.');
     } finally {
@@ -134,10 +134,10 @@ export function HouseholdPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-display truncate text-base font-extrabold text-white">
-                    {name.trim() || 'Your Household'}
+                    {name.trim() || t.yourHouseholdFallback}
                   </p>
                   <p className="truncate text-xs text-slate-300">
-                    {selectedArea ? `${selectedArea.name}, ${selectedArea.district}` : 'Select area'}
+                    {selectedArea ? `${selectedArea.name}, ${selectedArea.district}` : t.selectAreaFallback}
                   </p>
                 </div>
               </div>
@@ -145,10 +145,10 @@ export function HouseholdPage() {
               <div className="flex items-center justify-between rounded-xl border border-white/12 bg-white/[0.06] px-3.5 py-2.5">
                 <div className="flex items-center gap-2 text-xs font-semibold text-teal-200">
                   <ShieldCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-                  Priority Bonus
+                  {t.priorityBonusLabel}
                 </div>
                 <span className="font-mono text-lg font-extrabold text-white tabular-nums">
-                  +{priorityBonus} pts
+                  +{priorityBonus} {t.ptsShort}
                 </span>
               </div>
 
@@ -157,13 +157,13 @@ export function HouseholdPage() {
                   {prefLang}
                 </span>
                 {hasElderly && (
-                  <span className="rounded-md bg-teal-400/20 px-2 py-0.5 text-teal-100">Elderly +10</span>
+                  <span className="rounded-md bg-teal-400/20 px-2 py-0.5 text-teal-100">{t.assistedElderlyShort} +10</span>
                 )}
                 {hasInfant && (
-                  <span className="rounded-md bg-teal-400/20 px-2 py-0.5 text-teal-100">Infant +10</span>
+                  <span className="rounded-md bg-teal-400/20 px-2 py-0.5 text-teal-100">{t.assistedInfantShort} +10</span>
                 )}
                 {needsMobilityHelp && (
-                  <span className="rounded-md bg-amber-400/20 px-2 py-0.5 text-amber-100">Mobility +20</span>
+                  <span className="rounded-md bg-amber-400/20 px-2 py-0.5 text-amber-100">{t.assistedMobilityShort} +20</span>
                 )}
               </div>
             </div>
@@ -172,16 +172,16 @@ export function HouseholdPage() {
           <div className="panel p-4 flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
             <Lock className="mt-0.5 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
             <span>
-              Only your household and assigned area officers can read this record. Other residents cannot see your phone, address, or needs.
+              {t.householdPrivacyNote}
             </span>
           </div>
 
           {household && (
             <div className="panel border-danger-border bg-danger-soft/45 p-4 space-y-3">
               <div>
-                <h2 className="font-display text-sm font-extrabold text-danger">Danger zone</h2>
+                <h2 className="font-display text-sm font-extrabold text-danger">{t.dangerZoneTitle}</h2>
                 <p className="mt-0.5 text-xs text-ink-muted">
-                  Deletes your household, alert responses, and simulated SMS logs permanently.
+                  {t.dangerZoneBody}
                 </p>
               </div>
               <button
@@ -218,9 +218,9 @@ export function HouseholdPage() {
           <section className="space-y-4 p-5 sm:p-6">
             <div>
               <h2 className="font-display text-base font-extrabold text-obsidian">
-                Identity &amp; Area
+                {t.identitySectionTitle}
               </h2>
-              <p className="text-xs text-ink-subtle">Used to deliver alerts for your ward.</p>
+              <p className="text-xs text-ink-subtle">{t.identitySectionSubtitle}</p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -315,17 +315,17 @@ export function HouseholdPage() {
                 {t.supportNeedsTitle}
               </legend>
               <p className="text-xs text-ink-subtle">
-                Helps officers prioritize vulnerable households fairly.
+                {t.supportNeedsSubtitle}
               </p>
             </div>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
               {[
-                { id: 'need-elderly', label: t.hasElderly, pts: '+10 pts', checked: hasElderly, set: setHasElderly },
-                { id: 'need-infant', label: t.hasInfant, pts: '+10 pts', checked: hasInfant, set: setHasInfant },
+                { id: 'need-elderly', label: t.hasElderly, pts: `+10 ${t.ptsShort}`, checked: hasElderly, set: setHasElderly },
+                { id: 'need-infant', label: t.hasInfant, pts: `+10 ${t.ptsShort}`, checked: hasInfant, set: setHasInfant },
                 {
                   id: 'need-mobility',
                   label: t.needsMobilityHelp,
-                  pts: '+20 pts',
+                  pts: `+20 ${t.ptsShort}`,
                   checked: needsMobilityHelp,
                   set: setNeedsMobilityHelp,
                 },

@@ -40,14 +40,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/auth': 'Sign In | SafeStep',
-      '/officer': 'Officer Dashboard | SafeStep',
-      '/household': 'Household Profile | SafeStep',
-      '/sms-log': 'SMS Dispatch Log | SafeStep',
-      '/': 'Resident Alerts | SafeStep',
+      '/auth': `${t.signIn} | SafeStep`,
+      '/officer': `${t.officerTitle} | SafeStep`,
+      '/household': `${t.navHousehold} | SafeStep`,
+      '/sms-log': `${t.smsLogTitle} | SafeStep`,
+      '/': `${t.pageResidentAlerts} | SafeStep`,
     };
-    document.title = titles[location.pathname] ?? 'SafeStep | Community Alert & Accountability';
-  }, [location.pathname]);
+    document.title = titles[location.pathname] ?? `SafeStep | ${t.brandSubtitle}`;
+  }, [location.pathname, t]);
 
   // Full-bleed split-screen template for unauthenticated /auth
   if (!profile && location.pathname === '/auth') {
@@ -62,20 +62,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navItems = isOfficer
     ? [
-        { to: '/officer', label: t.navOfficer, icon: ClipboardList, desc: 'Live triage' },
-        { to: '/sms-log', label: t.navSmsLog, icon: MessageSquareText, desc: 'Dispatch log' },
+        { to: '/officer', label: t.navOfficer, icon: ClipboardList },
+        { to: '/sms-log', label: t.navSmsLog, icon: MessageSquareText },
       ]
     : [
-        { to: '/', label: t.navHome, icon: BellRing, desc: 'Active alerts' },
-        { to: '/household', label: t.navHousehold, icon: Home, desc: 'Profile & buddy' },
-        { to: '/sms-log', label: t.navSmsLog, icon: MessageSquareText, desc: 'Messages' },
+        { to: '/', label: t.navHome, icon: BellRing },
+        { to: '/household', label: t.navHousehold, icon: Home },
+        { to: '/sms-log', label: t.navSmsLog, icon: MessageSquareText },
       ];
 
   const pageTitle = (() => {
-    if (location.pathname === '/officer') return 'Command Dashboard';
+    if (location.pathname === '/officer') return t.pageCommandDashboard;
     if (location.pathname === '/household') return t.registrationTitle;
-    if (location.pathname === '/sms-log') return 'SMS Dispatch Log';
-    return 'Resident Alerts';
+    if (location.pathname === '/sms-log') return t.pageSmsDispatchLog;
+    return t.pageResidentAlerts;
   })();
 
   const handleResetDemo = () => {
@@ -104,14 +104,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 SafeStep
               </p>
               <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-wider text-ink-subtle">
-                {isOfficer ? 'Officer Console' : 'Resident Portal'}
+                {isOfficer ? t.officerConsole : t.residentPortal}
               </p>
             </div>
           </div>
 
           <div className="flex-1 overflow-y-auto px-3 py-4">
             <p className="mb-2 px-2.5 text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
-              Workspace
+              {t.workspaceLabel}
             </p>
             <nav aria-label="Sidebar Navigation" className="space-y-1">
               {navItems.map(({ to, label, icon: Icon }) => (
@@ -146,7 +146,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {/* Quick preferences inside sidebar */}
             <div className="mt-6 space-y-3 border-t border-line pt-5">
               <p className="px-2.5 text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
-                Preferences
+                {t.preferencesLabel}
               </p>
 
               <div className="px-2">
@@ -192,7 +192,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       ) : (
                         <Wifi className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
                       )}
-                      <span>{simulatedOffline ? 'Offline test ON' : 'Connection live'}</span>
+                      <span>{simulatedOffline ? t.offlineTestOn : t.connectionLive}</span>
                     </span>
                   </button>
                 </div>
@@ -206,7 +206,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     className="flex w-full items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted hover:border-line-strong hover:text-ink"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{resetDone ? 'Data reset' : 'Reset data'}</span>
+                    <span>{resetDone ? t.dataResetDone : t.resetData}</span>
                   </button>
                 </div>
               )}
@@ -278,7 +278,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 className={`h-1.5 w-1.5 rounded-full ${isEffectivelyOnline ? 'live-dot bg-safe' : 'bg-danger'}`}
                 aria-hidden="true"
               />
-              {isEffectivelyOnline ? 'Synced' : 'Offline'}
+              {isEffectivelyOnline ? t.syncedLabel : t.offlineStatus}
             </span>
 
             {/* Mobile language switcher */}

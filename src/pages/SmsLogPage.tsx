@@ -10,10 +10,10 @@ function detectMessageLang(message: string): AppLanguage {
   return 'en';
 }
 
-const LANG_BADGE: Record<AppLanguage, { label: string; cls: string }> = {
-  en: { label: 'English', cls: 'border-brand-border bg-brand-soft text-brand-hover' },
-  si: { label: 'Sinhala', cls: 'border-indigo-200 bg-indigo-50 text-indigo-700' },
-  ta: { label: 'Tamil', cls: 'border-amber-200 bg-amber-50 text-amber-800' },
+const LANG_BADGE: Record<AppLanguage, { cls: string }> = {
+  en: { cls: 'border-brand-border bg-brand-soft text-brand-hover' },
+  si: { cls: 'border-indigo-200 bg-indigo-50 text-indigo-700' },
+  ta: { cls: 'border-amber-200 bg-amber-50 text-amber-800' },
 };
 
 export function SmsLogPage() {
@@ -89,15 +89,21 @@ export function SmsLogPage() {
     }
   };
 
+  const langBadgeLabel: Record<AppLanguage, string> = {
+    en: t.langEnglish,
+    si: t.langSinhala,
+    ta: t.langTamil,
+  };
+
   return (
     <div className="space-y-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-1">
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-obsidian sm:text-[28px]">
-            SMS Dispatch Log
+            {t.smsLogTitle}
           </h1>
           <p className="text-sm text-ink-muted">
-            Simulated message archive preview — no real carrier SMS messages are sent.
+            {t.smsLogSubtitle}
           </p>
         </div>
 
@@ -107,7 +113,7 @@ export function SmsLogPage() {
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter by household or text…"
+            placeholder={t.smsSearchPlaceholder}
             className="input-modern h-10 w-full rounded-xl pl-9 pr-3 text-sm"
           />
         </div>
@@ -122,10 +128,10 @@ export function SmsLogPage() {
           >
             {(
               [
-                { key: 'all', label: 'All' },
-                { key: 'en', label: 'English' },
-                { key: 'si', label: 'Sinhala' },
-                { key: 'ta', label: 'Tamil' },
+                { key: 'all', label: t.filterAll },
+                { key: 'en', label: t.langEnglish },
+                { key: 'si', label: t.langSinhala },
+                { key: 'ta', label: t.langTamil },
               ] as const
             ).map((chip) => (
               <button
@@ -148,7 +154,7 @@ export function SmsLogPage() {
             ))}
           </div>
           <p className="text-xs font-semibold text-ink-subtle tabular-nums">
-            {filtered.length} message{filtered.length === 1 ? '' : 's'}
+            {t.smsMessageCount(filtered.length)}
           </p>
         </div>
       )}
@@ -174,12 +180,10 @@ export function SmsLogPage() {
             <MessageSquareText className="h-6 w-6" aria-hidden="true" />
           </div>
           <p className="font-display text-base font-extrabold text-obsidian">
-            No simulated SMS entries found
+            {t.smsEmptyTitle}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
-            {isOfficer
-              ? 'Messages are logged automatically whenever an alert is dispatched.'
-              : 'Messages sent to your household will appear here.'}
+            {isOfficer ? t.smsEmptyOfficer : t.smsEmptyResident}
           </p>
         </div>
       ) : (
@@ -201,7 +205,7 @@ export function SmsLogPage() {
                   <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-display text-sm font-extrabold text-obsidian">
-                        {entry.household_name ?? 'Household'}
+                        {entry.household_name ?? t.yourHouseholdFallback}
                       </span>
                       {entry.area_name && (
                         <span className="rounded-md bg-surface-subtle px-2 py-0.5 text-[10.5px] font-semibold text-ink-muted">
@@ -209,7 +213,7 @@ export function SmsLogPage() {
                         </span>
                       )}
                       <span className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase ${langMeta.cls}`}>
-                        {langMeta.label}
+                        {langBadgeLabel[entry.detectedLang]}
                       </span>
                     </div>
                     <time className="font-mono text-[10.5px] text-ink-subtle tabular-nums">
@@ -237,12 +241,12 @@ export function SmsLogPage() {
                       {isCopied ? (
                         <>
                           <Check className="h-3 w-3 text-safe" />
-                          <span className="text-safe">Copied</span>
+                          <span className="text-safe">{t.copiedBtn}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3 w-3" />
-                          <span>Copy</span>
+                          <span>{t.copyBtn}</span>
                         </>
                       )}
                     </button>
@@ -261,7 +265,7 @@ export function SmsLogPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2 text-xs font-semibold text-teal-200">
                       <Smartphone className="h-4 w-4" aria-hidden="true" />
-                      <span>Simulated Handset Preview</span>
+                      <span>{t.smsHandsetTitle}</span>
                     </div>
                     <button
                       type="button"
@@ -271,12 +275,12 @@ export function SmsLogPage() {
                       {copiedId === activeEntry.id ? (
                         <>
                           <Check className="h-3.5 w-3.5 text-emerald-300" />
-                          <span>Copied</span>
+                          <span>{t.copiedBtn}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5" />
-                          <span>Copy</span>
+                          <span>{t.copyBtn}</span>
                         </>
                       )}
                     </button>
@@ -286,16 +290,16 @@ export function SmsLogPage() {
                   <div className="mx-auto max-w-[300px] rounded-[28px] border-[5px] border-slate-700/90 bg-slate-50 p-4 text-ink shadow-xl">
                     <div className="mx-auto mb-3 h-1.5 w-14 rounded-full bg-slate-300" />
                     <div className="mb-3 border-b border-line pb-2 text-center">
-                      <p className="text-[11px] font-bold text-obsidian">SafeStep Alert</p>
+                      <p className="text-[11px] font-bold text-obsidian">{t.smsAlertHeader}</p>
                       <p className="text-[10px] text-ink-subtle">
-                        To: {activeEntry.household_name ?? 'Household'}
+                        {t.smsToPrefix}: {activeEntry.household_name ?? t.yourHouseholdFallback}
                       </p>
                     </div>
                     <div className="rounded-2xl rounded-tl-sm bg-obsidian px-3.5 py-3 text-[12px] leading-relaxed text-slate-100 shadow-xs break-words [overflow-wrap:anywhere]">
                       {activeEntry.message}
                     </div>
                     <p className="mt-2 font-mono text-[10px] text-ink-subtle tabular-nums">
-                      {new Date(activeEntry.created_at).toLocaleString()} · Simulated
+                      {new Date(activeEntry.created_at).toLocaleString()} · {t.smsSimulatedTag}
                     </p>
                   </div>
                 </div>
