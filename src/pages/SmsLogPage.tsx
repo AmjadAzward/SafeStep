@@ -1,8 +1,20 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { MessageSquareText, Search } from 'lucide-react';
+import { Check, Copy, MessageSquareText, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
-import type { SmsLogEntry } from '../types/domain';
+import type { AppLanguage, SmsLogEntry } from '../types/domain';
+
+function detectMessageLang(message: string): AppLanguage {
+  if (/[\u0D80-\u0DFF]/.test(message)) return 'si';
+  if (/[\u0B80-\u0BFF]/.test(message)) return 'ta';
+  return 'en';
+}
+
+const LANG_BADGE: Record<AppLanguage, { label: string; cls: string }> = {
+  en: { label: 'English', cls: 'border-brand-border bg-brand-soft text-brand' },
+  si: { label: 'Sinhala', cls: 'border-indigo-200 bg-indigo-50 text-indigo-800' },
+  ta: { label: 'Tamil', cls: 'border-amber-200 bg-amber-50 text-amber-900' },
+};
 
 export function SmsLogPage() {
   const { profile, household, officerAreas, dataVersion, t } = useApp();
@@ -10,6 +22,8 @@ export function SmsLogPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
+  const [langFilter, setLangFilter] = useState<'all' | AppLanguage>('all');
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const isOfficer = profile?.role === 'officer';
   const areaIds = useMemo(() => officerAreas.map((a) => a.id), [officerAreas]);
@@ -37,13 +51,37 @@ export function SmsLogPage() {
     void load();
   }, [load, dataVersion]);
 
+  const decorated = useMemo(
+    () => entries.map((e) => ({ ...e, detectedLang: detectMessageLang(e.message) })),
+    [entries],
+  );
+
+  const counts = useMemo(() => {
+    const out = { all: decorated.length, en: 0, si: 0, ta: 0 };
+    for (const item of decorated) out[item.detectedLang] += 1;
+    return out;
+  }, [decorated]);
+
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    if (!q) return entries;
-    return entries.filter((entry) =>
-      `${entry.household_name ?? ''} ${entry.area_name ?? ''} ${entry.message}`.toLowerCase().includes(q),
-    );
-  }, [entries, search]);
+    return decorated.filter((entry) => {
+      if (langFilter !== 'all' && entry.detectedLang !== langFilter) return false;
+      if (!q) return true;
+      return `${entry.household_name ?? ''} ${entry.area_name ?? ''} ${entry.message}`
+        .toLowerCase()
+        .includes(q);
+    });
+  }, [decorated, langFilter, search]);
+
+  const handleCopy = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(id);
+      window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
+    } catch {
+      // Clipboard unavailable in restricted context
+    }
+  };
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
@@ -67,6 +105,46 @@ export function SmsLogPage() {
         </div>
       </header>
 
+      {decorated.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by language">
+            {(
+              [
+                { key: 'all', label: 'All' },
+                { key: 'en', label: 'English' },
+                { key: 'si', label: 'Sinhala' },
+                { key: 'ta', label: 'Tamil' },
+              ] as const
+            ).map((chip) => (
+              <button
+                key={chip.key}
+                type="button"
+                role="tab"
+                aria-selected={langFilter === chip.key}
+                onClick={() => setLangFilter(chip.key)}
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-all tabular-nums ${
+                  langFilter === chip.key
+                    ? 'border-brand bg-brand text-white shadow-xs'
+                    : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink'
+                }`}
+              >
+                <span>{chip.label}</span>
+                <span
+                  className={`rounded-full px-1.5 text-[10px] font-extrabold ${
+                    langFilter === chip.key ? 'bg-white/20 text-white' : 'bg-surface-subtle text-ink-subtle'
+                  }`}
+                >
+                  {counts[chip.key]}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="text-xs font-semibold text-ink-subtle tabular-nums">
+            Showing {filtered.length} message{filtered.length === 1 ? '' : 's'}
+          </p>
+        </div>
+      )}
+
       {error && (
         <div role="alert" className="rounded-2xl border border-danger-border bg-danger-soft p-4 text-sm font-medium text-danger">
           {error}
@@ -75,15 +153,16 @@ export function SmsLogPage() {
 
       {loading ? (
         <div className="space-y-3">
-          <div className="h-20 animate-pulse rounded-2xl bg-surface-subtle" />
-          <div className="h-20 animate-pulse rounded-2xl bg-surface-subtle" />
+          <div className="skeleton h-24 rounded-2xl" />
+          <div className="skeleton h-24 rounded-2xl" />
+          <div className="skeleton h-24 rounded-2xl" />
         </div>
       ) : filtered.length === 0 ? (
         <div className="rounded-3xl border border-line bg-surface p-8 text-center shadow-xs">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-subtle text-ink-subtle">
             <MessageSquareText className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-sm font-bold text-ink">No simulated SMS entries yet</p>
+          <p className="text-sm font-bold text-ink">No simulated SMS entries found</p>
           <p className="mt-1 text-xs text-ink-muted">
             {isOfficer
               ? 'Simulated messages are logged automatically whenever an alert is created.'
@@ -92,34 +171,58 @@ export function SmsLogPage() {
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="text-xs font-semibold text-ink-subtle">
-            Showing {filtered.length} message{filtered.length === 1 ? '' : 's'}
-          </p>
-          {filtered.map((entry) => (
-            <article
-              key={entry.id}
-              className="rounded-2xl border border-line bg-surface p-4 shadow-xs"
-            >
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-bold text-ink">
-                    {entry.household_name ?? 'Household'}
-                  </span>
-                  {entry.area_name && (
-                    <span className="rounded-md bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
-                      {entry.area_name}
+          {filtered.slice(0, 120).map((entry) => {
+            const langMeta = LANG_BADGE[entry.detectedLang];
+            const isCopied = copiedId === entry.id;
+            return (
+              <article
+                key={entry.id}
+                className="card-interactive rounded-2xl border border-line bg-surface p-4 shadow-xs"
+              >
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-extrabold text-ink">
+                      {entry.household_name ?? 'Household'}
                     </span>
-                  )}
+                    {entry.area_name && (
+                      <span className="rounded-md bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
+                        {entry.area_name}
+                      </span>
+                    )}
+                    <span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase ${langMeta.cls}`}>
+                      {langMeta.label}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <time className="font-mono text-[11px] text-ink-subtle tabular-nums">
+                      {new Date(entry.created_at).toLocaleString()}
+                    </time>
+                    <button
+                      type="button"
+                      onClick={() => void handleCopy(entry.id, entry.message)}
+                      aria-label="Copy message"
+                      className="inline-flex h-7 items-center gap-1 rounded-md border border-line bg-surface-subtle px-2 text-[11px] font-semibold text-ink-muted hover:text-ink"
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="h-3 w-3 text-safe" />
+                          <span className="text-safe">Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-                <time className="font-mono text-[11px] text-ink-subtle">
-                  {new Date(entry.created_at).toLocaleString()}
-                </time>
-              </div>
-              <p className="rounded-xl border border-line bg-canvas px-3.5 py-2.5 font-mono text-xs leading-relaxed text-ink">
-                {entry.message}
-              </p>
-            </article>
-          ))}
+                <p className="rounded-xl border border-line bg-canvas px-3.5 py-3 font-mono text-xs leading-relaxed text-ink">
+                  {entry.message}
+                </p>
+              </article>
+            );
+          })}
         </div>
       )}
       <p className="sr-only">{t.disclaimer}</p>

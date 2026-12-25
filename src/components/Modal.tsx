@@ -1,0 +1,61 @@
+import React, { useEffect } from 'react';
+import { X } from 'lucide-react';
+
+export function Modal({
+  title,
+  subtitle,
+  icon,
+  onClose,
+  maxWidth = 'max-w-lg',
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  icon?: React.ReactNode;
+  onClose: () => void;
+  maxWidth?: 'max-w-md' | 'max-w-lg';
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={`animate-modal-in max-h-[92dvh] w-full overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-[var(--shadow-elevated)] sm:rounded-3xl sm:p-6 ${maxWidth}`}
+      >
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            {icon}
+            <div className="min-w-0">
+              <h2 className="text-lg font-extrabold text-ink leading-tight">{title}</h2>
+              {subtitle && <p className="mt-0.5 truncate text-xs font-medium text-ink-muted">{subtitle}</p>}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close dialog"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-ink-subtle transition-colors hover:bg-surface-subtle hover:text-ink"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   BellRing,
@@ -6,10 +6,12 @@ import {
   Home,
   LogOut,
   MessageSquareText,
+  RotateCcw,
   Wifi,
   WifiOff,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { resetDemoDatabase } from '../lib/api';
 import { DisclaimerBanner } from './DisclaimerBanner';
 import { BrandMark } from './StatusBadges';
 import type { AppLanguage } from '../types/domain';
@@ -23,13 +25,16 @@ const LANG_OPTIONS: Array<{ code: AppLanguage; short: string; label: string }> =
 export function Layout({ children }: { children: React.ReactNode }) {
   const {
     profile,
+    mode,
     t,
     language,
     setLanguage,
     signOut,
+    bumpData,
     simulatedOffline,
     setSimulatedOffline,
   } = useApp();
+  const [resetDone, setResetDone] = useState(false);
 
   const isOfficer = profile?.role === 'officer';
 
@@ -44,11 +49,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
         { to: '/sms-log', label: t.navSmsLog, icon: MessageSquareText },
       ];
 
+  const handleResetDemo = () => {
+    resetDemoDatabase();
+    bumpData();
+    setResetDone(true);
+    window.setTimeout(() => setResetDone(false), 2600);
+  };
+
   return (
-    <div className="flex min-h-dvh flex-col bg-canvas text-ink">
+    <div className="flex min-h-dvh flex-col text-ink">
       <DisclaimerBanner />
 
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line/90 bg-surface/92 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
           <NavLink
             to={isOfficer ? '/officer' : '/'}
@@ -59,7 +71,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <div className="flex items-center gap-2">
                 <span className="text-base font-extrabold tracking-tight">SafeStep</span>
                 {profile && (
-                  <span className="hidden rounded-full border border-line bg-surface-subtle px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink-muted sm:inline-block">
+                  <span
+                    className={`hidden rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:inline-block ${
+                      isOfficer
+                        ? 'border-brand-border bg-brand-soft text-brand'
+                        : 'border-sky-200 bg-sky-50 text-sky-800'
+                    }`}
+                  >
                     {isOfficer ? 'Officer' : 'Resident'}
                   </span>
                 )}
@@ -72,17 +90,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           {/* Desktop nav */}
           {profile && (
-            <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+            <nav aria-label="Primary" className="hidden items-center gap-1 rounded-xl border border-line/80 bg-surface-subtle/60 p-1 md:flex">
               {navItems.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}
                   to={to}
                   end={to === '/'}
                   className={({ isActive }) =>
-                    `inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                    `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all ${
                       isActive
-                        ? 'bg-brand-soft text-brand'
-                        : 'text-ink-muted hover:bg-surface-subtle hover:text-ink'
+                        ? 'bg-surface text-brand shadow-xs'
+                        : 'text-ink-muted hover:text-ink'
                     }`
                   }
                 >
@@ -93,7 +111,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </nav>
           )}
 
-          {/* Controls: Language, offline simulation toggle (resident demo), sign out */}
+          {/* Controls: offline toggle, language switcher, sign out */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {profile && !isOfficer && (
               <button
@@ -133,7 +151,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage(opt.code)}
                   aria-label={opt.label}
                   aria-pressed={language === opt.code}
-                  className={`min-h-[32px] min-w-[30px] rounded-md px-2 text-xs font-bold transition-colors ${
+                  className={`min-h-[30px] min-w-[30px] rounded-md px-2 text-xs font-bold transition-all ${
                     language === opt.code
                       ? 'bg-surface text-brand shadow-xs'
                       : 'text-ink-muted hover:text-ink'
@@ -159,9 +177,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:pt-6 md:pb-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:pt-7 md:pb-8">
         {children}
       </main>
+
+      {/* Subtle footer with prototype note & Demo Reset control */}
+      <footer className="hidden border-t border-line/70 bg-surface/60 md:block">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-ink-subtle">
+          <p>
+            <strong className="font-semibold text-ink-muted">SafeStep</strong> · Competition prototype. {t.disclaimer}.
+          </p>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-[11px]">
+              {mode === 'supabase' ? 'Connected to Supabase' : 'Local Demo Storage'}
+            </span>
+            {mode === 'demo' && (
+              <button
+                type="button"
+                onClick={handleResetDemo}
+                className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 text-[11px] font-semibold text-ink-muted hover:border-line-strong hover:text-ink"
+              >
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>{resetDone ? 'Demo reset' : 'Reset demo data'}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </footer>
 
       {/* Mobile bottom tab navigation (thumb-friendly at 360px) */}
       {profile && (
@@ -177,13 +219,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
+                  `relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
                     isActive ? 'text-brand' : 'text-ink-subtle hover:text-ink'
                   }`
                 }
               >
-                <Icon className="h-5 w-5" aria-hidden="true" />
-                <span className="truncate max-w-[96px]">{label}</span>
+                {({ isActive }) => (
+                  <>
+                    <span
+                      className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
+                        isActive ? 'bg-brand-soft text-brand' : 'bg-transparent'
+                      }`}
+                    >
+                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                    <span className="max-w-[96px] truncate">{label}</span>
+                  </>
+                )}
               </NavLink>
             ))}
           </div>

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #f5f6f3;
+  --color-canvas: #f4f5f1;
   --color-surface: #ffffff;
-  --color-surface-subtle: #eff1ec;
-  --color-line: #dce0d7;
-  --color-line-strong: #c4cabd;
+  --color-surface-subtle: #edf0ea;
+  --color-line: #d9ddd3;
+  --color-line-strong: #c0c7b8;
 
-  --color-ink: #12171d;
-  --color-ink-muted: #4b5563;
-  --color-ink-subtle: #667080;
+  --color-ink: #11181c;
+  --color-ink-muted: #475467;
+  --color-ink-subtle: #667085;
 
   --color-brand: #0f5c5e;
   --color-brand-hover: #0a4648;
-  --color-brand-soft: #e6f2f2;
-  --color-brand-border: #b6d8d9;
+  --color-brand-soft: #e6f3f2;
+  --color-brand-border: #add4d2;
 
   --color-danger: #b42318;
   --color-danger-hover: #912018;
@@ -33,8 +33,9 @@
   --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --shadow-card: 0 1px 2px rgba(18, 23, 29, 0.04), 0 4px 16px -4px rgba(18, 23, 29, 0.05);
-  --shadow-elevated: 0 12px 32px -8px rgba(18, 23, 29, 0.14), 0 2px 6px rgba(18, 23, 29, 0.05);
+  --shadow-card: 0 1px 2px rgba(17, 24, 28, 0.04), 0 6px 20px -6px rgba(17, 24, 28, 0.07);
+  --shadow-card-hover: 0 2px 4px rgba(17, 24, 28, 0.05), 0 10px 26px -8px rgba(17, 24, 28, 0.11);
+  --shadow-elevated: 0 18px 44px -10px rgba(17, 24, 28, 0.22), 0 4px 12px rgba(17, 24, 28, 0.06);
 }
 
 @layer base {
@@ -43,12 +44,17 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
     overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 0%, rgba(15, 92, 94, 0.055) 0%, transparent 42%),
+      radial-gradient(circle at 92% 4%, rgba(6, 118, 71, 0.04) 0%, transparent 38%);
+    background-attachment: fixed;
   }
 
   button,
@@ -65,12 +71,35 @@
   }
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Tactile button feedback for crisis response controls */
 .press-scale {
-  transition: transform 120ms ease, background-color 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+  transition: transform 120ms ease, background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
 }
 .press-scale:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.98);
+}
+
+.card-interactive {
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+.card-interactive:hover {
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--color-line-strong);
+}
+
+/* Subtle civic caution stripe on disclaimer banner */
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #f59e0b,
+    #f59e0b 6px,
+    #d97706 6px,
+    #d97706 12px
+  );
 }
 
 @keyframes pulse-dot {
@@ -80,7 +109,7 @@
   }
   50% {
     opacity: 0.45;
-    transform: scale(1.25);
+    transform: scale(1.28);
   }
 }
 
@@ -103,12 +132,45 @@
   animation: slide-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #eaede7 25%, #f3f5f1 50%, #eaede7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .live-dot,
-  .animate-slide-up {
+  .animate-slide-up,
+  .animate-modal-in,
+  .skeleton {
     animation: none;
   }
-  .press-scale {
+  .press-scale,
+  .card-interactive {
     transition: none;
   }
 }
