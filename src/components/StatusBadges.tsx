@@ -122,30 +122,13 @@ export function SourceBadge({ source, status }: { source: ReportSource; status: 
 
 export function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const dim =
-    size === 'sm' ? 'h-8 w-8 rounded-lg' : size === 'lg' ? 'h-11 w-11 rounded-xl' : 'h-9 w-9 rounded-lg';
-  const iconDim = size === 'sm' ? 'h-4.5 w-4.5' : size === 'lg' ? 'h-6 w-6' : 'h-5 w-5';
+    size === 'sm' ? 'h-8 w-8 rounded-lg' : size === 'lg' ? 'h-11 w-11 rounded-xl' : 'h-9 w-9 rounded-xl';
   return (
-    <div
-      className={`${dim} flex shrink-0 items-center justify-center bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-sm ring-1 ring-black/5`}
+    <img
+      src="/favicon.svg"
+      alt=""
       aria-hidden="true"
-    >
-      <svg viewBox="0 0 24 24" className={iconDim} fill="none">
-        <path
-          d="M12 2.8L4.5 6.2v5.8c0 4.7 3.2 8.9 7.5 10 4.3-1.1 7.5-5.3 7.5-10V6.2L12 2.8z"
-          fill="currentColor"
-          fillOpacity="0.18"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M8.7 12.2l2.3 2.3 4.5-4.8"
-          stroke="#ffffff"
-          strokeWidth="2.3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
+      className={`${dim} shrink-0 object-contain shadow-sm ring-1 ring-black/10`}
+    />
   );
 }

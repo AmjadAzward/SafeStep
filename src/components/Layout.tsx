@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   BellRing,
@@ -38,6 +38,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
   } = useApp();
   const [resetDone, setResetDone] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      '/auth': 'Sign In | SafeStep',
+      '/officer': 'Officer Dashboard | SafeStep',
+      '/household': 'Household Profile | SafeStep',
+      '/sms-log': 'SMS Dispatch Log | SafeStep',
+      '/': 'Resident Alerts | SafeStep',
+    };
+    document.title = titles[location.pathname] ?? 'SafeStep | Community Alert & Accountability';
+  }, [location.pathname]);
 
   // Full-bleed split-screen template for unauthenticated /auth
   if (!profile && location.pathname === '/auth') {
