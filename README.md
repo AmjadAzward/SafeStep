@@ -22,6 +22,24 @@
 
 **SafeStep** is a mobile-first web app that turns a simulated flood or landslide alert into a clear action for each household and shows duty officers who replied, who needs help, and who has not responded. It intentionally excludes hazard prediction, real SMS delivery, maps, and native apps.
 
+[![SafeStep Officer Command Dashboard showing live household triage counts, priority scores, and action controls](docs/assets/interface.png)](https://safestep-amjadazwards-projects.vercel.app)
+
+## Interface Preview
+
+| Screen | Preview |
+| :--- | :--- |
+| **Sign-in & Product Showcase** (`/auth`)<br/>Split-screen sign-in with role-safe resident registration and live triage preview. | [![SafeStep sign-in screen and product showcase](docs/assets/auth.png)](https://safestep-amjadazwards-projects.vercel.app/auth) |
+| **Resident Alert View** (`/`)<br/>Clear action steps, countdown ring, designated safe location, one-tap **I am safe** / **I need help**, and Neighbour Buddy Check. | [![SafeStep resident alert view with high flood instructions and reply buttons](docs/assets/resident.png)](https://safestep-amjadazwards-projects.vercel.app) |
+| **Simulated SMS Dispatch Log** (`/sms-log`)<br/>Searchable English, Sinhala, and Tamil message archive with simulated handset preview. | [![SafeStep simulated SMS dispatch log with handset preview](docs/assets/sms-log.png)](https://safestep-amjadazwards-projects.vercel.app/sms-log) |
+
+<div align="center">
+
+| Mobile — English (`390px`) | Mobile — Tamil (`தமிழ்`) |
+| :---: | :---: |
+| <img src="docs/assets/resident-mobile.png" alt="SafeStep mobile resident alert view in English" width="260" /> | <img src="docs/assets/resident-tamil.png" alt="SafeStep mobile resident alert view in Tamil" width="260" /> |
+
+</div>
+
 ## Try It Locally or Online
 
 SafeStep supports two seamless modes through the same API contract:
@@ -200,7 +218,6 @@ npm run seed
 
 ## Deployment Status & Notes
 
-- **Live URL:** `https://safestep-amjadazwards-projects.vercel.app` (connected to `AmjadAzward/SafeStep` on `main`).
-- **Deployment Protection:** New Vercel projects default to SSO protection on `*.vercel.app` URLs. Disable it in **Project Settings -> Deployment Protection** (or bind a custom domain) for public judge access without a Vercel login.
+- **Live URL:** `https://safestep-amjadazwards-projects.vercel.app` (connected to `AmjadAzward/SafeStep` on `main`, publicly accessible).
+- **Current Mode:** Connected to live **Supabase** (`PostgreSQL`, Auth, Row Level Security, restricted RPCs, and Realtime) in production via Vercel environment variables. Running without `.env.local` launches **Local Demo Mode** automatically.
 - **Language Review:** All Sinhala and Tamil strings in [`src/i18n/translations.ts`](src/i18n/translations.ts) and [`supabase/migrations/0002_functions.sql`](supabase/migrations/0002_functions.sql) are marked `NEEDS REVIEW` for checking by fluent speakers before any non-prototype use.
-- **Current Mode:** Deployed in **Local Demo Mode** until `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are added to Vercel environment variables.
