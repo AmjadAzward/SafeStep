@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { resetDemoDatabase } from '../lib/api';
-import { DisclaimerBanner } from './DisclaimerBanner';
 import { BrandMark } from './StatusBadges';
 import type { AppLanguage } from '../types/domain';
 
@@ -54,7 +53,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
   if (!profile && location.pathname === '/auth') {
     return (
       <div className="flex min-h-dvh flex-col bg-surface text-ink">
-        <DisclaimerBanner />
         <main className="flex-1">{children}</main>
       </div>
     );
@@ -245,8 +243,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <DisclaimerBanner />
-
         {/* Sleek Top Utility Bar */}
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-line bg-white/88 px-3 backdrop-blur-xl sm:px-6 lg:h-15">
           <div className="flex min-w-0 items-center gap-2.5">

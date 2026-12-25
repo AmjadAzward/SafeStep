@@ -663,6 +663,10 @@ export function ResidentHomePage() {
 
                   <p className="text-center text-xs text-ink-subtle">{t.changeReply}</p>
                 </div>
+
+                <p className="text-center text-[11px] font-medium text-ink-subtle">
+                  {t.disclaimer}
+                </p>
               </div>
             </section>
           ) : (

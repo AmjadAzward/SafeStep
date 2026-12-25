@@ -80,7 +80,7 @@ export function AuthPage() {
   };
 
   return (
-    <div className="grid min-h-[calc(100dvh-28px)] w-full grid-cols-1 lg:grid-cols-12">
+    <div className="grid min-h-dvh w-full grid-cols-1 lg:grid-cols-12">
       {/* Right on mobile (sign-in first), Right column on desktop */}
       <section className="order-1 flex flex-col justify-between bg-surface px-5 py-7 sm:px-10 lg:order-2 lg:col-span-5 lg:px-12 lg:py-10">
         {/* Top micro-bar */}

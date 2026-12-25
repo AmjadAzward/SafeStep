@@ -254,6 +254,8 @@ export function OfficerDashboardPage() {
           </div>
           <p className="text-sm text-ink-muted">
             {officerAreas.map((a) => a.name).join(' · ') || 'No assigned areas'}
+            <span className="mx-2 text-line-strong">·</span>
+            <span className="text-xs text-ink-subtle">Simulated alerts, not official warnings</span>
           </p>
         </div>
 
