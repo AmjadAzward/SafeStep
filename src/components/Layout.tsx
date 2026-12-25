@@ -60,7 +60,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh flex-col text-ink">
       <DisclaimerBanner />
 
-      <header className="sticky top-0 z-30 border-b border-line/90 bg-surface/92 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line/80 bg-white/82 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
           <NavLink
             to={isOfficer ? '/officer' : '/'}
@@ -69,7 +69,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <BrandMark size="sm" />
             <div className="min-w-0 leading-tight">
               <div className="flex items-center gap-2">
-                <span className="text-base font-extrabold tracking-tight">SafeStep</span>
+                <span className="font-display text-[18px] font-extrabold tracking-tight text-obsidian">
+                  SafeStep
+                </span>
                 {profile && (
                   <span
                     className={`hidden rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider sm:inline-block ${
@@ -82,36 +84,39 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </span>
                 )}
               </div>
-              <p className="hidden truncate text-[11px] text-ink-subtle md:block">
+              <p className="hidden truncate text-[11px] font-medium text-ink-subtle md:block">
                 {profile?.full_name || t.appTagline}
               </p>
             </div>
           </NavLink>
 
-          {/* Desktop nav */}
+          {/* Desktop pill navigation */}
           {profile && (
-            <nav aria-label="Primary" className="hidden items-center gap-1 rounded-xl border border-line/80 bg-surface-subtle/60 p-1 md:flex">
+            <nav
+              aria-label="Primary"
+              className="hidden items-center gap-0.5 rounded-full border border-line bg-surface-subtle/80 p-1 shadow-[inset_0_1px_2px_rgba(11,31,36,0.03)] md:flex"
+            >
               {navItems.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}
                   to={to}
                   end={to === '/'}
                   className={({ isActive }) =>
-                    `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-all ${
+                    `inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-bold transition-all ${
                       isActive
-                        ? 'bg-surface text-brand shadow-xs'
+                        ? 'bg-obsidian text-white shadow-xs'
                         : 'text-ink-muted hover:text-ink'
                     }`
                   }
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{label}</span>
                 </NavLink>
               ))}
             </nav>
           )}
 
-          {/* Controls: offline toggle, language switcher, sign out */}
+          {/* Controls */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {profile && !isOfficer && (
               <button
@@ -119,10 +124,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => setSimulatedOffline(!simulatedOffline)}
                 title={t.simulateOfflineLabel}
                 aria-pressed={simulatedOffline}
-                className={`hidden h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition-colors sm:inline-flex ${
+                className={`hidden h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-all sm:inline-flex ${
                   simulatedOffline
                     ? 'border-danger-border bg-danger-soft text-danger'
-                    : 'border-line bg-surface text-ink-muted hover:bg-surface-subtle'
+                    : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink'
                 }`}
               >
                 {simulatedOffline ? (
@@ -140,7 +145,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             )}
 
             <div
-              className="inline-flex rounded-lg border border-line bg-surface-subtle p-0.5"
+              className="inline-flex rounded-full border border-line bg-surface-subtle/90 p-0.5"
               role="group"
               aria-label="Language"
             >
@@ -151,10 +156,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage(opt.code)}
                   aria-label={opt.label}
                   aria-pressed={language === opt.code}
-                  className={`min-h-[30px] min-w-[30px] rounded-md px-2 text-xs font-bold transition-all ${
+                  className={`min-h-[30px] min-w-[30px] rounded-full px-2 text-xs font-bold transition-all ${
                     language === opt.code
-                      ? 'bg-surface text-brand shadow-xs'
-                      : 'text-ink-muted hover:text-ink'
+                      ? 'bg-surface text-obsidian shadow-xs'
+                      : 'text-ink-subtle hover:text-ink'
                   }`}
                 >
                   {opt.short}
@@ -167,7 +172,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => void signOut()}
                 aria-label={t.signOut}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-xs font-semibold text-ink-muted transition-colors hover:border-line-strong hover:bg-surface-subtle hover:text-ink"
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-bold text-ink-muted transition-all hover:border-line-strong hover:bg-surface-subtle hover:text-ink"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">{t.signOut}</span>
@@ -177,36 +182,35 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-5 sm:pt-7 md:pb-8">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:pt-8 md:pb-10">
         {children}
       </main>
 
-      {/* Subtle footer with prototype note & Demo Reset control */}
-      <footer className="hidden border-t border-line/70 bg-surface/60 md:block">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-ink-subtle">
-          <p>
-            <strong className="font-semibold text-ink-muted">SafeStep</strong> · Competition prototype. {t.disclaimer}.
+      <footer className="hidden border-t border-line/70 bg-white/55 backdrop-blur-sm md:block">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-xs text-ink-subtle">
+          <p className="flex items-center gap-2">
+            <span className="font-display font-bold text-obsidian">SafeStep</span>
+            <span className="text-line-strong">·</span>
+            <span>{t.disclaimer}</span>
           </p>
-          <div className="flex items-center gap-3">
-            {mode === 'demo' && (
-              <button
-                type="button"
-                onClick={handleResetDemo}
-                className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 text-[11px] font-semibold text-ink-muted hover:border-line-strong hover:text-ink"
-              >
-                <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                <span>{resetDone ? 'Data reset' : 'Reset data'}</span>
-              </button>
-            )}
-          </div>
+          {mode === 'demo' && (
+            <button
+              type="button"
+              onClick={handleResetDemo}
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1 text-[11px] font-bold text-ink-muted hover:border-line-strong hover:text-ink"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+              <span>{resetDone ? 'Data reset' : 'Reset data'}</span>
+            </button>
+          )}
         </div>
       </footer>
 
-      {/* Mobile bottom tab navigation (thumb-friendly at 360px) */}
+      {/* Mobile bottom tab bar */}
       {profile && (
         <nav
           aria-label="Mobile Navigation"
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/92 backdrop-blur-xl md:hidden"
           style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         >
           <div className="grid h-16" style={{ gridTemplateColumns: `repeat(${navItems.length}, 1fr)` }}>
@@ -216,19 +220,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 to={to}
                 end={to === '/'}
                 className={({ isActive }) =>
-                  `relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors ${
-                    isActive ? 'text-brand' : 'text-ink-subtle hover:text-ink'
+                  `relative flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition-colors ${
+                    isActive ? 'text-obsidian' : 'text-ink-subtle hover:text-ink'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
                     <span
-                      className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                        isActive ? 'bg-brand-soft text-brand' : 'bg-transparent'
+                      className={`flex h-7 w-12 items-center justify-center rounded-full transition-all ${
+                        isActive ? 'bg-obsidian text-white shadow-xs' : 'bg-transparent'
                       }`}
                     >
-                      <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="max-w-[96px] truncate">{label}</span>
                   </>

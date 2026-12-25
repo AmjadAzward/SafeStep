@@ -27,9 +27,9 @@ import {
 import { HazardPill, ResponseStatusBadge } from '../components/StatusBadges';
 import type {
   Alert,
+  AlertLevel,
   BuddyCheckRequest,
   HazardType,
-  AlertLevel,
   HouseholdResponse,
   NeedType,
   PendingBuddyNomination,
@@ -46,7 +46,7 @@ function computeWindowState(iso: string, replyMinutes: number, nowMs: number) {
 
   if (remaining <= 0) {
     return {
-      label: `${Math.abs(remaining)} min past reply window`,
+      label: `${Math.abs(remaining)} min past window`,
       expired: true,
       percent: 100,
     };
@@ -134,7 +134,6 @@ export function ResidentHomePage() {
   const closedAlerts = alerts.filter((a) => a.status === 'closed').slice(0, 3);
   const area = areas.find((a) => a.id === household?.area_id);
 
-  // Tick countdown bar every 30s
   useEffect(() => {
     const id = window.setInterval(() => setNowMs(Date.now()), 30000);
     return () => window.clearInterval(id);
@@ -201,7 +200,6 @@ export function ResidentHomePage() {
         bumpData();
       } catch (err) {
         const errMsg = err instanceof Error ? err.message : 'Network error';
-        // Never mark reply as sent! Persist locally in queue so it can retry when online.
         const saved = savePendingReply({
           alertId: openAlert.id,
           householdId: household.id,
@@ -219,7 +217,6 @@ export function ResidentHomePage() {
     [openAlert, household, isEffectivelyOnline, t.replyUpdatedBanner, bumpData],
   );
 
-  // Automatic retry when connection is restored
   useEffect(() => {
     if (isEffectivelyOnline && pendingReply && openAlert && household && !sending) {
       void sendReply(pendingReply.status, pendingReply.needType);
@@ -271,26 +268,27 @@ export function ResidentHomePage() {
     return (
       <div className="mx-auto max-w-3xl space-y-4">
         <div className="skeleton h-16 rounded-2xl" />
-        <div className="skeleton h-72 rounded-3xl" />
+        <div className="skeleton h-80 rounded-[28px]" />
         <div className="skeleton h-28 rounded-3xl" />
       </div>
     );
   }
 
-  // Prompt resident to register household first
   if (!household) {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-line bg-surface p-6 text-center shadow-[var(--shadow-card)] sm:p-9">
-        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+      <div className="mx-auto max-w-xl rounded-[28px] border border-line bg-surface p-8 text-center shadow-[var(--shadow-card)] sm:p-10">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-soft to-emerald-50 text-brand ring-1 ring-brand-border">
           <Home className="h-8 w-8" aria-hidden="true" />
         </div>
-        <h1 className="text-xl font-extrabold text-ink sm:text-2xl">Complete your household profile</h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-          Register your area, preferred language, and support needs so you can receive simulated alerts and send one-tap replies.
+        <h1 className="font-display text-2xl font-extrabold text-obsidian">
+          Complete your household profile
+        </h1>
+        <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-muted">
+          Register your area, preferred language, and support needs so you can receive alerts and send one-tap replies.
         </p>
         <Link
           to="/household"
-          className="press-scale mt-6 inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-bold text-white shadow-sm hover:bg-brand-hover"
+          className="press-scale mt-7 inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl bg-obsidian px-6 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(11,31,36,0.5)] hover:bg-obsidian-soft"
         >
           <span>Register household now</span>
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -314,14 +312,14 @@ export function ResidentHomePage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      {/* Compact household context bar + mobile offline simulation toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-xs">
+      {/* Compact household bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[var(--shadow-xs)]">
         <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
-            <Home className="h-5 w-5" aria-hidden="true" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand ring-1 ring-brand-border/70">
+            <Home className="h-4.5 w-4.5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="truncate text-sm font-extrabold text-ink">{household.name}</p>
+            <p className="font-display truncate text-sm font-extrabold text-obsidian">{household.name}</p>
             <p className="truncate text-xs text-ink-subtle">
               {area ? `${area.name} · ${area.district}` : 'Assigned area'}
             </p>
@@ -332,7 +330,7 @@ export function ResidentHomePage() {
             type="button"
             onClick={() => setSimulatedOffline(!simulatedOffline)}
             aria-pressed={simulatedOffline}
-            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors sm:hidden ${
+            className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-colors sm:hidden ${
               simulatedOffline
                 ? 'border-danger-border bg-danger-soft text-danger'
                 : 'border-line bg-surface-subtle text-ink-muted'
@@ -343,7 +341,7 @@ export function ResidentHomePage() {
           </button>
           <Link
             to="/household"
-            className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-line bg-surface-subtle px-3 text-xs font-bold text-ink hover:border-line-strong"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-line bg-surface-subtle px-3.5 text-xs font-bold text-ink transition-colors hover:border-line-strong hover:bg-surface"
           >
             <span>Edit profile</span>
             <ChevronRight className="h-3.5 w-3.5 text-ink-subtle" aria-hidden="true" />
@@ -358,7 +356,7 @@ export function ResidentHomePage() {
         </div>
       )}
 
-      {/* Unsent locally queued reply banner (CRITICAL: never show as sent early!) */}
+      {/* Unsent locally queued reply banner */}
       {pendingReply && (
         <div
           role="alert"
@@ -370,7 +368,7 @@ export function ResidentHomePage() {
                 <WifiOff className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-sm font-extrabold text-warn">{t.replySavedLocallyTitle}</h2>
+                <h2 className="font-display text-sm font-extrabold text-warn">{t.replySavedLocallyTitle}</h2>
                 <p className="mt-1 text-xs leading-relaxed text-ink">
                   Queued reply:{' '}
                   <strong>
@@ -402,38 +400,38 @@ export function ResidentHomePage() {
       {successNotice && !pendingReply && (
         <div
           role="status"
-          className="animate-slide-up flex items-center gap-2 rounded-2xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-semibold text-safe shadow-xs"
+          className="animate-slide-up flex items-center gap-2 rounded-2xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-bold text-safe shadow-[var(--shadow-xs)]"
         >
           <CheckCircle2 className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
           <span>{successNotice}</span>
         </div>
       )}
 
-      {/* Primary Alert Action Card */}
+      {/* Signature Alert Action Card */}
       {openAlert ? (
-        <section className="overflow-hidden rounded-3xl border border-line bg-surface shadow-[var(--shadow-card)]">
-          {/* Colored severity top rail */}
-          <div
-            className={`h-2 w-full ${
-              openAlert.level === 'high'
-                ? 'bg-danger'
-                : openAlert.level === 'medium'
-                  ? 'bg-warn'
-                  : 'bg-brand'
-            }`}
-          />
+        <section className="overflow-hidden rounded-[28px] border border-line bg-surface shadow-[var(--shadow-card)]">
+          {/* Deep Ocean Command Alert Header */}
+          <div className="hero-surface relative overflow-hidden p-5 text-white sm:p-7">
+            <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+            <div
+              className={`pointer-events-none absolute inset-x-0 top-0 h-1.5 ${
+                openAlert.level === 'high'
+                  ? 'bg-gradient-to-r from-red-500 via-rose-400 to-red-500'
+                  : openAlert.level === 'medium'
+                    ? 'bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500'
+                    : 'bg-gradient-to-r from-teal-400 via-emerald-300 to-teal-500'
+              }`}
+            />
 
-          <div className="space-y-5 p-5 sm:p-7">
-            {/* Header pill row + live countdown */}
-            <div className="space-y-2.5">
+            <div className="relative space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <HazardPill hazard={openAlert.hazard} level={openAlert.level} />
+                <HazardPill hazard={openAlert.hazard} level={openAlert.level} inverse />
                 {windowInfo && (
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-bold tabular-nums ${
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold tabular-nums ${
                       windowInfo.expired
-                        ? 'border-warn-border bg-warn-soft text-warn'
-                        : 'border-line bg-surface-subtle text-ink-muted'
+                        ? 'border-amber-300/40 bg-amber-400/20 text-amber-100'
+                        : 'border-white/20 bg-white/10 text-teal-50'
                     }`}
                   >
                     <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -443,76 +441,78 @@ export function ResidentHomePage() {
               </div>
 
               {windowInfo && (
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-subtle" aria-hidden="true">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/15" aria-hidden="true">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       windowInfo.expired
-                        ? 'bg-warn'
+                        ? 'bg-amber-300'
                         : windowInfo.percent > 75
-                          ? 'bg-danger'
-                          : 'bg-brand'
+                          ? 'bg-red-400'
+                          : 'bg-emerald-300'
                     }`}
                     style={{ width: `${windowInfo.percent}%` }}
                   />
                 </div>
               )}
-            </div>
 
-            <div>
-              <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                {t.alertTitle(openAlert.hazard, openAlert.level)}
-              </h1>
-              <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">
-                {t.actionMessage(openAlert.hazard, openAlert.level, openAlert.safe_location)}
-              </p>
-
-              {/* Quick scannable checklist (English) */}
-              {language === 'en' && (
-                <ul className="mt-3.5 space-y-2">
-                  {getActionSteps(openAlert.hazard, openAlert.level, openAlert.safe_location).map(
-                    (step, idx) => (
-                      <li
-                        key={step}
-                        className="flex items-start gap-2.5 text-sm font-medium text-ink"
-                      >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-soft font-mono text-[11px] font-bold text-brand">
-                          {idx + 1}
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ),
-                  )}
-                </ul>
-              )}
-            </div>
-
-            {/* Safe location callout */}
-            <div className="flex items-start gap-3 rounded-2xl border border-brand-border bg-brand-soft p-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-xs">
-                <MapPin className="h-5 w-5" aria-hidden="true" />
-              </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-brand">
-                  {t.safeLocationLabel}
-                </p>
-                <p className="mt-0.5 text-base font-extrabold text-ink sm:text-lg">
-                  {openAlert.safe_location}
+                <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-[34px] sm:leading-[1.08]">
+                  {t.alertTitle(openAlert.hazard, openAlert.level)}
+                </h1>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-teal-50/90">
+                  {t.actionMessage(openAlert.hazard, openAlert.level, openAlert.safe_location)}
                 </p>
               </div>
-            </div>
 
-            {/* Current recorded status card with semantic tint */}
+              {/* Safe assembly location glass card */}
+              <div className="flex items-start gap-3.5 rounded-2xl border border-white/16 bg-white/10 p-4 backdrop-blur-md">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-400/20 text-emerald-200 ring-1 ring-emerald-300/30">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-emerald-200">
+                    {t.safeLocationLabel}
+                  </p>
+                  <p className="font-display mt-0.5 text-lg font-extrabold text-white">
+                    {openAlert.safe_location}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Light tactile action body */}
+          <div className="space-y-5 p-5 sm:p-7">
+            {language === 'en' && (
+              <ul className="space-y-2.5 rounded-2xl border border-line bg-canvas p-4">
+                {getActionSteps(openAlert.hazard, openAlert.level, openAlert.safe_location).map(
+                  (step, idx) => (
+                    <li
+                      key={step}
+                      className="flex items-start gap-3 text-sm font-medium text-ink"
+                    >
+                      <span className="mt-0.5 flex h-5.5 w-5.5 shrink-0 items-center justify-center rounded-full bg-obsidian font-mono text-[11px] font-bold text-white">
+                        {idx + 1}
+                      </span>
+                      <span className="leading-snug">{step}</span>
+                    </li>
+                  ),
+                )}
+              </ul>
+            )}
+
+            {/* Current recorded status */}
             <div
               className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 ${
                 currentStatus === 'safe'
-                  ? 'border-safe-border bg-safe-soft/75'
+                  ? 'border-safe-border bg-safe-soft/80'
                   : currentStatus === 'need_help'
-                    ? 'border-danger-border bg-danger-soft/75'
-                    : 'border-warn-border bg-warn-soft/60'
+                    ? 'border-danger-border bg-danger-soft/80'
+                    : 'border-warn-border bg-warn-soft/75'
               }`}
             >
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
                   {t.currentStatusLabel}
                 </p>
                 <div className="mt-1">
@@ -540,21 +540,21 @@ export function ResidentHomePage() {
                   </p>
                 </div>
               ) : (
-                <p className="text-xs font-semibold text-warn">
-                  Tap one button below to confirm your household
+                <p className="text-xs font-bold text-warn">
+                  Tap one button below to confirm
                 </p>
               )}
             </div>
 
-            {/* Big tactile action buttons (72px height for stressed mobile use) */}
+            {/* Big tactile 74px action buttons */}
             {!showHelpPicker ? (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <button
                   type="button"
                   disabled={sending}
                   onClick={() => void sendReply('safe', null)}
-                  className={`press-scale flex min-h-[72px] w-full items-center justify-center gap-2.5 rounded-2xl bg-safe px-5 text-lg font-extrabold text-white shadow-sm hover:bg-safe-hover disabled:opacity-60 ${
-                    currentStatus === 'safe' ? 'ring-3 ring-safe/30 ring-offset-2' : ''
+                  className={`press-scale flex min-h-[74px] w-full items-center justify-center gap-2.5 rounded-2xl bg-safe px-5 text-lg font-extrabold text-white shadow-[0_10px_24px_-10px_rgba(4,120,87,0.65)] hover:bg-safe-hover disabled:opacity-60 ${
+                    currentStatus === 'safe' ? 'ring-4 ring-safe/25 ring-offset-2' : ''
                   }`}
                 >
                   <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
@@ -568,8 +568,8 @@ export function ResidentHomePage() {
                     setSelectedNeedType(activeResponse?.need_type ?? null);
                     setShowHelpPicker(true);
                   }}
-                  className={`press-scale flex min-h-[72px] w-full items-center justify-center gap-2.5 rounded-2xl bg-danger px-5 text-lg font-extrabold text-white shadow-sm hover:bg-danger-hover disabled:opacity-60 ${
-                    currentStatus === 'need_help' ? 'ring-3 ring-danger/30 ring-offset-2' : ''
+                  className={`press-scale flex min-h-[74px] w-full items-center justify-center gap-2.5 rounded-2xl bg-danger px-5 text-lg font-extrabold text-white shadow-[0_10px_24px_-10px_rgba(198,40,40,0.65)] hover:bg-danger-hover disabled:opacity-60 ${
+                    currentStatus === 'need_help' ? 'ring-4 ring-danger/25 ring-offset-2' : ''
                   }`}
                 >
                   <AlertTriangle className="h-6 w-6 shrink-0" aria-hidden="true" />
@@ -577,18 +577,18 @@ export function ResidentHomePage() {
                 </button>
               </div>
             ) : (
-              <div className="animate-slide-up space-y-4 rounded-2xl border-2 border-danger-border bg-danger-soft/70 p-4 sm:p-5">
+              <div className="animate-slide-up space-y-4 rounded-2xl border-2 border-danger-border bg-danger-soft/75 p-4 sm:p-5">
                 <div>
-                  <h2 className="text-base font-extrabold text-danger">{t.helpTypeTitle}</h2>
+                  <h2 className="font-display text-base font-extrabold text-danger">{t.helpTypeTitle}</h2>
                   <p className="mt-0.5 text-xs text-ink-muted">{t.helpTypeSubtitle}</p>
                 </div>
 
                 <div className="grid grid-cols-3 gap-2.5">
                   {(
                     [
-                      { key: 'medical', label: t.needMedical, icon: Ambulance, hint: '+20 priority' },
+                      { key: 'medical', label: t.needMedical, icon: Ambulance, hint: '+20 pts' },
                       { key: 'transport', label: t.needTransport, icon: Car, hint: 'Evacuation' },
-                      { key: 'supplies', label: t.needSupplies, icon: Package, hint: 'Water / meds' },
+                      { key: 'supplies', label: t.needSupplies, icon: Package, hint: 'Essentials' },
                     ] as const
                   ).map(({ key, label, icon: Icon, hint }) => {
                     const selected = selectedNeedType === key;
@@ -598,7 +598,7 @@ export function ResidentHomePage() {
                         type="button"
                         aria-pressed={selected}
                         onClick={() => setSelectedNeedType(selected ? null : key)}
-                        className={`press-scale flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-xl border-2 px-2 py-2.5 transition-all ${
+                        className={`press-scale flex min-h-[78px] flex-col items-center justify-center gap-1 rounded-xl border-2 px-2 py-2.5 transition-all ${
                           selected
                             ? 'border-danger bg-danger text-white shadow-sm'
                             : 'border-line bg-surface text-ink hover:border-danger-border'
@@ -606,7 +606,7 @@ export function ResidentHomePage() {
                       >
                         <Icon className="h-5 w-5" aria-hidden="true" />
                         <span className="text-center text-xs font-bold leading-tight">{label}</span>
-                        <span className={`text-[10px] font-medium ${selected ? 'text-red-100' : 'text-ink-subtle'}`}>
+                        <span className={`font-mono text-[10px] font-semibold ${selected ? 'text-red-100' : 'text-ink-subtle'}`}>
                           {hint}
                         </span>
                       </button>
@@ -646,60 +646,59 @@ export function ResidentHomePage() {
           </div>
         </section>
       ) : (
-        <section className="rounded-3xl border border-line bg-surface p-6 text-center shadow-[var(--shadow-card)] sm:p-9">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-safe-soft text-safe">
-            <ShieldCheck className="h-7 w-7" aria-hidden="true" />
+        <section className="rounded-[28px] border border-line bg-surface p-8 text-center shadow-[var(--shadow-card)] sm:p-10">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-safe-soft text-safe ring-1 ring-safe-border">
+            <ShieldCheck className="h-8 w-8" aria-hidden="true" />
           </div>
-          <h1 className="text-xl font-extrabold text-ink">{t.noActiveAlertTitle}</h1>
+          <h1 className="font-display text-2xl font-extrabold text-obsidian">{t.noActiveAlertTitle}</h1>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-ink-muted">
             {t.noActiveAlertBody}
           </p>
         </section>
       )}
 
-      {/* Neighbour Buddy Check section */}
+      {/* Neighbour Buddy Check */}
       {(pendingNominations.length > 0 || buddyRequests.length > 0 || household.buddy_household_id) && (
-        <section className="space-y-4 rounded-3xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6">
+        <section className="space-y-4 rounded-[28px] border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80">
                 <Users className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-base font-extrabold text-ink">{t.buddySectionTitle}</h2>
-                <p className="text-[11px] text-ink-subtle">Shows household name only after reply window passes</p>
+                <h2 className="font-display text-base font-extrabold text-obsidian">{t.buddySectionTitle}</h2>
+                <p className="text-[11.5px] text-ink-subtle">Shows household name only after reply window passes</p>
               </div>
             </div>
             {buddyRequests.length > 0 && (
-              <span className="rounded-full border border-warn-border bg-warn-soft px-2.5 py-0.5 text-[11px] font-bold text-warn tabular-nums">
+              <span className="rounded-full border border-warn-border bg-warn-soft px-3 py-0.5 text-[11px] font-bold text-warn tabular-nums">
                 {buddyRequests.length} waiting
               </span>
             )}
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-2xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs font-semibold leading-relaxed text-indigo-950">
+          <div className="flex items-start gap-2.5 rounded-2xl border border-indigo-200 bg-indigo-50/90 px-4 py-3 text-xs font-semibold leading-relaxed text-indigo-950">
             <PhoneCall className="mt-0.5 h-4 w-4 shrink-0 text-indigo-700" aria-hidden="true" />
             <span>{t.buddySafetyNotice}</span>
           </div>
 
           {buddyMessage && (
-            <p role="status" className="rounded-xl border border-safe-border bg-safe-soft px-3.5 py-2.5 text-xs font-semibold text-safe">
+            <p role="status" className="rounded-xl border border-safe-border bg-safe-soft px-3.5 py-2.5 text-xs font-bold text-safe">
               {buddyMessage}
             </p>
           )}
 
-          {/* Pending buddy invitations */}
           {pendingNominations.length > 0 && (
             <div className="space-y-2.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
+              <h3 className="text-[11px] font-bold uppercase tracking-widest text-ink-subtle">
                 {t.buddyPendingNominationsTitle}
               </h3>
               {pendingNominations.map((nom) => (
                 <div
                   key={nom.household_id}
-                  className="flex flex-col gap-3 rounded-2xl border border-line bg-surface-subtle p-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 rounded-2xl border border-line bg-canvas p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <p className="text-sm font-bold text-ink">
+                  <p className="text-sm font-bold text-obsidian">
                     {nom.household_name}{' '}
                     <span className="font-normal text-ink-muted">asked you to be their buddy.</span>
                   </p>
@@ -708,7 +707,7 @@ export function ResidentHomePage() {
                       type="button"
                       disabled={buddyBusyId === nom.household_id}
                       onClick={() => void handleNomination(nom.household_id, true)}
-                      className="press-scale min-h-[42px] flex-1 rounded-xl bg-brand px-4 text-xs font-bold text-white hover:bg-brand-hover sm:flex-none"
+                      className="press-scale min-h-[42px] flex-1 rounded-xl bg-obsidian px-4 text-xs font-bold text-white hover:bg-obsidian-soft sm:flex-none"
                     >
                       {t.buddyAccept}
                     </button>
@@ -726,7 +725,6 @@ export function ResidentHomePage() {
             </div>
           )}
 
-          {/* Active buddy check requests (strictly household name ONLY) */}
           {buddyRequests.length > 0 ? (
             <div className="space-y-3">
               {buddyRequests.map((req) => {
@@ -737,7 +735,7 @@ export function ResidentHomePage() {
                     className="space-y-3 rounded-2xl border-2 border-warn-border bg-warn-soft/55 p-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-sm font-extrabold text-ink">{t.buddyCheckTitle}</h3>
+                      <h3 className="font-display text-sm font-extrabold text-obsidian">{t.buddyCheckTitle}</h3>
                       <HazardPill hazard={req.hazard} level={req.level} />
                     </div>
                     <p className="text-sm leading-relaxed text-ink">
@@ -777,8 +775,8 @@ export function ResidentHomePage() {
 
       {/* Recently closed alerts */}
       {closedAlerts.length > 0 && (
-        <section className="space-y-3 rounded-3xl border border-line bg-surface p-5 shadow-xs">
-          <h2 className="text-sm font-extrabold text-ink">{t.recentClosedTitle}</h2>
+        <section className="space-y-3 rounded-[28px] border border-line bg-surface p-5 shadow-[var(--shadow-xs)]">
+          <h2 className="font-display text-sm font-extrabold text-obsidian">{t.recentClosedTitle}</h2>
           <div className="divide-y divide-line">
             {closedAlerts.map((al) => (
               <div key={al.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">

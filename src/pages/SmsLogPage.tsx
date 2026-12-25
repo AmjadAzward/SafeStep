@@ -85,23 +85,31 @@ export function SmsLogPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-5">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-ink">Simulated SMS Log</h1>
-          <p className="mt-1 text-sm text-ink-muted">
-            Preview only — no real SMS messages are sent by this prototype.
-          </p>
-        </div>
+      <header className="hero-surface relative overflow-hidden rounded-[28px] p-6 text-white shadow-[var(--shadow-hero)] sm:p-7">
+        <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-1">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10.5px] font-bold tracking-wider text-teal-200 uppercase">
+              Dispatch Archive
+            </span>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              Simulated SMS Log
+            </h1>
+            <p className="text-sm text-teal-50/80">
+              Preview only — no real SMS messages are sent by this prototype.
+            </p>
+          </div>
 
-        <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter by household or message…"
-            className="h-10 w-full rounded-xl border border-line bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-brand"
-          />
+          <div className="relative w-full sm:w-72">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-teal-200/75" aria-hidden="true" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Filter by household or text…"
+              className="h-10 w-full rounded-full border border-white/20 bg-white/10 pl-9 pr-4 text-sm text-white placeholder:text-teal-100/60 backdrop-blur-sm focus:border-emerald-300 focus:bg-white/15 focus:outline-none"
+            />
+          </div>
         </div>
       </header>
 
@@ -122,9 +130,9 @@ export function SmsLogPage() {
                 role="tab"
                 aria-selected={langFilter === chip.key}
                 onClick={() => setLangFilter(chip.key)}
-                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-all tabular-nums ${
+                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-all tabular-nums ${
                   langFilter === chip.key
-                    ? 'border-brand bg-brand text-white shadow-xs'
+                    ? 'border-obsidian bg-obsidian text-white shadow-xs'
                     : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink'
                 }`}
               >
@@ -153,19 +161,21 @@ export function SmsLogPage() {
 
       {loading ? (
         <div className="space-y-3">
-          <div className="skeleton h-24 rounded-2xl" />
-          <div className="skeleton h-24 rounded-2xl" />
-          <div className="skeleton h-24 rounded-2xl" />
+          <div className="skeleton h-28 rounded-2xl" />
+          <div className="skeleton h-28 rounded-2xl" />
+          <div className="skeleton h-28 rounded-2xl" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-3xl border border-line bg-surface p-8 text-center shadow-xs">
+        <div className="rounded-[28px] border border-line bg-surface p-10 text-center shadow-[var(--shadow-xs)]">
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-surface-subtle text-ink-subtle">
             <MessageSquareText className="h-6 w-6" aria-hidden="true" />
           </div>
-          <p className="text-sm font-bold text-ink">No simulated SMS entries found</p>
+          <p className="font-display text-base font-extrabold text-obsidian">
+            No simulated SMS entries found
+          </p>
           <p className="mt-1 text-xs text-ink-muted">
             {isOfficer
-              ? 'Simulated messages are logged automatically whenever an alert is created.'
+              ? 'Messages are logged automatically whenever an alert is created.'
               : 'Messages sent to your registered household will appear here.'}
           </p>
         </div>
@@ -177,19 +187,19 @@ export function SmsLogPage() {
             return (
               <article
                 key={entry.id}
-                className="card-interactive rounded-2xl border border-line bg-surface p-4 shadow-xs"
+                className="card-interactive rounded-[22px] border border-line bg-surface p-4.5 shadow-[var(--shadow-xs)]"
               >
-                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-sm font-extrabold text-ink">
+                    <span className="font-display text-sm font-extrabold text-obsidian">
                       {entry.household_name ?? 'Household'}
                     </span>
                     {entry.area_name && (
-                      <span className="rounded-md bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-ink-muted">
+                      <span className="rounded-full bg-surface-subtle px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted">
                         {entry.area_name}
                       </span>
                     )}
-                    <span className={`rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase ${langMeta.cls}`}>
+                    <span className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${langMeta.cls}`}>
                       {langMeta.label}
                     </span>
                   </div>
@@ -201,7 +211,7 @@ export function SmsLogPage() {
                       type="button"
                       onClick={() => void handleCopy(entry.id, entry.message)}
                       aria-label="Copy message"
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-line bg-surface-subtle px-2 text-[11px] font-semibold text-ink-muted hover:text-ink"
+                      className="inline-flex h-7 items-center gap-1 rounded-full border border-line bg-canvas px-2.5 text-[11px] font-bold text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
                     >
                       {isCopied ? (
                         <>
@@ -217,7 +227,7 @@ export function SmsLogPage() {
                     </button>
                   </div>
                 </div>
-                <p className="rounded-xl border border-line bg-canvas px-3.5 py-3 font-mono text-xs leading-relaxed text-ink">
+                <p className="rounded-2xl border border-line bg-canvas px-4 py-3 font-mono text-xs leading-relaxed text-ink">
                   {entry.message}
                 </p>
               </article>

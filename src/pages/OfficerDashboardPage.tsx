@@ -172,14 +172,14 @@ export function OfficerDashboardPage() {
   if (loading) {
     return (
       <div className="space-y-4">
-        <div className="skeleton h-20 rounded-3xl" />
+        <div className="skeleton h-32 rounded-[28px]" />
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div className="skeleton h-24 rounded-2xl" />
-          <div className="skeleton h-24 rounded-2xl" />
-          <div className="skeleton h-24 rounded-2xl" />
-          <div className="skeleton h-24 rounded-2xl" />
+          <div className="skeleton h-28 rounded-2xl" />
+          <div className="skeleton h-28 rounded-2xl" />
+          <div className="skeleton h-28 rounded-2xl" />
+          <div className="skeleton h-28 rounded-2xl" />
         </div>
-        <div className="skeleton h-64 rounded-3xl" />
+        <div className="skeleton h-64 rounded-[28px]" />
       </div>
     );
   }
@@ -191,45 +191,56 @@ export function OfficerDashboardPage() {
 
   return (
     <div className="space-y-5">
-      {/* Header & primary officer actions */}
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-[26px]">
+      {/* Dark Ocean Command Deck Header */}
+      <header className="hero-surface relative overflow-hidden rounded-[28px] p-5 text-white shadow-[var(--shadow-hero)] sm:p-7">
+        <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -right-16 -top-20 h-60 w-60 rounded-full bg-teal-400/20 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-emerald-200 uppercase">
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
+                Live Command
+              </span>
+              <span className="font-mono text-[11px] text-teal-200/85">
+                {officerAreas.length} assigned {officerAreas.length === 1 ? 'area' : 'areas'}
+              </span>
+            </div>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               Officer Dashboard
             </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-safe-border bg-safe-soft px-2.5 py-0.5 text-[11px] font-bold text-safe">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-safe" aria-hidden="true" />
-              Live
-            </span>
+            <p className="text-sm text-teal-50/80">
+              {officerAreas.map((a) => a.name).join(' · ') || 'No assigned areas'}
+            </p>
           </div>
-          <p className="mt-1 text-sm text-ink-muted">
-            Assigned areas: {officerAreas.map((a) => a.name).join(', ') || 'None'}
-          </p>
-        </div>
 
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setShowAssistedReg(true)}
-            className="press-scale inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-bold text-ink shadow-xs hover:border-line-strong hover:bg-surface-subtle"
-          >
-            <UserPlus className="h-4 w-4 text-brand" aria-hidden="true" />
-            <span>Register household</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setShowCreateAlert(true)}
-            className="press-scale inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-white shadow-sm hover:bg-brand-hover"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Create alert</span>
-          </button>
+          <div className="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowAssistedReg(true)}
+              className="press-scale inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/18"
+            >
+              <UserPlus className="h-4 w-4 text-teal-200" aria-hidden="true" />
+              <span>Register household</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowCreateAlert(true)}
+              className="press-scale inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-extrabold text-obsidian shadow-sm hover:bg-teal-50"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              <span>Create alert</span>
+            </button>
+          </div>
         </div>
       </header>
 
       {toast && (
-        <div role="status" className="animate-slide-up flex items-center gap-2 rounded-2xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-semibold text-safe shadow-xs">
+        <div role="status" className="animate-slide-up flex items-center gap-2 rounded-2xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-bold text-safe shadow-[var(--shadow-xs)]">
           <CheckCircle2 className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
           <span>{toast}</span>
         </div>
@@ -253,49 +264,61 @@ export function OfficerDashboardPage() {
                 key={al.id}
                 type="button"
                 onClick={() => setSelectedAlertId(al.id)}
-                className={`press-scale flex min-w-[240px] shrink-0 flex-col gap-1.5 rounded-2xl border p-3.5 text-left transition-all ${
+                className={`press-scale flex min-w-[248px] shrink-0 flex-col gap-2 rounded-2xl border p-4 text-left transition-all ${
                   active
-                    ? 'border-brand bg-surface shadow-[var(--shadow-card)] ring-2 ring-brand/15'
-                    : 'border-line bg-surface/75 hover:bg-surface hover:border-line-strong'
+                    ? 'border-obsidian bg-obsidian text-white shadow-[var(--shadow-card-hover)]'
+                    : 'border-line bg-surface text-ink hover:border-line-strong hover:shadow-[var(--shadow-xs)]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <HazardPill hazard={al.hazard} level={al.level} />
+                  <HazardPill hazard={al.hazard} level={al.level} inverse={active} />
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                       al.status === 'open'
-                        ? 'bg-danger-soft text-danger'
-                        : 'bg-surface-subtle text-ink-subtle'
+                        ? active
+                          ? 'bg-red-500/25 text-red-100'
+                          : 'bg-danger-soft text-danger'
+                        : active
+                          ? 'bg-white/15 text-slate-200'
+                          : 'bg-surface-subtle text-ink-subtle'
                     }`}
                   >
                     {al.status}
                   </span>
                 </div>
-                <p className="truncate text-sm font-bold text-ink">{area?.name ?? 'Assigned area'}</p>
-                <p className="truncate text-xs text-ink-subtle">{al.safe_location}</p>
+                <div>
+                  <p className={`font-display truncate text-sm font-extrabold ${active ? 'text-white' : 'text-obsidian'}`}>
+                    {area?.name ?? 'Assigned area'}
+                  </p>
+                  <p className={`truncate text-xs ${active ? 'text-teal-100/80' : 'text-ink-subtle'}`}>
+                    {al.safe_location}
+                  </p>
+                </div>
               </button>
             );
           })}
         </div>
       ) : (
-        <div className="rounded-3xl border border-line bg-surface p-8 text-center shadow-xs">
-          <p className="text-base font-bold text-ink">No alerts yet</p>
-          <p className="mt-1 text-sm text-ink-muted">Create a simulated alert to notify all households in an area.</p>
+        <div className="rounded-[28px] border border-line bg-surface p-10 text-center shadow-[var(--shadow-xs)]">
+          <p className="font-display text-lg font-extrabold text-obsidian">No alerts yet</p>
+          <p className="mt-1 text-sm text-ink-muted">
+            Create an alert to dispatch response rows and localized SMS previews atomically.
+          </p>
         </div>
       )}
 
       {selectedAlert && summary && (
         <>
           {/* Selected Alert Detail & Close action */}
-          <section className="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:flex-row sm:items-center sm:justify-between">
+          <section className="flex flex-col gap-4 rounded-[24px] border border-line bg-surface p-5 shadow-[var(--shadow-xs)] sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <HazardPill hazard={selectedAlert.hazard} level={selectedAlert.level} />
-                <span className="text-sm font-extrabold text-ink">
+                <span className="font-display text-base font-extrabold text-obsidian">
                   {areaMap.get(selectedAlert.area_id)?.name}
                 </span>
                 <span
-                  className={`rounded-full border px-2 py-0.5 text-[11px] font-bold uppercase ${
+                  className={`rounded-full border px-2.5 py-0.5 text-[10.5px] font-bold uppercase tracking-wider ${
                     selectedAlert.status === 'open'
                       ? 'border-danger-border bg-danger-soft text-danger'
                       : 'border-line bg-surface-subtle text-ink-muted'
@@ -314,7 +337,11 @@ export function OfficerDashboardPage() {
                   Reply window: {selectedAlert.reply_minutes}m
                 </span>
                 <span className="font-mono text-ink-subtle tabular-nums">
-                  Issued {new Date(selectedAlert.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  Issued{' '}
+                  {new Date(selectedAlert.created_at).toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                  })}
                 </span>
               </div>
             </div>
@@ -323,101 +350,131 @@ export function OfficerDashboardPage() {
               <button
                 type="button"
                 onClick={() => setShowCloseConfirm(true)}
-                className="press-scale inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-line-strong bg-surface px-4 text-sm font-bold text-ink hover:bg-surface-subtle"
+                className="press-scale inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface px-4.5 text-xs font-bold text-obsidian hover:bg-surface-subtle"
               >
                 Close alert &amp; view summary
               </button>
             )}
           </section>
 
-          {/* KPI Counts Strip + Visual Accountability Bar */}
+          {/* KPI Strip + Proportional Bar */}
           <section className="space-y-3">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <button
                 type="button"
                 onClick={() => setFilter('need_help')}
-                className={`press-scale rounded-2xl border p-4 text-left transition-all ${
+                className={`press-scale card-interactive rounded-[22px] border bg-surface p-4.5 text-left ${
                   filter === 'need_help'
-                    ? 'border-danger bg-danger-soft ring-2 ring-danger/20'
-                    : 'border-danger-border bg-danger-soft/70 hover:border-danger'
+                    ? 'border-danger ring-2 ring-danger/20'
+                    : 'border-line'
                 }`}
               >
-                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-danger">
-                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
-                  Need help
-                </p>
-                <p className="mt-1 font-mono text-3xl font-extrabold text-danger tabular-nums">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-danger">
+                    Need help
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-danger-soft text-danger">
+                    <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="font-display mt-2 text-4xl font-extrabold text-obsidian tabular-nums">
                   {summary.needHelpCount}
                 </p>
+                <p className="mt-0.5 text-[11px] font-medium text-ink-subtle tabular-nums">
+                  {needPct}% of households
+                </p>
               </button>
+
               <button
                 type="button"
                 onClick={() => setFilter('none')}
-                className={`press-scale rounded-2xl border p-4 text-left transition-all ${
+                className={`press-scale card-interactive rounded-[22px] border bg-surface p-4.5 text-left ${
                   filter === 'none'
-                    ? 'border-warn bg-warn-soft ring-2 ring-warn/20'
-                    : 'border-warn-border bg-warn-soft/70 hover:border-warn'
+                    ? 'border-warn ring-2 ring-warn/20'
+                    : 'border-line'
                 }`}
               >
-                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-warn">
-                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                  No response
-                </p>
-                <p className="mt-1 font-mono text-3xl font-extrabold text-warn tabular-nums">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-warn">
+                    No response
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn-soft text-warn">
+                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="font-display mt-2 text-4xl font-extrabold text-obsidian tabular-nums">
                   {summary.noResponseCount}
                 </p>
+                <p className="mt-0.5 text-[11px] font-medium text-ink-subtle tabular-nums">
+                  {nonePct}% awaiting reply
+                </p>
               </button>
+
               <button
                 type="button"
                 onClick={() => setFilter('safe')}
-                className={`press-scale rounded-2xl border p-4 text-left transition-all ${
+                className={`press-scale card-interactive rounded-[22px] border bg-surface p-4.5 text-left ${
                   filter === 'safe'
-                    ? 'border-safe bg-safe-soft ring-2 ring-safe/20'
-                    : 'border-safe-border bg-safe-soft/70 hover:border-safe'
+                    ? 'border-safe ring-2 ring-safe/20'
+                    : 'border-line'
                 }`}
               >
-                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-safe">
-                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Safe
-                </p>
-                <p className="mt-1 font-mono text-3xl font-extrabold text-safe tabular-nums">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-safe">
+                    Safe
+                  </span>
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-safe-soft text-safe">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+                <p className="font-display mt-2 text-4xl font-extrabold text-obsidian tabular-nums">
                   {summary.safeCount}
                 </p>
+                <p className="mt-0.5 text-[11px] font-medium text-ink-subtle tabular-nums">
+                  {safePct}% confirmed safe
+                </p>
               </button>
-              <div className="rounded-2xl border border-line bg-surface p-4 shadow-xs">
-                <p className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
-                  Accounted for
-                </p>
-                <p className="mt-1 font-mono text-3xl font-extrabold text-brand tabular-nums">
-                  {summary.accountedPercent}%
-                </p>
-                <p className="text-[11px] font-medium text-ink-subtle tabular-nums">
-                  {summary.accountedCount} of {summary.total} households
-                </p>
+
+              <div className="hero-surface relative overflow-hidden rounded-[22px] p-4.5 text-white shadow-[var(--shadow-card)]">
+                <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+                <div className="relative">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
+                    Accounted for
+                  </span>
+                  <p className="font-display mt-2 text-4xl font-extrabold text-white tabular-nums">
+                    {summary.accountedPercent}%
+                  </p>
+                  <p className="mt-0.5 text-[11px] font-medium text-teal-100/80 tabular-nums">
+                    {summary.accountedCount} of {summary.total} households
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Proportional status distribution bar */}
             {summary.total > 0 && (
-              <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-xs">
-                <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-ink-muted tabular-nums">
-                  <span>Response breakdown across {summary.total} households</span>
+              <div className="rounded-2xl border border-line bg-surface px-4 py-3 shadow-[var(--shadow-xs)]">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-ink-muted tabular-nums">
+                  <span>Distribution across {summary.total} households</span>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-1 text-danger">
+                    <span className="inline-flex items-center gap-1.5 text-danger">
                       <span className="h-2 w-2 rounded-full bg-danger" />
                       Need help {needPct}%
                     </span>
-                    <span className="inline-flex items-center gap-1 text-warn">
+                    <span className="inline-flex items-center gap-1.5 text-warn">
                       <span className="h-2 w-2 rounded-full bg-warn" />
                       No response {nonePct}%
                     </span>
-                    <span className="inline-flex items-center gap-1 text-safe">
+                    <span className="inline-flex items-center gap-1.5 text-safe">
                       <span className="h-2 w-2 rounded-full bg-safe" />
                       Safe {safePct}%
                     </span>
                   </div>
                 </div>
-                <div className="flex h-3 w-full overflow-hidden rounded-full bg-surface-subtle" role="img" aria-label={`Need help ${needPct} percent, No response ${nonePct} percent, Safe ${safePct} percent`}>
+                <div
+                  className="flex h-2.5 w-full overflow-hidden rounded-full bg-surface-subtle"
+                  role="img"
+                  aria-label={`Need help ${needPct} percent, No response ${nonePct} percent, Safe ${safePct} percent`}
+                >
                   {summary.needHelpCount > 0 && (
                     <div
                       className="h-full bg-danger transition-all duration-500"
@@ -441,44 +498,54 @@ export function OfficerDashboardPage() {
             )}
           </section>
 
-          {/* Closed Alert Response Summary (Standout feature) */}
+          {/* Closed Alert Response Summary */}
           {selectedAlert.status === 'closed' && (
-            <section className="rounded-3xl border border-brand-border bg-brand-soft/65 p-5 shadow-xs sm:p-6">
+            <section className="rounded-[28px] border border-brand-border bg-brand-soft/65 p-5 shadow-[var(--shadow-xs)] sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-base font-extrabold text-brand">Closed Alert Response Summary</h2>
+                  <h2 className="font-display text-lg font-extrabold text-obsidian">
+                    Closed Alert Response Summary
+                  </h2>
                   <p className="text-xs text-ink-muted">
                     Final accountability report for {areaMap.get(selectedAlert.area_id)?.name}
                   </p>
                 </div>
                 {selectedAlert.closed_at && (
-                  <span className="rounded-full border border-brand-border bg-surface px-2.5 py-0.5 font-mono text-[11px] font-semibold text-brand tabular-nums">
+                  <span className="rounded-full border border-brand-border bg-surface px-3 py-1 font-mono text-[11px] font-semibold text-brand tabular-nums">
                     Closed {new Date(selectedAlert.closed_at).toLocaleString()}
                   </span>
                 )}
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-2xl border border-brand-border bg-surface p-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Accounted for</p>
-                  <p className="mt-1 font-mono text-2xl font-extrabold text-brand tabular-nums">
+                <div className="rounded-2xl border border-brand-border bg-surface p-4">
+                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
+                    Accounted
+                  </p>
+                  <p className="font-display mt-1 text-3xl font-extrabold text-brand tabular-nums">
                     {summary.accountedPercent}%
                   </p>
                 </div>
-                <div className="rounded-2xl border border-brand-border bg-surface p-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Median reply</p>
-                  <p className="mt-1 font-mono text-2xl font-extrabold text-ink tabular-nums">
+                <div className="rounded-2xl border border-brand-border bg-surface p-4">
+                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
+                    Median reply
+                  </p>
+                  <p className="font-display mt-1 text-3xl font-extrabold text-obsidian tabular-nums">
                     {summary.medianReplyMinutes !== null ? `${summary.medianReplyMinutes}m` : '—'}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-brand-border bg-surface p-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Buddy reports</p>
-                  <p className="mt-1 font-mono text-2xl font-extrabold text-indigo-700 tabular-nums">
+                <div className="rounded-2xl border border-brand-border bg-surface p-4">
+                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
+                    Buddy reports
+                  </p>
+                  <p className="font-display mt-1 text-3xl font-extrabold text-indigo-700 tabular-nums">
                     {summary.buddyReportsCount}
                   </p>
                 </div>
-                <div className="rounded-2xl border border-brand-border bg-surface p-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">Never reached</p>
-                  <p className="mt-1 font-mono text-2xl font-extrabold text-warn tabular-nums">
+                <div className="rounded-2xl border border-brand-border bg-surface p-4">
+                  <p className="text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
+                    Never reached
+                  </p>
+                  <p className="font-display mt-1 text-3xl font-extrabold text-warn tabular-nums">
                     {summary.neverReachedCount}
                   </p>
                 </div>
@@ -486,8 +553,8 @@ export function OfficerDashboardPage() {
             </section>
           )}
 
-          {/* Filter bar + Search + Live ranked list */}
-          <section className="space-y-3 rounded-3xl border border-line bg-surface p-4 shadow-[var(--shadow-card)] sm:p-5">
+          {/* Filter bar + Ranked Household Queue */}
+          <section className="space-y-4 rounded-[28px] border border-line bg-surface p-4 shadow-[var(--shadow-card)] sm:p-6">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter households">
                 {(
@@ -505,16 +572,18 @@ export function OfficerDashboardPage() {
                     role="tab"
                     aria-selected={filter === chip.key}
                     onClick={() => setFilter(chip.key)}
-                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3 text-xs font-bold transition-all tabular-nums ${
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-all tabular-nums ${
                       filter === chip.key
-                        ? 'border-brand bg-brand text-white shadow-xs'
-                        : 'border-line bg-surface-subtle text-ink-muted hover:border-line-strong hover:text-ink'
+                        ? 'border-obsidian bg-obsidian text-white shadow-xs'
+                        : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
                     }`}
                   >
                     <span>{chip.label}</span>
                     <span
-                      className={`rounded-full px-1.5 py-0.2 text-[10px] font-extrabold ${
-                        filter === chip.key ? 'bg-white/20 text-white' : 'bg-surface text-ink-subtle'
+                      className={`rounded-full px-1.5 text-[10px] font-extrabold ${
+                        filter === chip.key
+                          ? 'bg-white/20 text-white'
+                          : 'bg-surface text-ink-subtle'
                       }`}
                     >
                       {chip.count}
@@ -524,62 +593,57 @@ export function OfficerDashboardPage() {
               </div>
 
               <div className="relative w-full md:w-72">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true" />
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" aria-hidden="true" />
                 <input
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search household, phone or reason…"
-                  className="h-10 w-full rounded-xl border border-line bg-surface-subtle pl-9 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:border-brand focus:bg-surface"
+                  className="input-modern h-10 w-full rounded-full pl-9 pr-4 text-sm placeholder:text-ink-subtle"
                 />
               </div>
             </div>
 
             {loadingList ? (
-              <div className="space-y-2 py-2">
-                <div className="skeleton h-16 rounded-2xl" />
-                <div className="skeleton h-16 rounded-2xl" />
-                <div className="skeleton h-16 rounded-2xl" />
+              <div className="space-y-2.5 py-2">
+                <div className="skeleton h-18 rounded-2xl" />
+                <div className="skeleton h-18 rounded-2xl" />
+                <div className="skeleton h-18 rounded-2xl" />
               </div>
             ) : filtered.length === 0 ? (
-              <div className="space-y-2.5 py-10 text-center">
-                <p className="text-sm font-bold text-ink">No households match this filter.</p>
+              <div className="space-y-3 py-12 text-center">
+                <p className="font-display text-base font-bold text-obsidian">
+                  No households match this filter.
+                </p>
                 <button
                   type="button"
                   onClick={() => {
                     setFilter('all');
                     setSearch('');
                   }}
-                  className="inline-flex min-h-[38px] items-center rounded-xl border border-line bg-surface-subtle px-4 text-xs font-bold text-ink hover:border-line-strong"
+                  className="inline-flex min-h-[38px] items-center rounded-full border border-line bg-canvas px-4 text-xs font-bold text-ink hover:border-line-strong"
                 >
                   Clear filters
                 </button>
               </div>
             ) : (
               <>
-                <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
+                <div className="space-y-2">
                   {visibleRows.map((item, idx) => {
                     const isSafe = item.response.status === 'safe';
                     const isHelp = item.response.status === 'need_help';
-                    const borderStripe = isHelp
-                      ? 'border-l-4 border-l-danger'
+                    const stripeCls = isHelp
+                      ? 'border-l-4 border-l-danger bg-danger-soft/25'
                       : isSafe
-                        ? 'border-l-4 border-l-safe/70'
-                        : 'border-l-4 border-l-warn';
+                        ? 'border-l-4 border-l-safe/70 bg-canvas/60 opacity-90'
+                        : 'border-l-4 border-l-warn bg-surface';
 
                     return (
                       <div
                         key={item.response.id}
-                        className={`flex flex-col gap-3 p-3.5 transition-colors sm:flex-row sm:items-center sm:justify-between sm:p-4 ${borderStripe} ${
-                          isHelp
-                            ? 'bg-danger-soft/25'
-                            : isSafe
-                              ? 'bg-surface/75 opacity-90'
-                              : 'bg-surface'
-                        }`}
+                        className={`flex flex-col gap-3 rounded-2xl border border-line p-3.5 transition-all hover:border-line-strong sm:flex-row sm:items-center sm:justify-between sm:p-4 ${stripeCls}`}
                       >
                         <div className="flex min-w-0 items-start gap-3">
-                          {/* Rank + Priority score pill */}
                           <div className="flex shrink-0 flex-col items-center gap-1">
                             <div
                               className={`flex h-11 w-12 flex-col items-center justify-center rounded-xl border font-mono leading-none tabular-nums ${
@@ -592,7 +656,9 @@ export function OfficerDashboardPage() {
                               title={`Priority score: ${item.score}`}
                             >
                               <span className="text-sm font-extrabold">{item.score}</span>
-                              <span className="mt-0.5 text-[9px] font-bold uppercase">pts</span>
+                              <span className="mt-0.5 text-[8.5px] font-bold uppercase tracking-wider">
+                                pts
+                              </span>
                             </div>
                             <span className="font-mono text-[10px] font-semibold text-ink-subtle tabular-nums">
                               #{idx + 1}
@@ -601,7 +667,7 @@ export function OfficerDashboardPage() {
 
                           <div className="min-w-0 space-y-1.5">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="truncate text-sm font-extrabold text-ink">
+                              <span className="font-display truncate text-[15px] font-extrabold text-obsidian">
                                 {item.household.name}
                               </span>
                               <ResponseStatusBadge
@@ -614,14 +680,13 @@ export function OfficerDashboardPage() {
                                 status={item.response.status}
                               />
                               {item.response.followed_up && (
-                                <span className="inline-flex items-center gap-1 rounded-md border border-safe-border bg-safe-soft px-1.5 py-0.5 text-[11px] font-bold text-safe">
+                                <span className="inline-flex items-center gap-1 rounded-full border border-safe-border bg-safe-soft px-2 py-0.5 text-[10.5px] font-bold text-safe">
                                   <Check className="h-3 w-3" aria-hidden="true" />
                                   Followed up
                                 </span>
                               )}
                             </div>
 
-                            {/* Reason tags (human-readable words) */}
                             <p className="text-xs font-semibold text-ink-muted">
                               {item.reasons.join(', ')}
                             </p>
@@ -652,7 +717,7 @@ export function OfficerDashboardPage() {
                           <button
                             type="button"
                             onClick={() => setReplyModalItem(item)}
-                            className="press-scale inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-xs font-bold text-ink hover:border-brand hover:text-brand"
+                            className="press-scale inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-xs font-bold text-ink hover:border-brand hover:text-brand"
                           >
                             <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Record reply</span>
@@ -660,7 +725,7 @@ export function OfficerDashboardPage() {
                           <button
                             type="button"
                             onClick={() => void handleToggleFollowUp(item)}
-                            className={`press-scale inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
+                            className={`press-scale inline-flex min-h-[38px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors ${
                               item.response.followed_up
                                 ? 'border-safe-border bg-safe-soft text-safe'
                                 : 'border-line bg-surface-subtle text-ink-muted hover:text-ink'
@@ -676,11 +741,11 @@ export function OfficerDashboardPage() {
                 </div>
 
                 {remainingRows > 0 && (
-                  <div className="flex items-center justify-center pt-1">
+                  <div className="flex items-center justify-center pt-2">
                     <button
                       type="button"
                       onClick={() => setVisibleCount((prev) => prev + 100)}
-                      className="press-scale inline-flex min-h-[42px] items-center rounded-xl border border-line bg-surface-subtle px-5 text-xs font-bold text-ink hover:border-line-strong tabular-nums"
+                      className="press-scale inline-flex min-h-[42px] items-center rounded-full border border-line bg-canvas px-6 text-xs font-bold text-obsidian hover:border-line-strong tabular-nums"
                     >
                       Show more households ({remainingRows} remaining)
                     </button>
@@ -703,12 +768,12 @@ export function OfficerDashboardPage() {
           <p className="text-sm leading-relaxed text-ink-muted">
             Residents will no longer be able to change their replies, and the final Response Summary (accounted %, median reply time, buddy reports, and never reached) will be displayed.
           </p>
-          <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <button
               type="button"
               disabled={closingAlert}
               onClick={() => setShowCloseConfirm(false)}
-              className="min-h-[44px] rounded-xl border border-line px-4 text-sm font-bold text-ink hover:bg-surface-subtle"
+              className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink hover:bg-surface-subtle"
             >
               Keep open
             </button>
@@ -716,7 +781,7 @@ export function OfficerDashboardPage() {
               type="button"
               disabled={closingAlert}
               onClick={() => void handleCloseAlert()}
-              className="press-scale min-h-[44px] rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-hover disabled:opacity-60"
+              className="press-scale min-h-[44px] rounded-full bg-obsidian px-5 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
             >
               {closingAlert ? 'Closing…' : 'Close alert now'}
             </button>
@@ -810,22 +875,24 @@ function CreateAlertModal({
   };
 
   return (
-    <Modal title="Issue Simulated Alert" onClose={onClose}>
-      <p className="mb-4 rounded-xl border border-warn-border bg-warn-soft px-3.5 py-2.5 text-xs font-semibold text-warn">
-        Simulated alert, not an official warning. Creates response rows and simulated SMS entries atomically.
+    <Modal title="Issue Alert" subtitle="Creates response rows and SMS log atomically" onClose={onClose}>
+      <p className="mb-4 rounded-2xl border border-warn-border bg-warn-soft px-3.5 py-2.5 text-xs font-semibold text-warn">
+        Simulated alert, not an official warning.
       </p>
 
       {err && <p role="alert" className="mb-3 rounded-xl bg-danger-soft p-3 text-xs font-semibold text-danger">{err}</p>}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="ca-area" className="mb-1.5 block text-sm font-semibold text-ink">Area</label>
+          <label htmlFor="ca-area" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+            Area
+          </label>
           <select
             id="ca-area"
             required
             value={areaId}
             onChange={(e) => setAreaId(e.target.value)}
-            className="h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm"
+            className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
           >
             {areas.map((a) => (
               <option key={a.id} value={a.id}>
@@ -835,9 +902,10 @@ function CreateAlertModal({
           </select>
         </div>
 
-        {/* Visual segmented hazard selector */}
         <fieldset className="space-y-1.5">
-          <legend className="text-sm font-semibold text-ink">Hazard type</legend>
+          <legend className="text-xs font-bold uppercase tracking-wider text-ink-muted">
+            Hazard type
+          </legend>
           <div className="grid grid-cols-2 gap-2.5">
             {[
               { id: 'flood' as const, label: 'Flood', icon: Waves },
@@ -850,8 +918,8 @@ function CreateAlertModal({
                 onClick={() => setHazard(id)}
                 className={`press-scale flex min-h-[48px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold transition-all ${
                   hazard === id
-                    ? 'border-brand bg-brand-soft text-brand'
-                    : 'border-line bg-surface-subtle/60 text-ink-muted hover:border-line-strong'
+                    ? 'border-obsidian bg-obsidian text-white shadow-xs'
+                    : 'border-line bg-canvas text-ink-muted hover:border-line-strong'
                 }`}
               >
                 <Icon className="h-4.5 w-4.5" aria-hidden="true" />
@@ -861,9 +929,10 @@ function CreateAlertModal({
           </div>
         </fieldset>
 
-        {/* Visual severity selector */}
         <fieldset className="space-y-1.5">
-          <legend className="text-sm font-semibold text-ink">Alert level</legend>
+          <legend className="text-xs font-bold uppercase tracking-wider text-ink-muted">
+            Alert level
+          </legend>
           <div className="grid grid-cols-3 gap-2">
             {[
               { id: 'high' as const, label: 'High', pts: '+30 pts', active: 'border-danger bg-danger-soft text-danger' },
@@ -875,10 +944,10 @@ function CreateAlertModal({
                 type="button"
                 aria-pressed={level === item.id}
                 onClick={() => setLevel(item.id)}
-                className={`press-scale flex min-h-[54px] flex-col items-center justify-center rounded-xl border-2 px-2 transition-all ${
+                className={`press-scale flex min-h-[56px] flex-col items-center justify-center rounded-xl border-2 px-2 transition-all ${
                   level === item.id
                     ? item.active
-                    : 'border-line bg-surface-subtle/60 text-ink-muted hover:border-line-strong'
+                    : 'border-line bg-canvas text-ink-muted hover:border-line-strong'
                 }`}
               >
                 <span className="text-sm font-extrabold">{item.label}</span>
@@ -889,7 +958,9 @@ function CreateAlertModal({
         </fieldset>
 
         <div>
-          <label htmlFor="ca-loc" className="mb-1.5 block text-sm font-semibold text-ink">Safe location</label>
+          <label htmlFor="ca-loc" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+            Safe location
+          </label>
           <input
             id="ca-loc"
             type="text"
@@ -897,12 +968,14 @@ function CreateAlertModal({
             value={safeLocation}
             onChange={(e) => setSafeLocation(e.target.value)}
             placeholder="e.g. Kalutara Town School Hall"
-            className="h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-sm"
+            className="input-modern h-11 w-full rounded-xl px-4 text-sm"
           />
         </div>
 
         <div>
-          <label htmlFor="ca-min" className="mb-1.5 block text-sm font-semibold text-ink">Reply window (minutes)</label>
+          <label htmlFor="ca-min" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+            Reply window (minutes)
+          </label>
           <input
             id="ca-min"
             type="number"
@@ -911,18 +984,18 @@ function CreateAlertModal({
             required
             value={replyMinutes}
             onChange={(e) => setReplyMinutes(Number(e.target.value))}
-            className="h-11 w-full rounded-xl border border-line bg-surface px-3.5 font-mono text-sm tabular-nums"
+            className="input-modern h-11 w-full rounded-xl px-4 font-mono text-sm tabular-nums"
           />
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
+          <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink-muted hover:text-ink">
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="press-scale min-h-[44px] rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-hover disabled:opacity-60"
+            className="press-scale min-h-[44px] rounded-full bg-obsidian px-6 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
           >
             {submitting ? 'Sending…' : 'Issue alert'}
           </button>
@@ -978,7 +1051,7 @@ function OfficerReplyModal({
       maxWidth="max-w-md"
       onClose={onClose}
       icon={
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand ring-1 ring-brand-border">
           <PhoneCall className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
       }
@@ -990,37 +1063,39 @@ function OfficerReplyModal({
           <button
             type="button"
             onClick={() => setStatus('safe')}
-            className={`press-scale flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold ${
+            className={`press-scale flex min-h-[54px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold ${
               status === 'safe'
                 ? 'border-safe bg-safe text-white shadow-xs'
-                : 'border-line bg-surface-subtle text-ink hover:border-safe-border'
+                : 'border-line bg-canvas text-ink hover:border-safe-border'
             }`}
           >
-            <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+            <CheckCircle2 className="h-4.5 w-4.5" aria-hidden="true" />
             <span>Safe</span>
           </button>
           <button
             type="button"
             onClick={() => setStatus('need_help')}
-            className={`press-scale flex min-h-[52px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold ${
+            className={`press-scale flex min-h-[54px] items-center justify-center gap-2 rounded-xl border-2 text-sm font-bold ${
               status === 'need_help'
                 ? 'border-danger bg-danger text-white shadow-xs'
-                : 'border-line bg-surface-subtle text-ink hover:border-danger-border'
+                : 'border-line bg-canvas text-ink hover:border-danger-border'
             }`}
           >
-            <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+            <AlertTriangle className="h-4.5 w-4.5" aria-hidden="true" />
             <span>Need help</span>
           </button>
         </div>
 
         {status === 'need_help' && (
           <div>
-            <label htmlFor="or-need" className="mb-1.5 block text-sm font-semibold text-ink">Help type (optional)</label>
+            <label htmlFor="or-need" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+              Help type (optional)
+            </label>
             <select
               id="or-need"
               value={needType}
               onChange={(e) => setNeedType(e.target.value as NeedType | '')}
-              className="h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm"
+              className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
             >
               <option value="">Not specified</option>
               <option value="medical">Medical (+20 pts)</option>
@@ -1031,25 +1106,27 @@ function OfficerReplyModal({
         )}
 
         <div>
-          <label htmlFor="or-notes" className="mb-1.5 block text-sm font-semibold text-ink">Officer note (optional)</label>
+          <label htmlFor="or-notes" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+            Officer note (optional)
+          </label>
           <input
             id="or-notes"
             type="text"
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="e.g. Spoke by phone at 10:15"
-            className="h-11 w-full rounded-xl border border-line bg-surface px-3.5 text-sm"
+            className="input-modern h-11 w-full rounded-xl px-4 text-sm"
           />
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
+          <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink-muted hover:text-ink">
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="press-scale min-h-[44px] rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-hover disabled:opacity-60"
+            className="press-scale min-h-[44px] rounded-full bg-obsidian px-6 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60"
           >
             {saving ? 'Saving…' : 'Save reply'}
           </button>
@@ -1078,7 +1155,6 @@ function AssistedRegistrationModal({
   const [hasElderly, setHasElderly] = useState(false);
   const [hasInfant, setHasInfant] = useState(false);
   const [needsMobilityHelp, setNeedsMobilityHelp] = useState(false);
-  // Always starts unticked per Skills.md
   const [consentTicked, setConsentTicked] = useState(false);
   const [saving, setSaving] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -1117,30 +1193,36 @@ function AssistedRegistrationModal({
       subtitle="For households without a smartphone"
       onClose={onClose}
       icon={
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-soft text-brand">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand ring-1 ring-brand-border">
           <Users className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
       }
     >
       {err && <p role="alert" className="mb-3 rounded-xl bg-danger-soft p-3 text-xs font-semibold text-danger">{err}</p>}
 
-      <form onSubmit={handleSubmit} className="space-y-3.5">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label htmlFor="ar-name" className="mb-1 block text-sm font-semibold text-ink">Household name</label>
-          <input id="ar-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Jayawardena Household" className="h-11 w-full rounded-xl border border-line px-3.5 text-sm" />
+          <label htmlFor="ar-name" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+            Household name
+          </label>
+          <input id="ar-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Jayawardena Household" className="input-modern h-11 w-full rounded-xl px-4 text-sm" />
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="ar-area" className="mb-1 block text-sm font-semibold text-ink">Area</label>
-            <select id="ar-area" value={areaId} onChange={(e) => setAreaId(e.target.value)} className="h-11 w-full rounded-xl border border-line px-3 text-sm">
+            <label htmlFor="ar-area" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+              Area
+            </label>
+            <select id="ar-area" value={areaId} onChange={(e) => setAreaId(e.target.value)} className="input-modern h-11 w-full rounded-xl px-3.5 text-sm">
               {areas.map((a) => (
                 <option key={a.id} value={a.id}>{a.name}</option>
               ))}
             </select>
           </div>
           <div>
-            <label htmlFor="ar-lang" className="mb-1 block text-sm font-semibold text-ink">Language</label>
-            <select id="ar-lang" value={language} onChange={(e) => setLanguage(e.target.value as AppLanguage)} className="h-11 w-full rounded-xl border border-line px-3 text-sm">
+            <label htmlFor="ar-lang" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+              Language
+            </label>
+            <select id="ar-lang" value={language} onChange={(e) => setLanguage(e.target.value as AppLanguage)} className="input-modern h-11 w-full rounded-xl px-3.5 text-sm">
               <option value="en">English</option>
               <option value="si">Sinhala</option>
               <option value="ta">Tamil</option>
@@ -1149,29 +1231,33 @@ function AssistedRegistrationModal({
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="ar-phone" className="mb-1 block text-sm font-semibold text-ink">Phone (optional)</label>
-            <input id="ar-phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+94 77 ..." className="h-11 w-full rounded-xl border border-line px-3.5 text-sm" />
+            <label htmlFor="ar-phone" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+              Phone (optional)
+            </label>
+            <input id="ar-phone" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+94 77 ..." className="input-modern h-11 w-full rounded-xl px-4 text-sm" />
           </div>
           <div>
-            <label htmlFor="ar-addr" className="mb-1 block text-sm font-semibold text-ink">Address (optional)</label>
-            <input id="ar-addr" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street / lane" className="h-11 w-full rounded-xl border border-line px-3.5 text-sm" />
+            <label htmlFor="ar-addr" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
+              Address (optional)
+            </label>
+            <input id="ar-addr" value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street / lane" className="input-modern h-11 w-full rounded-xl px-4 text-sm" />
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2 pt-1">
+        <div className="grid grid-cols-3 gap-2">
           {[
             { id: 'ar-eld', label: 'Elderly', val: hasElderly, set: setHasElderly },
             { id: 'ar-inf', label: 'Infant', val: hasInfant, set: setHasInfant },
             { id: 'ar-mob', label: 'Mobility', val: needsMobilityHelp, set: setNeedsMobilityHelp },
           ].map((item) => (
-            <label key={item.id} htmlFor={item.id} className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface-subtle px-2.5 text-xs font-bold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand">
+            <label key={item.id} htmlFor={item.id} className="flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-line bg-canvas px-3 text-xs font-bold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand">
               <input id={item.id} type="checkbox" checked={item.val} onChange={(e) => item.set(e.target.checked)} className="h-4 w-4 accent-brand" />
               {item.label}
             </label>
           ))}
         </div>
 
-        <label htmlFor="ar-consent" className="flex cursor-pointer items-start gap-2.5 rounded-xl border-2 border-warn-border bg-warn-soft/75 p-3 text-xs font-semibold text-ink has-[:checked]:border-brand has-[:checked]:bg-brand-soft/60">
+        <label htmlFor="ar-consent" className="flex cursor-pointer items-start gap-2.5 rounded-2xl border-2 border-warn-border bg-warn-soft/75 p-3.5 text-xs font-semibold text-ink has-[:checked]:border-brand has-[:checked]:bg-brand-soft/60">
           <input
             id="ar-consent"
             type="checkbox"
@@ -1183,8 +1269,8 @@ function AssistedRegistrationModal({
         </label>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[44px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">Cancel</button>
-          <button type="submit" disabled={saving} className="press-scale min-h-[44px] rounded-xl bg-brand px-5 text-sm font-bold text-white hover:bg-brand-hover disabled:opacity-60">
+          <button type="button" onClick={onClose} className="min-h-[44px] rounded-full border border-line px-5 text-sm font-bold text-ink-muted hover:text-ink">Cancel</button>
+          <button type="submit" disabled={saving} className="press-scale min-h-[44px] rounded-full bg-obsidian px-6 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60">
             {saving ? 'Saving…' : 'Register household'}
           </button>
         </div>

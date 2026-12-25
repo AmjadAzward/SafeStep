@@ -5,15 +5,15 @@ export function DisclaimerBanner() {
   const { t, isEffectivelyOnline } = useApp();
 
   return (
-    <div className="relative bg-warn-soft border-b border-warn-border text-warn">
-      <div className="hazard-stripe h-[3px] w-full" aria-hidden="true" />
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs font-semibold sm:text-[12.5px]">
+    <div className="bg-obsidian text-slate-200 border-b border-obsidian-border">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-[11.5px] font-medium tracking-wide sm:text-xs">
         <div className="flex items-center gap-2">
-          <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{t.disclaimer}</span>
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" aria-hidden="true" />
+          <ShieldAlert className="h-3.5 w-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+          <span className="text-slate-100">{t.disclaimer}</span>
         </div>
         {!isEffectivelyOnline && (
-          <span className="inline-flex items-center gap-1 rounded-full border border-danger-border bg-danger-soft px-2 py-0.5 text-[11px] font-bold text-danger">
+          <span className="inline-flex items-center gap-1 rounded-full border border-red-400/40 bg-red-500/20 px-2 py-0.5 text-[10.5px] font-bold text-red-200">
             <WifiOff className="h-3 w-3" aria-hidden="true" />
             {t.offlineStatus}
           </span>

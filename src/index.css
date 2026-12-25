@@ -1,41 +1,54 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #f4f5f1;
+  /* Coastal Civic Precision palette */
+  --color-canvas: #f6f7f5;
   --color-surface: #ffffff;
-  --color-surface-subtle: #edf0ea;
-  --color-line: #d9ddd3;
-  --color-line-strong: #c0c7b8;
+  --color-surface-subtle: #eff2ee;
+  --color-line: #e2e6df;
+  --color-line-strong: #c8d0c4;
 
-  --color-ink: #11181c;
-  --color-ink-muted: #475467;
-  --color-ink-subtle: #667085;
+  --color-ink: #0f1b1f;
+  --color-ink-muted: #465459;
+  --color-ink-subtle: #64747a;
 
-  --color-brand: #0f5c5e;
-  --color-brand-hover: #0a4648;
-  --color-brand-soft: #e6f3f2;
-  --color-brand-border: #add4d2;
+  /* Signature dark ocean command surface */
+  --color-obsidian: #0b1f24;
+  --color-obsidian-soft: #133138;
+  --color-obsidian-border: #1e464f;
 
-  --color-danger: #b42318;
-  --color-danger-hover: #912018;
-  --color-danger-soft: #fef3f2;
-  --color-danger-border: #fecdca;
+  /* Marine emerald primary brand */
+  --color-brand: #0b6b68;
+  --color-brand-hover: #085452;
+  --color-brand-soft: #e6f4f3;
+  --color-brand-border: #a7d6d3;
 
-  --color-safe: #067647;
-  --color-safe-hover: #085d3a;
-  --color-safe-soft: #ecfdf3;
-  --color-safe-border: #abefc6;
+  /* High-contrast semantic signals */
+  --color-danger: #c62828;
+  --color-danger-hover: #9f1d1d;
+  --color-danger-soft: #fef2f2;
+  --color-danger-border: #fecaca;
 
-  --color-warn: #b54708;
-  --color-warn-soft: #fffaeb;
-  --color-warn-border: #fedf89;
+  --color-safe: #047857;
+  --color-safe-hover: #065f46;
+  --color-safe-soft: #ecfdf5;
+  --color-safe-border: #a7f3d0;
 
+  --color-warn: #b45309;
+  --color-warn-soft: #fffbeb;
+  --color-warn-border: #fde68a;
+
+  /* Modern editorial typography pairing */
+  --font-display: "Bricolage Grotesque", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --shadow-card: 0 1px 2px rgba(17, 24, 28, 0.04), 0 6px 20px -6px rgba(17, 24, 28, 0.07);
-  --shadow-card-hover: 0 2px 4px rgba(17, 24, 28, 0.05), 0 10px 26px -8px rgba(17, 24, 28, 0.11);
-  --shadow-elevated: 0 18px 44px -10px rgba(17, 24, 28, 0.22), 0 4px 12px rgba(17, 24, 28, 0.06);
+  /* Layered tactile elevation */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 36, 0.04);
+  --shadow-card: 0 1px 2px rgba(11, 31, 36, 0.04), 0 8px 24px -10px rgba(11, 31, 36, 0.08);
+  --shadow-card-hover: 0 2px 6px rgba(11, 31, 36, 0.06), 0 16px 34px -12px rgba(11, 31, 36, 0.14);
+  --shadow-hero: 0 18px 42px -18px rgba(11, 31, 36, 0.45), 0 2px 8px rgba(11, 31, 36, 0.14);
+  --shadow-elevated: 0 24px 60px -14px rgba(11, 31, 36, 0.28), 0 6px 16px rgba(11, 31, 36, 0.08);
 }
 
 @layer base {
@@ -45,6 +58,7 @@
     color: var(--color-ink);
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   body {
@@ -52,9 +66,17 @@
     min-height: 100dvh;
     overflow-x: hidden;
     background-image:
-      radial-gradient(circle at 12% 0%, rgba(15, 92, 94, 0.055) 0%, transparent 42%),
-      radial-gradient(circle at 92% 4%, rgba(6, 118, 71, 0.04) 0%, transparent 38%);
+      radial-gradient(ellipse 65% 42% at 10% -4%, rgba(11, 107, 104, 0.09) 0%, transparent 65%),
+      radial-gradient(ellipse 52% 38% at 92% 0%, rgba(4, 120, 87, 0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 35% at 50% 100%, rgba(11, 31, 36, 0.035) 0%, transparent 65%);
     background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
   button,
@@ -71,35 +93,62 @@
   }
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile button feedback for crisis response controls */
+/* Signature deep ocean command card surface */
+.hero-surface {
+  background:
+    radial-gradient(ellipse 80% 70% at 95% 0%, rgba(20, 184, 166, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 60% at 0% 100%, rgba(4, 120, 87, 0.16) 0%, transparent 55%),
+    linear-gradient(145deg, #0b1f24 0%, #0e2c33 52%, #103940 100%);
+}
+
+/* Architectural dot/grid overlay for dark surfaces */
+.mesh-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Crisp glass input & card feel */
+.input-modern {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+.input-modern:hover {
+  border-color: var(--color-line-strong);
+}
+.input-modern:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3.5px rgba(11, 107, 104, 0.14);
+}
+
+/* Tactile button feedback */
 .press-scale {
-  transition: transform 120ms ease, background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 150ms ease, box-shadow 150ms ease, border-color 150ms ease, opacity 150ms ease;
 }
 .press-scale:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(0.978);
 }
 
 .card-interactive {
-  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms ease, border-color 180ms ease;
 }
 .card-interactive:hover {
+  transform: translateY(-1px);
   box-shadow: var(--shadow-card-hover);
   border-color: var(--color-line-strong);
-}
-
-/* Subtle civic caution stripe on disclaimer banner */
-.hazard-stripe {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #f59e0b,
-    #f59e0b 6px,
-    #d97706 6px,
-    #d97706 12px
-  );
 }
 
 @keyframes pulse-dot {
@@ -108,8 +157,8 @@
     transform: scale(1);
   }
   50% {
-    opacity: 0.45;
-    transform: scale(1.28);
+    opacity: 0.4;
+    transform: scale(1.3);
   }
 }
 
@@ -120,7 +169,7 @@
 @keyframes slide-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -129,13 +178,13 @@
 }
 
 .animate-slide-up {
-  animation: slide-up 240ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: slide-up 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes modal-in {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: scale(0.96) translateY(10px);
   }
   to {
     opacity: 1;
@@ -144,7 +193,7 @@
 }
 
 .animate-modal-in {
-  animation: modal-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: modal-in 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes shimmer {
@@ -157,7 +206,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #eaede7 25%, #f3f5f1 50%, #eaede7 75%);
+  background: linear-gradient(90deg, #eaeee8 25%, #f3f6f2 50%, #eaeee8 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }

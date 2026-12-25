@@ -82,139 +82,126 @@ export function AuthPage() {
   };
 
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-8 py-2 lg:grid-cols-12 lg:py-6">
-      {/* Editorial overview column */}
-      <section className="space-y-6 lg:col-span-6 lg:pr-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-brand-soft px-3 py-1 text-xs font-bold text-brand">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Community Alert &amp; Accountability Prototype</span>
-        </div>
+    <div className="mx-auto grid max-w-5xl grid-cols-1 items-stretch gap-6 py-1 lg:grid-cols-12 lg:gap-8 lg:py-6">
+      {/* Dramatic Deep Ocean Editorial Showcase */}
+      <section className="hero-surface relative flex flex-col justify-between overflow-hidden rounded-[28px] p-6 text-white shadow-[var(--shadow-hero)] sm:p-8 lg:col-span-6">
+        <div className="mesh-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-teal-400/20 blur-3xl"
+          aria-hidden="true"
+        />
 
-        <div className="space-y-3">
-          <div className="flex items-center gap-3">
-            <BrandMark />
-            <h1 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-              SafeStep
-            </h1>
+        <div className="relative space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold tracking-wide text-emerald-200 backdrop-blur-sm">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Community Alert &amp; Accountability</span>
           </div>
-          <p className="max-w-lg text-base font-medium leading-relaxed text-ink-muted sm:text-lg">
-            {t.appTagline}
-          </p>
-        </div>
 
-        {/* 3-step visual flow */}
-        <ol className="flex flex-wrap items-center gap-2 text-xs font-bold text-ink-muted">
-          <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 shadow-xs">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-danger-soft text-[10px] font-extrabold text-danger">1</span>
-            Alert issued
-          </li>
-          <li aria-hidden="true" className="text-line-strong">&rarr;</li>
-          <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 shadow-xs">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-brand-soft text-[10px] font-extrabold text-brand">2</span>
-            One-tap reply
-          </li>
-          <li aria-hidden="true" className="text-line-strong">&rarr;</li>
-          <li className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 shadow-xs">
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-safe-soft text-[10px] font-extrabold text-safe">3</span>
-            Ranked triage
-          </li>
-        </ol>
-
-        {/* Live Priority Queue preview card */}
-        <div className="overflow-hidden rounded-3xl border border-brand-border/80 bg-[#0b3e40] p-5 text-white shadow-[var(--shadow-card)]">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="font-mono text-[11px] font-semibold tracking-widest text-teal-200 uppercase">
-              Example Priority Ranking
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
-              <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
-              Pure scoring
-            </span>
+          <div className="space-y-3">
+            <div className="flex items-center gap-3.5">
+              <BrandMark size="lg" />
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-[46px] sm:leading-[1.02]">
+                SafeStep
+              </h1>
+            </div>
+            <p className="max-w-md text-[15px] leading-relaxed text-teal-50/85 sm:text-base">
+              {t.appTagline}
+            </p>
           </div>
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-danger px-3.5 py-2.5 text-sm">
-              <div className="flex min-w-0 items-center gap-2">
-                <AlertTriangle className="h-4 w-4 shrink-0 text-red-100" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="truncate font-bold leading-tight">Need help · Medical</p>
-                  <p className="truncate text-[11px] text-red-100">High, Mobility help, Elderly</p>
-                </div>
-              </div>
-              <span className="shrink-0 font-mono text-sm font-extrabold tabular-nums">180 pts</span>
+
+          {/* Glassmorphic Live Priority Preview */}
+          <div className="rounded-2xl border border-white/14 bg-white/[0.07] p-4 backdrop-blur-md">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="font-mono text-[10.5px] font-semibold tracking-widest text-teal-200 uppercase">
+                Priority Queue Logic
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2 py-0.5 text-[10.5px] font-bold text-emerald-200">
+                <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden="true" />
+                Live Triage
+              </span>
             </div>
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-warn px-3.5 py-2.5 text-sm">
-              <div className="flex min-w-0 items-center gap-2">
-                <Clock className="h-4 w-4 shrink-0 text-amber-100" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="truncate font-bold leading-tight">No response</p>
-                  <p className="truncate text-[11px] text-amber-100">High, Elderly</p>
+
+            <div className="space-y-2">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-red-400/25 bg-gradient-to-r from-red-600/85 to-red-700/75 px-3.5 py-2.5 text-sm shadow-xs">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-red-100" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="truncate font-bold leading-tight text-white">Need help · Medical</p>
+                    <p className="truncate text-[11px] text-red-100/90">High, Mobility help, Elderly</p>
+                  </div>
                 </div>
+                <span className="shrink-0 font-mono text-sm font-extrabold text-white tabular-nums">180</span>
               </div>
-              <span className="shrink-0 font-mono text-sm font-extrabold tabular-nums">90 pts</span>
-            </div>
-            <div className="flex items-center justify-between gap-3 rounded-xl bg-safe px-3.5 py-2.5 text-sm">
-              <div className="flex min-w-0 items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-100" aria-hidden="true" />
-                <div className="min-w-0">
-                  <p className="truncate font-bold leading-tight">Safe · Confirmed</p>
-                  <p className="truncate text-[11px] text-emerald-100">Always listed after others</p>
+
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-amber-400/25 bg-gradient-to-r from-amber-600/85 to-amber-700/75 px-3.5 py-2.5 text-sm shadow-xs">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <Clock className="h-4 w-4 shrink-0 text-amber-100" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="truncate font-bold leading-tight text-white">No response</p>
+                    <p className="truncate text-[11px] text-amber-100/90">High, Elderly</p>
+                  </div>
                 </div>
+                <span className="shrink-0 font-mono text-sm font-extrabold text-white tabular-nums">90</span>
               </div>
-              <span className="shrink-0 font-mono text-xs font-bold uppercase tracking-wide text-emerald-100">Last</span>
+
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-emerald-400/25 bg-gradient-to-r from-emerald-600/75 to-emerald-700/65 px-3.5 py-2.5 text-sm shadow-xs">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-100" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="truncate font-bold leading-tight text-white">Safe · Accounted</p>
+                    <p className="truncate text-[11px] text-emerald-100/90">Listed after all others</p>
+                  </div>
+                </div>
+                <span className="shrink-0 font-mono text-[10.5px] font-bold tracking-wider uppercase text-emerald-100">
+                  Last
+                </span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Concise capability highlights */}
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:grid-cols-1">
-          <div className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-xs">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-danger-soft text-danger">
-              <BellRing className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-ink">English, Sinhala &amp; Tamil</h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                Clear flood &amp; landslide actions with offline saved replies that auto-retry online.
-              </p>
-            </div>
+        {/* Bottom capability pills */}
+        <div className="relative mt-7 grid grid-cols-3 gap-2 border-t border-white/12 pt-5 text-[11.5px] font-semibold text-teal-50/90">
+          <div className="space-y-1">
+            <BellRing className="h-4 w-4 text-teal-300" aria-hidden="true" />
+            <p className="leading-snug">EN · සිංහල · தமிழ்</p>
           </div>
-          <div className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-xs">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
-              <Users className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-ink">Privacy-first buddy check</h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                After the reply window passes, accepted neighbours see only the household name.
-              </p>
-            </div>
+          <div className="space-y-1">
+            <Users className="h-4 w-4 text-indigo-300" aria-hidden="true" />
+            <p className="leading-snug">Private Buddy Check</p>
           </div>
-          <div className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-xs">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-safe-soft text-safe">
-              <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
-            </div>
-            <div>
-              <h2 className="text-sm font-bold text-ink">Accountability at scale</h2>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                Atomic alert dispatch, phone/visit entries, assisted registration &amp; closed summaries.
-              </p>
-            </div>
+          <div className="space-y-1">
+            <ClipboardCheck className="h-4 w-4 text-emerald-300" aria-hidden="true" />
+            <p className="leading-snug">Offline Saved Reply</p>
           </div>
         </div>
       </section>
 
-      {/* Sign in / Sign up card */}
-      <section className="space-y-5 lg:col-span-6">
-        <div className="rounded-3xl border border-line bg-surface p-5 shadow-[var(--shadow-card)] sm:p-7">
-          <div className="mb-5 grid grid-cols-2 rounded-xl border border-line bg-surface-subtle p-1">
+      {/* Clean Elevated Auth Column */}
+      <section className="flex flex-col justify-center space-y-5 lg:col-span-6">
+        <div className="rounded-[28px] border border-line bg-surface p-6 shadow-[var(--shadow-card)] sm:p-8">
+          <div className="mb-6">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-obsidian">
+              {tab === 'signin' ? 'Welcome back' : 'Create resident account'}
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              {tab === 'signin'
+                ? 'Sign in to check your area alerts or manage responses.'
+                : 'Register your household in under a minute.'}
+            </p>
+          </div>
+
+          <div className="mb-6 grid grid-cols-2 rounded-2xl border border-line bg-surface-subtle p-1">
             <button
               type="button"
               onClick={() => {
                 setTab('signin');
                 setError(null);
               }}
-              className={`min-h-[42px] rounded-lg text-sm font-bold transition-all ${
-                tab === 'signin' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
+              className={`min-h-[42px] rounded-xl text-sm font-bold transition-all ${
+                tab === 'signin'
+                  ? 'bg-surface text-obsidian shadow-xs'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               {t.signIn}
@@ -225,8 +212,10 @@ export function AuthPage() {
                 setTab('signup');
                 setError(null);
               }}
-              className={`min-h-[42px] rounded-lg text-sm font-bold transition-all ${
-                tab === 'signup' ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
+              className={`min-h-[42px] rounded-xl text-sm font-bold transition-all ${
+                tab === 'signup'
+                  ? 'bg-surface text-obsidian shadow-xs'
+                  : 'text-ink-muted hover:text-ink'
               }`}
             >
               Sign up
@@ -236,7 +225,7 @@ export function AuthPage() {
           {error && (
             <div
               role="alert"
-              className="mb-4 flex items-start gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm font-medium text-danger"
+              className="mb-4 flex items-start gap-2.5 rounded-2xl border border-danger-border bg-danger-soft px-4 py-3 text-sm font-medium text-danger"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{error}</span>
@@ -247,7 +236,7 @@ export function AuthPage() {
             {tab === 'signup' && (
               <>
                 <div>
-                  <label htmlFor="auth-fullname" className="mb-1.5 block text-sm font-semibold text-ink">
+                  <label htmlFor="auth-fullname" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
                     {t.fullName}
                   </label>
                   <input
@@ -257,11 +246,11 @@ export function AuthPage() {
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="e.g. Kasun Perera"
-                    className="h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-sm text-ink placeholder:text-ink-subtle focus:border-brand"
+                    className="input-modern h-12 w-full rounded-xl px-4 text-sm placeholder:text-ink-subtle"
                   />
                 </div>
                 <div>
-                  <label htmlFor="auth-phone" className="mb-1.5 block text-sm font-semibold text-ink">
+                  <label htmlFor="auth-phone" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
                     {t.phoneOptional}
                   </label>
                   <input
@@ -270,14 +259,14 @@ export function AuthPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+94 77 123 4567"
-                    className="h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-sm text-ink placeholder:text-ink-subtle focus:border-brand"
+                    className="input-modern h-12 w-full rounded-xl px-4 text-sm placeholder:text-ink-subtle"
                   />
                 </div>
               </>
             )}
 
             <div>
-              <label htmlFor="auth-email" className="mb-1.5 block text-sm font-semibold text-ink">
+              <label htmlFor="auth-email" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
                 {t.email}
               </label>
               <input
@@ -288,12 +277,12 @@ export function AuthPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="h-12 w-full rounded-xl border border-line bg-surface px-3.5 text-sm text-ink placeholder:text-ink-subtle focus:border-brand"
+                className="input-modern h-12 w-full rounded-xl px-4 text-sm placeholder:text-ink-subtle"
               />
             </div>
 
             <div>
-              <label htmlFor="auth-password" className="mb-1.5 block text-sm font-semibold text-ink">
+              <label htmlFor="auth-password" className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-ink-muted">
                 {t.password}
               </label>
               <div className="relative">
@@ -306,7 +295,7 @@ export function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Minimum 6 characters"
-                  className="h-12 w-full rounded-xl border border-line bg-surface pl-3.5 pr-11 text-sm text-ink placeholder:text-ink-subtle focus:border-brand"
+                  className="input-modern h-12 w-full rounded-xl pl-4 pr-11 text-sm placeholder:text-ink-subtle"
                 />
                 <button
                   type="button"
@@ -322,32 +311,29 @@ export function AuthPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="press-scale flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 text-sm font-bold text-white shadow-sm hover:bg-brand-hover disabled:opacity-60"
+              className="press-scale mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-obsidian px-5 text-sm font-bold text-white shadow-[0_8px_20px_-8px_rgba(11,31,36,0.55)] hover:bg-obsidian-soft disabled:opacity-60"
             >
               <span>{submitting ? t.loading : tab === 'signin' ? t.signIn : t.signUp}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </form>
 
-          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-xs text-ink-subtle">
-            <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Public sign-up creates resident accounts only. Officers are seeded.</span>
+          <p className="mt-5 flex items-center justify-center gap-1.5 border-t border-line pt-4 text-center text-xs text-ink-subtle">
+            <Lock className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden="true" />
+            <span>Public sign-up creates resident accounts only. Protected by RLS.</span>
           </p>
         </div>
 
-        {/* Quick Demo Access panel (shown only when running in Local Demo Mode) */}
+        {/* Quick Demo Access panel (Local Demo Mode only) */}
         {mode === 'demo' && (
           <div className="rounded-3xl border border-brand-border bg-brand-soft/65 p-5 shadow-xs">
             <div className="mb-3 flex items-center justify-between gap-2">
-              <div>
-                <h2 className="text-sm font-extrabold text-brand">Quick Demo Access</h2>
-                <p className="text-[11px] text-ink-muted">Explore all 3 perspectives with one click</p>
-              </div>
+              <h3 className="font-display text-sm font-extrabold text-brand">Quick Access</h3>
               <span className="rounded-full border border-brand-border bg-white px-2.5 py-0.5 text-[11px] font-bold text-brand">
-                200 households
+                One-click sign in
               </span>
             </div>
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {DEMO_ACCOUNTS.map((acct) => {
                 const isBuddy = acct.email.startsWith('buddy@');
                 const style = isBuddy
@@ -366,12 +352,12 @@ export function AuthPage() {
                   >
                     <div className="flex min-w-0 items-start gap-3">
                       <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${style.iconBg}`}>
-                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                        <Icon className="h-4 w-4" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-sm font-bold text-ink">{acct.label}</span>
-                          <span className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold uppercase ${style.pill}`}>
+                          <span className="text-sm font-bold text-obsidian">{acct.label}</span>
+                          <span className={`rounded-full border px-1.5 py-0.5 text-[10px] font-bold uppercase ${style.pill}`}>
                             {style.badge}
                           </span>
                         </div>
