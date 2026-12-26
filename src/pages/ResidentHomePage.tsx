@@ -322,6 +322,8 @@ export function ResidentHomePage() {
     household.has_infant ? t.hasInfant : null,
   ].filter((x): x is string => Boolean(x));
 
+  const buddyTaskCount = buddyRequests.length + pendingNominations.length;
+
   return (
     <div className="space-y-5">
       {/* Clean Page Title Row */}
@@ -339,7 +341,7 @@ export function ResidentHomePage() {
           type="button"
           onClick={() => setSimulatedOffline(!simulatedOffline)}
           aria-pressed={simulatedOffline}
-          className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors lg:hidden ${
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors lg:hidden ${
             simulatedOffline
               ? 'border-danger-border bg-danger-soft text-danger'
               : 'border-line bg-surface text-ink-muted'
@@ -393,7 +395,7 @@ export function ResidentHomePage() {
               type="button"
               disabled={sending}
               onClick={() => void sendReply(pendingReply.status, pendingReply.needType)}
-              className="press-scale inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-warn px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-60"
+              className="press-scale inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-warn px-4 text-xs font-bold text-white hover:opacity-90 disabled:opacity-60"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${sending ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>{t.retryNow}</span>
@@ -409,7 +411,12 @@ export function ResidentHomePage() {
         </div>
       )}
 
-      {/* Main 2-Column Modern Bento Layout */}
+      {buddyTaskCount > 0 && (
+        <a href="#buddy" className="flex items-center justify-between rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-sm font-bold text-indigo-900 lg:hidden">
+          {t.buddySectionTitle}
+          <span>{buddyTaskCount} ↓</span>
+        </a>
+      )}
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         {/* Left/Primary: Active Alert Action Card */}
         <div className="space-y-5 lg:col-span-8">
@@ -426,8 +433,8 @@ export function ResidentHomePage() {
                 }`}
               />
 
-              <div className="space-y-6 p-5 sm:p-7">
-                {/* Header with Circular Countdown Ring */}
+              <div className="space-y-4 p-4 sm:space-y-5 sm:p-6">
+                <p className="text-xs font-semibold text-ink-muted">{t.disclaimer}</p>
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-2.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
@@ -465,7 +472,7 @@ export function ResidentHomePage() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-brand-hover">
                       {t.safeLocationLabel}
                     </p>
-                    <p className="font-display mt-0.5 truncate text-lg font-extrabold text-obsidian">
+                    <p className="font-display mt-0.5 break-words text-lg font-extrabold text-obsidian">
                       {openAlert.safe_location}
                     </p>
                   </div>
@@ -481,9 +488,9 @@ export function ResidentHomePage() {
                       (step, idx) => (
                         <div
                           key={step}
-                          className="rounded-xl border border-line bg-canvas p-3.5 text-xs leading-relaxed text-ink"
+                          className="flex items-start gap-3 rounded-xl bg-canvas p-3 text-sm leading-relaxed text-ink sm:block"
                         >
-                          <span className="mb-1.5 inline-flex h-5 w-5 items-center justify-center rounded-md bg-obsidian font-mono text-[10.5px] font-bold text-white">
+                          <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-obsidian sm:mb-2 font-mono text-[10.5px] font-bold text-white">
                             0{idx + 1}
                           </span>
                           <p className="font-medium">{step}</p>
@@ -627,10 +634,6 @@ export function ResidentHomePage() {
 
                   <p className="text-center text-xs text-ink-subtle">{t.changeReply}</p>
                 </div>
-
-                <p className="text-center text-[11px] font-medium text-ink-subtle">
-                  {t.disclaimer}
-                </p>
               </div>
             </section>
           ) : (
@@ -658,7 +661,7 @@ export function ResidentHomePage() {
                   <Home className="h-4.5 w-4.5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="font-display text-sm font-extrabold text-obsidian">
+                  <h3 className="font-display text-base font-extrabold text-obsidian">
                     {household.name}
                   </h3>
                   <p className="text-[11px] text-ink-subtle">
@@ -692,19 +695,19 @@ export function ResidentHomePage() {
           </section>
 
           {/* Neighbour Buddy Check Card */}
-          <section className="panel p-5 space-y-3.5">
+          <section id="buddy" tabIndex={-1} className="panel scroll-mt-20 space-y-4 p-5 border-indigo-200">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
                   <Users className="h-4 w-4" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-sm font-extrabold text-obsidian">
+                <h3 className="font-display text-base font-extrabold text-obsidian">
                   {t.buddySectionTitle}
                 </h3>
               </div>
-              {buddyRequests.length > 0 && (
+              {buddyTaskCount > 0 && (
                 <span className="rounded-full border border-warn-border bg-warn-soft px-2 py-0.5 text-[10.5px] font-bold text-warn tabular-nums">
-                  {buddyRequests.length}
+                  {buddyTaskCount}
                 </span>
               )}
             </div>
@@ -730,7 +733,7 @@ export function ResidentHomePage() {
                     type="button"
                     disabled={buddyBusyId === nom.household_id}
                     onClick={() => void handleNomination(nom.household_id, true)}
-                    className="min-h-[36px] rounded-lg bg-obsidian px-2 text-xs font-bold text-white hover:bg-obsidian-soft"
+                    className="min-h-11 rounded-lg bg-obsidian px-2 text-xs font-bold text-white hover:bg-obsidian-soft"
                   >
                     {t.buddyAccept}
                   </button>
@@ -738,7 +741,7 @@ export function ResidentHomePage() {
                     type="button"
                     disabled={buddyBusyId === nom.household_id}
                     onClick={() => void handleNomination(nom.household_id, false)}
-                    className="min-h-[36px] rounded-lg border border-line bg-surface px-2 text-xs font-semibold text-ink-muted hover:text-ink"
+                    className="min-h-11 rounded-lg border border-line bg-surface px-2 text-xs font-semibold text-ink-muted hover:text-ink"
                   >
                     {t.buddyDecline}
                   </button>
@@ -766,7 +769,7 @@ export function ResidentHomePage() {
                           type="button"
                           disabled={buddyBusyId === reqKey}
                           onClick={() => void handleBuddyReport(req, 'safe')}
-                          className="min-h-[38px] rounded-lg bg-safe px-2 text-xs font-bold text-white hover:bg-safe-hover disabled:opacity-60"
+                          className="min-h-11 rounded-lg bg-safe px-2 text-xs font-bold text-white hover:bg-safe-hover disabled:opacity-60"
                         >
                           {t.buddyReportSafe}
                         </button>
@@ -774,7 +777,7 @@ export function ResidentHomePage() {
                           type="button"
                           disabled={buddyBusyId === reqKey}
                           onClick={() => void handleBuddyReport(req, 'need_help')}
-                          className="min-h-[38px] rounded-lg bg-danger px-2 text-xs font-bold text-white hover:bg-danger-hover disabled:opacity-60"
+                          className="min-h-11 rounded-lg bg-danger px-2 text-xs font-bold text-white hover:bg-danger-hover disabled:opacity-60"
                         >
                           {t.buddyReportHelp}
                         </button>
@@ -793,7 +796,7 @@ export function ResidentHomePage() {
           {/* Recent Closed Alerts Timeline */}
           {closedAlerts.length > 0 && (
             <section className="panel p-5 space-y-3">
-              <h3 className="font-display text-sm font-extrabold text-obsidian">
+              <h3 className="font-display text-base font-extrabold text-obsidian">
                 {t.recentClosedTitle}
               </h3>
               <div className="space-y-2.5 border-l-2 border-line pl-3.5">

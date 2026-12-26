@@ -21,6 +21,7 @@ export function SmsLogPage() {
   const [entries, setEntries] = useState<SmsLogEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [limit, setLimit] = useState(30);
   const [search, setSearch] = useState('');
   const [langFilter, setLangFilter] = useState<'all' | AppLanguage>('all');
   const [selectedId, setSelectedId] = useState<string>('');
@@ -112,7 +113,12 @@ export function SmsLogPage() {
           <input
             type="search"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            aria-label={t.smsSearchPlaceholder}
+            onChange={(e) => {
+              setSelectedId('');
+              setLimit(30);
+              setSearch(e.target.value);
+            }}
             placeholder={t.smsSearchPlaceholder}
             className="input-modern h-10 w-full rounded-xl pl-9 pr-3 text-sm"
           />
@@ -139,8 +145,12 @@ export function SmsLogPage() {
                 type="button"
                 role="tab"
                 aria-selected={langFilter === chip.key}
-                onClick={() => setLangFilter(chip.key)}
-                className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
+                onClick={() => {
+                  setSelectedId('');
+                  setLimit(30);
+                  setLangFilter(chip.key);
+                }}
+                className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
                   langFilter === chip.key
                     ? 'bg-obsidian text-white shadow-xs'
                     : 'text-ink-muted hover:text-ink'
@@ -190,18 +200,24 @@ export function SmsLogPage() {
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
           {/* Left Message Feed */}
           <div className="panel divide-y divide-line overflow-hidden lg:col-span-7">
-            {filtered.slice(0, 120).map((entry) => {
+            {filtered.slice(0, limit).map((entry) => {
               const langMeta = LANG_BADGE[entry.detectedLang];
               const isSelected = activeEntry?.id === entry.id;
               const isCopied = copiedId === entry.id;
               return (
                 <article
                   key={entry.id}
-                  onClick={() => setSelectedId(entry.id)}
-                  className={`cursor-pointer p-4 transition-colors ${
-                    isSelected ? 'bg-brand-soft/45' : 'hover:bg-canvas/70'
+                  className={`relative p-4 transition-colors sm:p-5 ${
+                    isSelected ? 'bg-brand-soft shadow-[inset_4px_0_0_var(--color-brand)]' : 'hover:bg-canvas/70'
                   }`}
                 >
+                  <button
+                    type="button"
+                    aria-label={`${entry.household_name ?? t.yourHouseholdFallback} · ${entry.message}`}
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedId(entry.id)}
+                    className="absolute inset-0 hidden focus-visible:outline-offset-[-3px] lg:block"
+                  />
                   <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-display text-sm font-extrabold text-obsidian">
@@ -224,7 +240,7 @@ export function SmsLogPage() {
                     </time>
                   </div>
 
-                  <p className="break-words text-xs leading-relaxed text-ink-muted line-clamp-2 lg:line-clamp-2 [overflow-wrap:anywhere]">
+                  <p className="break-words text-sm leading-relaxed text-ink-muted lg:line-clamp-2 [overflow-wrap:anywhere]">
                     {entry.message}
                   </p>
 
@@ -236,7 +252,7 @@ export function SmsLogPage() {
                         e.stopPropagation();
                         void handleCopy(entry.id, entry.message);
                       }}
-                      className="inline-flex h-7 items-center gap-1 rounded-md border border-line bg-surface px-2.5 text-[11px] font-semibold text-ink-muted"
+                      className="inline-flex min-h-10 items-center gap-1 rounded-md border border-line bg-surface px-2.5 text-[11px] font-semibold text-ink-muted"
                     >
                       {isCopied ? (
                         <>
@@ -254,6 +270,15 @@ export function SmsLogPage() {
                 </article>
               );
             })}
+            {filtered.length > limit && (
+              <button
+                type="button"
+                className="w-full p-4 text-sm font-bold text-brand-hover hover:bg-brand-soft"
+                onClick={() => setLimit((current) => current + 30)}
+              >
+                {t.loadMoreBtn(filtered.length - limit)}
+              </button>
+            )}
           </div>
 
           {/* Right Sticky Handset Preview (Desktop) */}

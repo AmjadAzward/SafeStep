@@ -234,10 +234,19 @@ export function OfficerDashboardPage() {
     );
   }
 
+  function filterHouseholds(status: FilterTab) {
+    setFilter(filter === status ? 'all' : status);
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      const results = document.getElementById('household-results');
+      results?.focus({ preventScroll: true });
+      results?.scrollIntoView({ block: 'start' });
+    }
+  }
+
   const totalForBar = summary && summary.total > 0 ? summary.total : 1;
   const needPct = summary ? Math.round((summary.needHelpCount / totalForBar) * 100) : 0;
   const nonePct = summary ? Math.round((summary.noResponseCount / totalForBar) * 100) : 0;
-  const safePct = summary ? Math.max(0, 100 - needPct - nonePct) : 0;
+  const safePct = summary ? Math.round((summary.safeCount / totalForBar) * 100) : 0;
 
   return (
     <div className="space-y-5">
@@ -260,11 +269,11 @@ export function OfficerDashboardPage() {
           </p>
         </div>
 
-        <div className="grid w-full grid-cols-1 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0">
           <button
             type="button"
             onClick={() => setShowAssistedReg(true)}
-            className="press-scale inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 text-[13px] font-bold text-ink shadow-[var(--shadow-xs)] hover:border-line-strong hover:bg-surface-subtle"
+            className="press-scale inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface px-2 sm:px-4 text-[13px] font-bold text-ink shadow-[var(--shadow-xs)] hover:border-line-strong hover:bg-surface-subtle"
           >
             <UserPlus className="h-4 w-4 text-ink-muted" aria-hidden="true" />
             <span>{t.assistedRegisterBtn}</span>
@@ -272,7 +281,7 @@ export function OfficerDashboardPage() {
           <button
             type="button"
             onClick={() => setShowCreateAlert(true)}
-            className="press-scale inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-obsidian px-4 text-[13px] font-bold text-white shadow-sm hover:bg-obsidian-soft"
+            className="press-scale inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-obsidian px-2 sm:px-4 text-[13px] font-bold text-white shadow-sm hover:bg-obsidian-soft"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>{t.issueAlertBtn}</span>
@@ -304,7 +313,12 @@ export function OfficerDashboardPage() {
               <button
                 key={al.id}
                 type="button"
-                onClick={() => setSelectedAlertId(al.id)}
+                aria-pressed={active}
+                onClick={() => {
+                  setSelectedAlertId(al.id);
+                  setFilter('all');
+                  setSearch('');
+                }}
                 className={`press-scale flex w-[80vw] max-w-[268px] shrink-0 snap-start flex-col gap-2 rounded-2xl border p-3.5 text-left transition-all sm:w-auto sm:min-w-[244px] ${
                   active
                     ? 'border-obsidian bg-obsidian text-white shadow-sm'
@@ -331,7 +345,7 @@ export function OfficerDashboardPage() {
                   <p className={`font-display truncate text-sm font-extrabold ${active ? 'text-white' : 'text-obsidian'}`}>
                     {area?.name ?? t.areaLabel}
                   </p>
-                  <p className={`truncate text-xs ${active ? 'text-slate-300' : 'text-ink-subtle'}`}>
+                  <p className={`break-words text-xs ${active ? 'text-slate-300' : 'text-ink-subtle'}`}>
                     {al.safe_location}
                   </p>
                 </div>
@@ -362,16 +376,17 @@ export function OfficerDashboardPage() {
           <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <button
               type="button"
-              onClick={() => setFilter(filter === 'need_help' ? 'all' : 'need_help')}
-              className={`panel panel-interactive press-scale p-4 text-left ${
+              aria-pressed={filter === 'need_help'}
+              onClick={() => filterHouseholds('need_help')}
+              className={`panel panel-interactive press-scale p-3 sm:p-4 text-left ${
                 filter === 'need_help' ? 'ring-2 ring-danger border-danger' : ''
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                <span className="text-xs font-bold text-ink-muted">
                   {t.kpiNeedHelp}
                 </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-danger-soft text-danger">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger">
                   <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
@@ -381,20 +396,24 @@ export function OfficerDashboardPage() {
               <p className="mt-1 text-xs font-medium text-danger tabular-nums">
                 {t.kpiNeedHelpSub(needPct)}
               </p>
+              <div aria-hidden="true" className="mt-3 h-1 rounded-full bg-surface-subtle">
+                <div className="h-full rounded-full bg-danger" style={{ width: `${needPct}%` }} />
+              </div>
             </button>
 
             <button
               type="button"
-              onClick={() => setFilter(filter === 'none' ? 'all' : 'none')}
-              className={`panel panel-interactive press-scale p-4 text-left ${
+              aria-pressed={filter === 'none'}
+              onClick={() => filterHouseholds('none')}
+              className={`panel panel-interactive press-scale p-3 sm:p-4 text-left ${
                 filter === 'none' ? 'ring-2 ring-warn border-warn' : ''
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                <span className="text-xs font-bold text-ink-muted">
                   {t.kpiNoResponse}
                 </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-warn-soft text-warn">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-warn-soft text-warn">
                   <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
@@ -404,20 +423,24 @@ export function OfficerDashboardPage() {
               <p className="mt-1 text-xs font-medium text-warn tabular-nums">
                 {t.kpiNoResponseSub(nonePct)}
               </p>
+              <div aria-hidden="true" className="mt-3 h-1 rounded-full bg-surface-subtle">
+                <div className="h-full rounded-full bg-warn" style={{ width: `${nonePct}%` }} />
+              </div>
             </button>
 
             <button
               type="button"
-              onClick={() => setFilter(filter === 'safe' ? 'all' : 'safe')}
-              className={`panel panel-interactive press-scale p-4 text-left ${
+              aria-pressed={filter === 'safe'}
+              onClick={() => filterHouseholds('safe')}
+              className={`panel panel-interactive press-scale p-3 sm:p-4 text-left ${
                 filter === 'safe' ? 'ring-2 ring-safe border-safe' : ''
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                <span className="text-xs font-bold text-ink-muted">
                   {t.kpiSafe}
                 </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-safe-soft text-safe">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-safe-soft text-safe">
                   <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
               </div>
@@ -427,6 +450,9 @@ export function OfficerDashboardPage() {
               <p className="mt-1 text-xs font-medium text-safe tabular-nums">
                 {t.kpiSafeSub(safePct)}
               </p>
+              <div aria-hidden="true" className="mt-3 h-1 rounded-full bg-surface-subtle">
+                <div className="h-full rounded-full bg-safe" style={{ width: `${safePct}%` }} />
+              </div>
             </button>
 
             <div className="stage-dark relative overflow-hidden rounded-2xl border border-obsidian-border p-4 text-white shadow-[var(--shadow-card)]">
@@ -545,7 +571,7 @@ export function OfficerDashboardPage() {
           )}
 
           {/* Ranked Household Table / Mobile Cards */}
-          <section className="panel overflow-hidden">
+          <section id="household-results" tabIndex={-1} className="panel scroll-mt-20 overflow-hidden">
             {/* Toolbar */}
             <div className="flex flex-col gap-3 border-b border-line p-4 md:flex-row md:items-center md:justify-between">
               <div
@@ -568,14 +594,14 @@ export function OfficerDashboardPage() {
                     role="tab"
                     aria-selected={filter === chip.key}
                     onClick={() => setFilter(chip.key)}
-                    className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
+                    className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-3 text-xs font-bold whitespace-nowrap transition-all tabular-nums ${
                       filter === chip.key
-                        ? 'bg-surface text-obsidian shadow-xs'
+                        ? 'bg-obsidian text-white shadow-xs'
                         : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     <span>{chip.label}</span>
-                    <span className={`font-mono text-[10.5px] ${filter === chip.key ? 'text-brand' : 'text-ink-subtle'}`}>
+                    <span className={`font-mono text-[10.5px] ${filter === chip.key ? 'text-teal-200' : 'text-ink-subtle'}`}>
                       {chip.count}
                     </span>
                   </button>
@@ -588,8 +614,9 @@ export function OfficerDashboardPage() {
                   type="search"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
+                  aria-label={t.searchHouseholdsPlaceholder}
                   placeholder={t.searchHouseholdsPlaceholder}
-                  className="input-modern h-9.5 w-full rounded-xl pl-9 pr-3 text-xs sm:text-sm"
+                  className="input-modern h-11 w-full rounded-xl pl-9 pr-3 text-xs sm:text-sm"
                 />
               </div>
             </div>
@@ -619,10 +646,10 @@ export function OfficerDashboardPage() {
             ) : (
               <>
                 {/* Desktop Modern SaaS Data Table */}
-                <div className="hidden overflow-x-auto lg:block">
+                <div className="hidden overflow-x-auto xl:block">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-line bg-canvas/80 text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+                      <tr className="border-b border-line bg-canvas/80 text-xs font-bold text-ink-muted">
                         <th className="w-16 py-2.5 pl-4 pr-2">{t.colRank}</th>
                         <th className="w-20 px-2 py-2.5">{t.colScore}</th>
                         <th className="px-3 py-2.5">{t.colHousehold}</th>
@@ -741,7 +768,7 @@ export function OfficerDashboardPage() {
                 </div>
 
                 {/* Mobile & Tablet Clean Card Rows */}
-                <div className="divide-y divide-line lg:hidden">
+                <div className="divide-y divide-line xl:hidden">
                   {visibleRows.map((item, idx) => {
                     const isSafe = item.response.status === 'safe';
                     const isHelp = item.response.status === 'need_help';
@@ -992,7 +1019,7 @@ function CreateAlertModal({
     >
       {/* Quick-start Alert Templates */}
       <div className="mb-4 space-y-2">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-ink-subtle">
+        <p className="text-xs font-bold text-ink-muted">
           {t.quickTemplatesLabel}
         </p>
         <div className="grid grid-cols-2 gap-2">

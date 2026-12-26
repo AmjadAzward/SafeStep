@@ -2,19 +2,19 @@
 
 @theme {
   /* SafeStep Signal — Modern SaaS / Civic Command palette */
-  --color-canvas: #f6f7f9;
+  --color-canvas: #f3f7f7;
   --color-surface: #ffffff;
   --color-surface-subtle: #eff1f4;
-  --color-line: #e4e7ec;
+  --color-line: #dce6e6;
   --color-line-strong: #cdd3dc;
 
   --color-ink: #0a0f1c;
   --color-ink-muted: #4b5565;
-  --color-ink-subtle: #697586;
+  --color-ink-subtle: #59697a;
 
-  --color-obsidian: #0a0f1c;
-  --color-obsidian-soft: #172033;
-  --color-obsidian-border: #253047;
+  --color-obsidian: #103940;
+  --color-obsidian-soft: #075953;
+  --color-obsidian-border: #12545b;
 
   /* Teal-emerald brand accent */
   --color-brand: #0d9488;
@@ -28,12 +28,12 @@
   --color-danger-soft: #fff1f2;
   --color-danger-border: #fecdd3;
 
-  --color-safe: #059669;
-  --color-safe-hover: #047857;
+  --color-safe: #047857;
+  --color-safe-hover: #065f46;
   --color-safe-soft: #ecfdf5;
   --color-safe-border: #a7f3d0;
 
-  --color-warn: #d97706;
+  --color-warn: #a95508;
   --color-warn-soft: #fffbeb;
   --color-warn-border: #fde68a;
 
@@ -112,12 +112,16 @@
   display: none;
 }
 
-/* Signature dark stage (used exclusively on split auth hero & high-emphasis showcase) */
+.workspace-nav {
+  background: #073b42 url('/valley.svg') center bottom / 100% auto no-repeat;
+}
+
+@media (max-height: 690px) {
+  .workspace-nav { background-image: none; }
+}
+
 .stage-dark {
-  background:
-    radial-gradient(ellipse 70% 55% at 85% 15%, rgba(13, 148, 136, 0.24) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 45% at 15% 90%, rgba(79, 70, 229, 0.16) 0%, transparent 60%),
-    #0a0f1c;
+  background: linear-gradient(115deg, #073b42, #09655f);
 }
 
 .dot-grid-dark {
@@ -125,35 +129,25 @@
   background-size: 22px 22px;
 }
 
-.dot-grid-light {
-  background-image: radial-gradient(rgba(10, 15, 28, 0.06) 1px, transparent 1px);
-  background-size: 20px 20px;
+@layer components {
+  .panel, .panel-lg {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel-lg {
+    border-radius: 1.25rem;
+  }
+
+  .panel-interactive:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: var(--shadow-card-hover);
+  }
 }
 
-/* Modern bordered surface card */
-.panel {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 1rem;
-  box-shadow: var(--shadow-card);
-}
-
-.panel-lg {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 1.25rem;
-  box-shadow: var(--shadow-card);
-}
-
-.panel-interactive {
-  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 160ms ease, border-color 160ms ease;
-}
-.panel-interactive:hover {
-  border-color: var(--color-line-strong);
-  box-shadow: var(--shadow-card-hover);
-}
-
-/* Crisp SaaS form controls */
+/* Form controls */
 .input-modern {
   border: 1px solid var(--color-line);
   background-color: #ffffff;

@@ -49,6 +49,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
     document.title = titles[location.pathname] ?? `SafeStep | ${t.brandSubtitle}`;
   }, [location.pathname, t]);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
+
   // Full-bleed split-screen template for unauthenticated /auth
   if (!profile && location.pathname === '/auth') {
     return (
@@ -96,21 +100,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-dvh bg-canvas text-ink">
       {/* Desktop persistent left sidebar (modern SaaS workspace shell) */}
       {profile && (
-        <aside className="hidden w-[252px] shrink-0 flex-col border-r border-line bg-surface lg:flex sticky top-0 h-dvh">
-          <div className="flex h-15 items-center gap-2.5 border-b border-line px-5">
-            <BrandMark size="sm" />
+        <aside className="hidden bg-[#073b42] w-[242px] shrink-0 flex-col lg:flex sticky top-0 h-dvh">
+          <div className="flex h-20 items-center gap-2.5 border-b border-white/15 px-5">
+            <BrandMark size="lg" />
             <div className="min-w-0">
-              <p className="font-display text-[17px] font-extrabold tracking-tight text-obsidian leading-none">
+              <p className="font-display text-xl font-extrabold tracking-tight text-white leading-none">
                 SafeStep
               </p>
-              <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-wider text-ink-subtle">
+              <p className="mt-1 text-[10.5px] font-semibold uppercase tracking-wider text-teal-100/80">
                 {isOfficer ? t.officerConsole : t.residentPortal}
               </p>
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-3 py-4">
-            <p className="mb-2 px-2.5 text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
+          <div className="workspace-nav flex-1 overflow-y-auto px-3 py-5">
+            <p className="mb-2 px-2.5 text-[10.5px] font-bold uppercase tracking-widest text-teal-100/80">
               {t.workspaceLabel}
             </p>
             <nav aria-label="Sidebar Navigation" className="space-y-1">
@@ -120,10 +124,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   to={to}
                   end={to === '/'}
                   className={({ isActive }) =>
-                    `group flex items-center justify-between rounded-xl px-3 py-2.5 text-[13.5px] font-semibold transition-all ${
+                    `group flex items-center justify-between rounded-xl px-3 py-3.5 text-sm font-semibold transition-all ${
                       isActive
-                        ? 'bg-obsidian text-white shadow-xs'
-                        : 'text-ink-muted hover:bg-surface-subtle hover:text-ink'
+                        ? 'bg-teal-100 text-teal-950 shadow-xs'
+                        : 'text-teal-50 hover:bg-white/10 hover:text-white'
                     }`
                   }
                 >
@@ -131,12 +135,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     <>
                       <span className="flex items-center gap-2.5">
                         <Icon
-                          className={`h-4 w-4 ${isActive ? 'text-teal-300' : 'text-ink-subtle group-hover:text-ink'}`}
+                          className={`h-4 w-4 ${isActive ? 'text-teal-800' : 'text-teal-100/80 group-hover:text-white'}`}
                           aria-hidden="true"
                         />
                         <span>{label}</span>
                       </span>
-                      {isActive && <ChevronRight className="h-3.5 w-3.5 text-white/60" aria-hidden="true" />}
+                      {isActive && <ChevronRight className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />}
                     </>
                   )}
                 </NavLink>
@@ -144,14 +148,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </nav>
 
             {/* Quick preferences inside sidebar */}
-            <div className="mt-6 space-y-3 border-t border-line pt-5">
-              <p className="px-2.5 text-[10.5px] font-bold uppercase tracking-widest text-ink-subtle">
+            <div className="mt-6 space-y-3 border-t border-white/15 pt-5">
+              <p className="px-2.5 text-[10.5px] font-bold uppercase tracking-widest text-teal-100/80">
                 {t.preferencesLabel}
               </p>
 
               <div className="px-2">
                 <div
-                  className="grid grid-cols-3 rounded-lg border border-line bg-canvas p-0.5"
+                  className="grid grid-cols-3 rounded-lg border border-white/15 bg-black/15 p-0.5"
                   role="group"
                   aria-label="Language"
                 >
@@ -164,8 +168,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       aria-pressed={language === opt.code}
                       className={`min-h-10 rounded-md text-xs font-bold transition-all ${
                         language === opt.code
-                          ? 'bg-surface text-obsidian shadow-xs'
-                          : 'text-ink-subtle hover:text-ink'
+                          ? 'bg-teal-100 text-teal-950 shadow-xs'
+                          : 'text-teal-100/80 hover:text-white'
                       }`}
                     >
                       {opt.short}
@@ -183,14 +187,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-xs font-semibold transition-all ${
                       simulatedOffline
                         ? 'border-danger-border bg-danger-soft text-danger'
-                        : 'border-line bg-canvas text-ink-muted hover:border-line-strong hover:text-ink'
+                        : 'border-white/15 bg-black/15 text-teal-50 hover:border-white/40 hover:text-white'
                     }`}
                   >
                     <span className="flex items-center gap-2">
                       {simulatedOffline ? (
                         <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
                       ) : (
-                        <Wifi className="h-3.5 w-3.5 text-safe" aria-hidden="true" />
+                        <Wifi className="h-3.5 w-3.5 text-teal-200" aria-hidden="true" />
                       )}
                       <span>{simulatedOffline ? t.offlineTestOn : t.connectionLive}</span>
                     </span>
@@ -203,7 +207,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={handleResetDemo}
-                    className="flex w-full items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-muted hover:border-line-strong hover:text-ink"
+                    className="flex w-full items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-teal-50 hover:border-white/40 hover:text-white"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{resetDone ? t.dataResetDone : t.resetData}</span>
@@ -214,17 +218,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Account footer card */}
-          <div className="border-t border-line p-3">
-            <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-canvas p-2.5">
+          <div className="bg-[#062e34] p-3">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-white/15 bg-black/15 p-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-obsidian text-[11px] font-bold text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-700 text-[11px] font-bold text-white">
                   {initials || 'U'}
                 </div>
                 <div className="min-w-0 leading-tight">
-                  <p className="truncate text-xs font-bold text-ink">
+                  <p className="truncate text-xs font-bold text-white">
                     {profile.full_name || 'SafeStep User'}
                   </p>
-                  <p className="truncate text-[11px] text-ink-subtle">{profile.email}</p>
+                  <p className="truncate text-[11px] text-teal-100/80">{profile.email}</p>
                 </div>
               </div>
               <button
@@ -232,7 +236,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => void signOut()}
                 aria-label={t.signOut}
                 title={t.signOut}
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-subtle transition-colors hover:bg-surface hover:text-danger"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-teal-100/80 transition-colors hover:bg-white/10 hover:text-rose-200"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -334,7 +338,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 backdrop-blur-xl lg:hidden"
           style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
         >
-          <div className="grid h-16" style={{ gridTemplateColumns: `repeat(${navItems.length}, 1fr)` }}>
+          <div className="grid min-h-17 py-1" style={{ gridTemplateColumns: `repeat(${navItems.length}, 1fr)` }}>
             {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
@@ -349,13 +353,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {({ isActive }) => (
                   <>
                     <span
-                      className={`flex h-9 w-12 items-center justify-center rounded-full transition-all ${
-                        isActive ? 'bg-obsidian text-white shadow-xs' : 'bg-transparent'
+                      className={`flex h-8 w-16 items-center justify-center rounded-full transition-all ${
+                        isActive ? 'bg-teal-100 text-teal-900 shadow-xs' : 'bg-transparent'
                       }`}
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </span>
-                    <span className="max-w-[96px] truncate">{label}</span>
+                    <span className="px-1 text-center leading-tight">{label}</span>
                   </>
                 )}
               </NavLink>

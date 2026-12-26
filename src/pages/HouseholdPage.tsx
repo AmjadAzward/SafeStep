@@ -124,7 +124,7 @@ export function HouseholdPage() {
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
         {/* Left Sticky Summary Preview Card */}
-        <aside className="space-y-4 lg:sticky lg:top-20 lg:col-span-4">
+        <aside className="space-y-4 order-1 lg:order-none lg:sticky lg:top-20 lg:col-span-4">
           <div className="stage-dark relative overflow-hidden rounded-2xl border border-obsidian-border p-5 text-white shadow-[var(--shadow-card)]">
             <div className="dot-grid-dark pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
             <div className="relative space-y-4">
@@ -133,7 +133,7 @@ export function HouseholdPage() {
                   <Home className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-display truncate text-base font-extrabold text-white">
+                  <p className="font-display break-words text-base font-extrabold text-white">
                     {name.trim() || t.yourHouseholdFallback}
                   </p>
                   <p className="truncate text-xs text-slate-300">
@@ -176,28 +176,10 @@ export function HouseholdPage() {
             </span>
           </div>
 
-          {household && (
-            <div className="panel border-danger-border bg-danger-soft/45 p-4 space-y-3">
-              <div>
-                <h2 className="font-display text-sm font-extrabold text-danger">{t.dangerZoneTitle}</h2>
-                <p className="mt-0.5 text-xs text-ink-muted">
-                  {t.dangerZoneBody}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowDeleteModal(true)}
-                className="press-scale inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-danger-border bg-surface px-4 text-xs font-bold text-danger hover:bg-danger-soft"
-              >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t.deleteHousehold}</span>
-              </button>
-            </div>
-          )}
         </aside>
 
         {/* Right Settings Form */}
-        <form onSubmit={handleSave} className="panel-lg divide-y divide-line lg:col-span-8">
+        <form onSubmit={handleSave} className="panel-lg min-w-0 overflow-hidden divide-y divide-line lg:col-span-8">
           {(error || savedNotice) && (
             <div className="p-4 sm:px-6">
               {error && (
@@ -217,10 +199,10 @@ export function HouseholdPage() {
           {/* Section 1 */}
           <section className="space-y-4 p-5 sm:p-6">
             <div>
-              <h2 className="font-display text-base font-extrabold text-obsidian">
+              <h2 className="font-display text-lg font-extrabold text-obsidian">
                 {t.identitySectionTitle}
               </h2>
-              <p className="text-xs text-ink-subtle">{t.identitySectionSubtitle}</p>
+              <p className="text-sm text-ink-muted">{t.identitySectionSubtitle}</p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -236,7 +218,7 @@ export function HouseholdPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Perera Family"
-                  className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
+                  className="input-modern h-12 w-full rounded-xl px-3.5 text-sm"
                 />
               </div>
 
@@ -252,7 +234,7 @@ export function HouseholdPage() {
                     setAreaId(e.target.value);
                     setBuddyHouseholdId('');
                   }}
-                  className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
+                  className="input-modern h-12 w-full rounded-xl px-3.5 text-sm"
                 >
                   {areas.map((a) => (
                     <option key={a.id} value={a.id}>
@@ -270,7 +252,7 @@ export function HouseholdPage() {
                   id="hh-lang"
                   value={prefLang}
                   onChange={(e) => setPrefLang(e.target.value as AppLanguage)}
-                  className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
+                  className="input-modern h-12 w-full rounded-xl px-3.5 text-sm"
                 >
                   <option value="en">English</option>
                   <option value="si">සිංහල (Sinhala)</option>
@@ -288,7 +270,7 @@ export function HouseholdPage() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="e.g. 14 Riverbank Lane"
-                  className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
+                  className="input-modern h-12 w-full rounded-xl px-3.5 text-sm"
                 />
               </div>
 
@@ -302,7 +284,7 @@ export function HouseholdPage() {
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
                   placeholder="+94 77 234 5678"
-                  className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
+                  className="input-modern h-12 w-full rounded-xl px-3.5 text-sm"
                 />
               </div>
             </div>
@@ -311,10 +293,10 @@ export function HouseholdPage() {
           {/* Section 2 */}
           <fieldset className="space-y-3 p-5 sm:p-6">
             <div>
-              <legend className="font-display text-base font-extrabold text-obsidian">
+              <legend className="font-display text-lg font-extrabold text-obsidian">
                 {t.supportNeedsTitle}
               </legend>
-              <p className="text-xs text-ink-subtle">
+              <p className="text-sm text-ink-muted">
                 {t.supportNeedsSubtitle}
               </p>
             </div>
@@ -366,7 +348,7 @@ export function HouseholdPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <Users className="h-4 w-4 text-indigo-700" aria-hidden="true" />
-                <h2 className="font-display text-base font-extrabold text-obsidian">
+                <h2 className="font-display text-lg font-extrabold text-obsidian">
                   {t.buddySectionTitle}
                 </h2>
               </div>
@@ -386,7 +368,7 @@ export function HouseholdPage() {
               id="hh-buddy"
               value={buddyHouseholdId}
               onChange={(e) => setBuddyHouseholdId(e.target.value)}
-              className="input-modern h-11 w-full rounded-xl px-3.5 text-sm"
+              className="input-modern h-12 w-full rounded-xl px-3.5 text-sm"
             >
               <option value="">{t.buddyNominationNone}</option>
               {buddies.map((b) => (
@@ -430,6 +412,25 @@ export function HouseholdPage() {
             </div>
           </section>
         </form>
+
+        {household && (
+          <div className="panel order-2 p-5 space-y-3 lg:col-span-8 lg:col-start-5">
+            <div>
+              <h2 className="font-display text-sm font-extrabold text-danger">{t.dangerZoneTitle}</h2>
+              <p className="mt-0.5 text-xs text-ink-muted">
+                {t.dangerZoneBody}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowDeleteModal(true)}
+              className="press-scale inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-danger-border bg-surface px-4 text-xs font-bold text-danger hover:bg-danger-soft"
+            >
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t.deleteHousehold}</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {showDeleteModal && (
