@@ -2,7 +2,7 @@
 
 <img src="docs/assets/banner.svg" alt="SafeStep — Community Alert and Accountability Prototype" width="100%" />
 
-[**Open SafeStep**](https://safestep-amjadazwards-projects.vercel.app) · [Try Demo Accounts](#try-it-locally-or-online) · [Architecture](#architecture) · [Priority Ranking](#priority-ranking) · [Local Setup](#quick-start-local-development) · [Supabase Setup](#connecting-real-supabase)
+[**Open SafeStep**](https://safestep-tau.vercel.app) · [Interface Preview](#interface-preview) · [Try Demo Accounts](#try-it-locally-or-online) · [Architecture](#architecture) · [Priority Ranking](#priority-ranking) · [Local Setup](#quick-start-local-development) · [Supabase Setup](#connecting-real-supabase)
 
 [![React](https://img.shields.io/badge/React-19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7_Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -10,7 +10,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres_%2B_RLS_%2B_Realtime-0F5C5E?style=for-the-badge&logo=supabase&logoColor=3ECF8E)](https://supabase.com/)
 [![Vitest](https://img.shields.io/badge/Tests-13_Passing-16A34A?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://safestep-amjadazwards-projects.vercel.app)
+[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://safestep-tau.vercel.app)
 
 </div>
 
@@ -22,27 +22,33 @@
 
 **SafeStep** is a mobile-first web app that turns a simulated flood or landslide alert into a clear action for each household and shows duty officers who replied, who needs help, and who has not responded. It intentionally excludes hazard prediction, real SMS delivery, maps, and native apps.
 
-[![SafeStep Officer Command Dashboard showing live household triage counts, priority scores, and action controls](docs/assets/interface.png)](https://safestep-amjadazwards-projects.vercel.app)
-
 ## Interface Preview
+
+**Officer dashboard** · [Open dashboard](https://safestep-tau.vercel.app/officer)
+
+Select an alert, then choose **Need help**, **No response**, or **Safe** to filter the ranked household list. On phones, selecting a count also takes you straight to the matching households.
+
+![Officer dashboard with response counts, progress bars and a ranked list of households](docs/assets/interface.png)
+
+The signed-in screens below and the dashboard above use fictional households from local demo mode. Select any screenshot to see it at full size.
 
 | Screen | Preview |
 | :--- | :--- |
-| **Sign-in & Product Showcase** (`/auth`)<br/>Split-screen sign-in with role-safe resident registration and live triage preview. | [![SafeStep sign-in screen and product showcase](docs/assets/auth.png)](https://safestep-amjadazwards-projects.vercel.app/auth) |
-| **Resident Alert View** (`/`)<br/>Clear action steps, countdown ring, designated safe location, one-tap **I am safe** / **I need help**, and Neighbour Buddy Check. | [![SafeStep resident alert view with high flood instructions and reply buttons](docs/assets/resident.png)](https://safestep-amjadazwards-projects.vercel.app) |
-| **Simulated SMS Dispatch Log** (`/sms-log`)<br/>Searchable English, Sinhala, and Tamil message archive with simulated handset preview. | [![SafeStep simulated SMS dispatch log with handset preview](docs/assets/sms-log.png)](https://safestep-amjadazwards-projects.vercel.app/sms-log) |
+| **[Sign in](https://safestep-tau.vercel.app/auth)**<br/>Choose English, Sinhala, or Tamil. Sign in with an existing account or register as a resident. | [![SafeStep sign-in form beside an illustrated river valley](docs/assets/auth.png)](docs/assets/auth.png) |
+| **[Resident alerts](https://safestep-tau.vercel.app/)**<br/>Check the designated safe location and recommended steps, then select **I am safe** or **I need help**. | [![Resident flood alert with the reply window, safe location and response buttons](docs/assets/resident.png)](docs/assets/resident.png) |
+| **Neighbour Buddy Check**<br/>Residents can accept invitations and report a neighbour’s status after calling them. On mobile, a shortcut shows the number of pending tasks. | [![Silva Family alert page with a buddy invitation and a check request for Perera Family](docs/assets/buddy.png)](docs/assets/buddy.png) |
+| **[Household profile](https://safestep-tau.vercel.app/household)**<br/>Update contact details, preferred language, support needs and buddy selection. On phones, the edit form comes first. | [![Household details, support needs and accepted buddy selection](docs/assets/household.png)](docs/assets/household.png) |
+| **[Simulated SMS log](https://safestep-tau.vercel.app/sms-log)**<br/>Search by household or message, filter by language and load older entries. Select a message for a desktop handset preview or read the full text in the mobile list. | [![SMS language filters, message list and simulated handset preview](docs/assets/sms-log.png)](docs/assets/sms-log.png) |
 
-<div align="center">
+### Mobile resident alerts
 
-| Mobile — English (`390px`) | Mobile — Tamil (`தமிழ்`) |
-| :---: | :---: |
-| <img src="docs/assets/resident-mobile.png" alt="SafeStep mobile resident alert view in English" width="260" /> | <img src="docs/assets/resident-tamil.png" alt="SafeStep mobile resident alert view in Tamil" width="260" /> |
-
-</div>
+| English | Sinhala (සිංහල) | Tamil (தமிழ்) |
+| :---: | :---: | :---: |
+| [![Mobile flood alert in English](docs/assets/resident-mobile.png)](docs/assets/resident-mobile.png) | [![Mobile flood alert in Sinhala](docs/assets/resident-sinhala.png)](docs/assets/resident-sinhala.png) | [![Mobile flood alert in Tamil](docs/assets/resident-tamil.png)](docs/assets/resident-tamil.png) |
 
 ## Try It Locally or Online
 
-SafeStep supports two seamless modes through the same API contract:
+SafeStep uses the same API in both modes. In local demo mode, select a demo account on the sign-in screen to explore the views shown above.
 
 - **Live Supabase Mode** — Activated automatically when `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are configured. Uses PostgreSQL, Auth, Row Level Security, restricted `SECURITY DEFINER` RPCs, and Realtime.
 - **Local Demo Mode** — Activated when Supabase environment variables are absent. Runs an in-browser database (`localStorage` + `BroadcastChannel` cross-tab live sync) pre-seeded with **3 fictional areas**, **1 duty officer**, **200 fictional households**, an **open high flood alert**, and a **closed landslide alert** with summary statistics.
@@ -218,6 +224,6 @@ npm run seed
 
 ## Deployment Status & Notes
 
-- **Live URL:** `https://safestep-amjadazwards-projects.vercel.app` (connected to `AmjadAzward/SafeStep` on `main`, publicly accessible).
+- **Live URL:** [safestep-tau.vercel.app](https://safestep-tau.vercel.app) (connected to `AmjadAzward/SafeStep` on `main`, publicly accessible).
 - **Current Mode:** Connected to live **Supabase** (`PostgreSQL`, Auth, Row Level Security, restricted RPCs, and Realtime) in production via Vercel environment variables. Running without `.env.local` launches **Local Demo Mode** automatically.
 - **Language Review:** All Sinhala and Tamil strings in [`src/i18n/translations.ts`](src/i18n/translations.ts) and [`supabase/migrations/0002_functions.sql`](supabase/migrations/0002_functions.sql) are marked `NEEDS REVIEW` for checking by fluent speakers before any non-prototype use.
