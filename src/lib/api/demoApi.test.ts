@@ -24,7 +24,7 @@ describe('demoApi end-to-end rules & privacy', () => {
       password: 'Password123!',
       fullName: 'Test Resident',
     });
-    expect(newResident.role).toBe('resident');
+    expect(newResident?.role).toBe('resident');
   });
 
   it('prevents residents from creating alerts', async () => {

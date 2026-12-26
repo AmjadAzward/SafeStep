@@ -1,3 +1,4 @@
+import { useFeedback } from '../components/Feedback';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -37,6 +38,7 @@ const ROLE_STYLES = {
 } as const;
 
 export function AuthPage() {
+  const { notify } = useFeedback();
   const { signIn, signUpResident, mode, language, setLanguage, t } = useApp();
   const navigate = useNavigate();
 
@@ -47,18 +49,28 @@ export function AuthPage() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [verifyEmail, setVerifyEmail] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const isIndic = language === 'si' || language === 'ta';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setVerifyEmail(false);
     setSubmitting(true);
     try {
       const profile =
         tab === 'signin'
           ? await signIn(email, password)
           : await signUpResident({ email, password, fullName, phone });
+      if (!profile) {
+        setPassword('');
+        setShowPassword(false);
+        setTab('signin');
+        setVerifyEmail(true);
+        return;
+      }
+      notify(tab === 'signup' ? t.registered : t.signedIn);
       navigate(profile.role === 'officer' ? '/officer' : '/');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed. Please try again.');
@@ -69,9 +81,11 @@ export function AuthPage() {
 
   const handleDemoLogin = async (demoEmail: string, demoPassword: string) => {
     setError(null);
+    setVerifyEmail(false);
     setSubmitting(true);
     try {
       const profile = await signIn(demoEmail, demoPassword);
+      notify(t.signedIn);
       navigate(profile.role === 'officer' ? '/officer' : '/');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Demo login failed.');
@@ -156,6 +170,7 @@ export function AuthPage() {
                 disabled={submitting}
                 onClick={() => {
                   setShowPassword(false);
+                  setVerifyEmail(false);
                   setTab('signin');
                   setError(null);
                 }}
@@ -171,6 +186,7 @@ export function AuthPage() {
                 disabled={submitting}
                 onClick={() => {
                   setShowPassword(false);
+                  setVerifyEmail(false);
                   setTab('signup');
                   setError(null);
                 }}
@@ -182,6 +198,9 @@ export function AuthPage() {
               </button>
             </div>
 
+            {verifyEmail && (
+              <p role="status" className="mb-4 rounded-xl bg-brand-soft p-4 text-sm text-brand-hover">{t.verifyEmail}</p>
+            )}
             {error && (
               <div
                 role="alert"

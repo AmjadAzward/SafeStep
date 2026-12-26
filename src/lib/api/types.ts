@@ -48,7 +48,7 @@ export interface SafeStepApi {
     password: string;
     fullName: string;
     phone?: string;
-  }): Promise<Profile>;
+  }): Promise<Profile | null>;
   signOut(): Promise<void>;
 
   // Reference data

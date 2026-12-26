@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   clearPendingReply,
   getPendingReply,
@@ -8,7 +8,19 @@ import {
 
 describe('pendingReplies offline queue', () => {
   afterEach(() => {
+    vi.unstubAllGlobals();
     window.localStorage.clear();
+  });
+
+  it('does not confirm storage when the browser rejects a write', () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => null,
+      setItem: () => { throw new DOMException('Storage full', 'QuotaExceededError'); },
+    });
+    expect(savePendingReply({
+      alertId: 'a1', householdId: 'h1', status: 'safe', needType: null, lastError: 'Offline',
+    })).toBeNull();
+    expect(listPendingReplies()).toHaveLength(0);
   });
 
   it('stores and overwrites a reply per alert+household without duplicating', () => {

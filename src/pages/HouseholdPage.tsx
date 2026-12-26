@@ -1,12 +1,14 @@
+import { useFeedback } from '../components/Feedback';
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle2, Home, Lock, ShieldCheck, Trash2, Users } from 'lucide-react';
+import { Home, Lock, ShieldCheck, Trash2, Users } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { api } from '../lib/api';
 import { Modal } from '../components/Modal';
 import type { AppLanguage, BuddyDirectoryEntry } from '../types/domain';
 
 export function HouseholdPage() {
+  const { notify } = useFeedback();
   const { profile, household, areas, t, setLanguage, refreshHousehold, bumpData } = useApp();
   const navigate = useNavigate();
 
@@ -23,8 +25,7 @@ export function HouseholdPage() {
 
   const [buddies, setBuddies] = useState<BuddyDirectoryEntry[]>([]);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [savedNotice, setSavedNotice] = useState<string | null>(null);
+
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
@@ -60,11 +61,9 @@ export function HouseholdPage() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!profile) return;
-    setError(null);
-    setSavedNotice(null);
 
     if (!consentChecked) {
-      setError(t.consentRequiredError);
+      notify(t.consentRequiredError, 'warning');
       return;
     }
 
@@ -89,9 +88,9 @@ export function HouseholdPage() {
       setLanguage(prefLang);
       await refreshHousehold();
       bumpData();
-      setSavedNotice(t.householdSavedNotice);
+      notify(t.householdSavedNotice);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to save household details.');
+      notify(t.actionFailed, 'error');
     } finally {
       setSaving(false);
     }
@@ -100,15 +99,15 @@ export function HouseholdPage() {
   const handleDelete = async () => {
     if (!household) return;
     setDeleting(true);
-    setError(null);
     try {
       await api.deleteMyHousehold(household.id);
       await refreshHousehold();
       bumpData();
       setShowDeleteModal(false);
+      notify(t.deletedNotice);
       navigate('/');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not delete record.');
+      notify(t.actionFailed, 'error');
       setDeleting(false);
     }
   };
@@ -180,22 +179,6 @@ export function HouseholdPage() {
 
         {/* Right Settings Form */}
         <form onSubmit={handleSave} className="panel-lg min-w-0 overflow-hidden divide-y divide-line lg:col-span-8">
-          {(error || savedNotice) && (
-            <div className="p-4 sm:px-6">
-              {error && (
-                <div role="alert" className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
-                  {error}
-                </div>
-              )}
-              {savedNotice && (
-                <div role="status" className="animate-slide-up flex items-center gap-2 rounded-xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-bold text-safe">
-                  <CheckCircle2 className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
-                  <span>{savedNotice}</span>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* Section 1 */}
           <section className="space-y-4 p-5 sm:p-6">
             <div>
@@ -392,7 +375,6 @@ export function HouseholdPage() {
                 checked={consentChecked}
                 onChange={(e) => {
                   setConsentChecked(e.target.checked);
-                  if (e.target.checked && error === t.consentRequiredError) setError(null);
                 }}
                 className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-brand"
               />

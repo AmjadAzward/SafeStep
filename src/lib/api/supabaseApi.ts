@@ -54,7 +54,7 @@ export const supabaseApi: SafeStepApi = {
     return { ...(profile as Profile), email: data.user.email };
   },
 
-  async signUpResident({ email, password, fullName, phone }): Promise<Profile> {
+  async signUpResident({ email, password, fullName, phone }): Promise<Profile | null> {
     const sb = client();
     const { data, error } = await sb.auth.signUp({
       email,
@@ -68,6 +68,8 @@ export const supabaseApi: SafeStepApi = {
     });
     if (error) throw error;
     if (!data.user) throw new Error('Account could not be created.');
+
+    if (!data.session) return null;
 
     // Public sign-up always creates a resident profile via DB trigger.
     const { data: profile } = await sb

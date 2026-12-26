@@ -26,7 +26,7 @@ interface AppContextValue {
     password: string;
     fullName: string;
     phone?: string;
-  }) => Promise<Profile>;
+  }) => Promise<Profile | null>;
   signOut: () => Promise<void>;
   bumpData: () => void;
 }
@@ -142,8 +142,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const signIn = useCallback(
     async (email: string, password: string) => {
       const p = await api.signIn(email, password);
-      setProfile(p);
       await loadForProfile(p);
+      setProfile(p);
       bumpData();
       return p;
     },
@@ -153,8 +153,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const signUpResident = useCallback(
     async (input: { email: string; password: string; fullName: string; phone?: string }) => {
       const p = await api.signUpResident(input);
-      setProfile(p);
+      if (!p) return null;
       await loadForProfile(p);
+      setProfile(p);
       bumpData();
       return p;
     },

@@ -1,3 +1,4 @@
+import { FeedbackProvider } from './components/Feedback';
 import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppProvider, useApp } from './context/AppContext';
@@ -94,7 +95,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <AppProvider>
-        <AppRoutes />
+        <FeedbackProvider>
+          <AppRoutes />
+        </FeedbackProvider>
       </AppProvider>
     </BrowserRouter>
   );

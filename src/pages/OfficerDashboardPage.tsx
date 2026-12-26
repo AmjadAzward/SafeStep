@@ -1,3 +1,4 @@
+import { useFeedback } from '../components/Feedback';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
@@ -83,6 +84,7 @@ const ALERT_TEMPLATES: Array<{
 ];
 
 export function OfficerDashboardPage() {
+  const { notify } = useFeedback();
   const { profile, officerAreas, dataVersion, bumpData, t } = useApp();
 
   const [alerts, setAlerts] = useState<Alert[]>([]);
@@ -91,7 +93,7 @@ export function OfficerDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [loadingList, setLoadingList] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+
 
   const [filter, setFilter] = useState<FilterTab>('all');
   const [search, setSearch] = useState('');
@@ -158,12 +160,6 @@ export function OfficerDashboardPage() {
     setVisibleCount(INITIAL_VISIBLE);
   }, [selectedAlertId, filter, search]);
 
-  useEffect(() => {
-    if (!toast) return;
-    const timer = window.setTimeout(() => setToast(null), 3500);
-    return () => window.clearTimeout(timer);
-  }, [toast]);
-
   const ranked = useMemo(() => {
     if (!selectedAlert) return [];
     return rankResponses(
@@ -201,10 +197,10 @@ export function OfficerDashboardPage() {
     try {
       await api.closeAlert(selectedAlert.id);
       setShowCloseConfirm(false);
-      setToast(t.alertClosedToast);
+      notify(t.alertClosedToast);
       bumpData();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not close alert.');
+      notify(t.actionFailed, 'error');
     } finally {
       setClosingAlert(false);
     }
@@ -213,9 +209,10 @@ export function OfficerDashboardPage() {
   const handleToggleFollowUp = async (item: RankedHouseholdItem) => {
     try {
       await api.toggleFollowUp(item.response.id, !item.response.followed_up);
+      notify(item.response.followed_up ? t.followUpReopened : t.followedUpLabel);
       bumpData();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not update follow-up status.');
+      notify(t.actionFailed, 'error');
     }
   };
 
@@ -288,13 +285,6 @@ export function OfficerDashboardPage() {
           </button>
         </div>
       </header>
-
-      {toast && (
-        <div role="status" className="animate-slide-up flex items-center gap-2 rounded-xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-semibold text-safe">
-          <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{toast}</span>
-        </div>
-      )}
 
       {error && (
         <div role="alert" className="flex items-start gap-2 rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm font-medium text-danger">
@@ -912,7 +902,7 @@ export function OfficerDashboardPage() {
           onCreated={(created) => {
             setShowCreateAlert(false);
             setSelectedAlertId(created.id);
-            setToast(t.alertIssuedToast);
+            notify(t.alertIssuedToast);
             bumpData();
           }}
         />
@@ -925,7 +915,7 @@ export function OfficerDashboardPage() {
           onClose={() => setReplyModalItem(null)}
           onSaved={() => {
             setReplyModalItem(null);
-            setToast(t.officerReplySavedToast);
+            notify(t.officerReplySavedToast);
             bumpData();
           }}
         />
@@ -938,7 +928,7 @@ export function OfficerDashboardPage() {
           onClose={() => setShowAssistedReg(false)}
           onCreated={() => {
             setShowAssistedReg(false);
-            setToast(t.assistedRegSavedToast);
+            notify(t.assistedRegSavedToast);
             bumpData();
           }}
         />
@@ -959,6 +949,7 @@ function CreateAlertModal({
   onCreated: (alert: Alert) => void;
 }) {
   const { t } = useApp();
+  const { confirm } = useFeedback();
   const [areaId, setAreaId] = useState(areas[0]?.id ?? '');
   const [hazard, setHazard] = useState<HazardType>('flood');
   const [level, setLevel] = useState<AlertLevel>('high');
@@ -989,6 +980,12 @@ function CreateAlertModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErr(null);
+    const areaName = areas.find((area) => area.id === areaId)?.name;
+    if (!(await confirm({
+      title: t.dispatchAlertBtn,
+      body: [t.dispatchPrompt, areaName, t.alertTitle(hazard, level), safeLocation, t.windowShort(replyMinutes)].join('\n'),
+      action: t.dispatchAlertBtn,
+    }))) return;
     setSubmitting(true);
     try {
       const created = await api.createAlert(officerId, {
@@ -1010,7 +1007,7 @@ function CreateAlertModal({
     <Modal
       title={t.createAlertTitle}
       subtitle={t.createAlertSubtitle}
-      onClose={onClose}
+      onClose={() => !submitting && onClose()}
       icon={
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-obsidian text-teal-300">
           <Sparkles className="h-4.5 w-4.5" aria-hidden="true" />
@@ -1051,7 +1048,7 @@ function CreateAlertModal({
         {t.disclaimer}.
       </p>
 
-      {err && <p role="alert" className="mb-3 rounded-xl bg-danger-soft p-3 text-xs font-semibold text-danger">{err}</p>}
+      {err && <p role="alert" className="sticky top-0 z-10 mb-3 rounded-xl bg-danger-soft p-3 text-sm font-semibold text-danger-hover">{err}</p>}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
@@ -1161,7 +1158,7 @@ function CreateAlertModal({
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
+          <button type="button" disabled={submitting} onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
             {t.cancel}
           </button>
           <button
@@ -1222,14 +1219,14 @@ function OfficerReplyModal({
       title={t.recordReplyTitle}
       subtitle={item.household.name}
       maxWidth="max-w-md"
-      onClose={onClose}
+      onClose={() => !saving && onClose()}
       icon={
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-hover ring-1 ring-brand-border">
           <PhoneCall className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
       }
     >
-      {err && <p role="alert" className="mb-3 rounded-xl bg-danger-soft p-3 text-xs font-semibold text-danger">{err}</p>}
+      {err && <p role="alert" className="sticky top-0 z-10 mb-3 rounded-xl bg-danger-soft p-3 text-sm font-semibold text-danger-hover">{err}</p>}
 
       <form onSubmit={handleSave} className="space-y-4">
         <div className="grid grid-cols-2 gap-2">
@@ -1293,7 +1290,7 @@ function OfficerReplyModal({
         </div>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
+          <button type="button" disabled={saving} onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">
             {t.cancel}
           </button>
           <button
@@ -1365,14 +1362,14 @@ function AssistedRegistrationModal({
     <Modal
       title={t.assistedRegTitle}
       subtitle={t.assistedRegSubtitle}
-      onClose={onClose}
+      onClose={() => !saving && onClose()}
       icon={
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft text-brand-hover ring-1 ring-brand-border">
           <Users className="h-4.5 w-4.5" aria-hidden="true" />
         </div>
       }
     >
-      {err && <p role="alert" className="mb-3 rounded-xl bg-danger-soft p-3 text-xs font-semibold text-danger">{err}</p>}
+      {err && <p role="alert" className="sticky top-0 z-10 mb-3 rounded-xl bg-danger-soft p-3 text-sm font-semibold text-danger-hover">{err}</p>}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
@@ -1443,7 +1440,7 @@ function AssistedRegistrationModal({
         </label>
 
         <div className="flex justify-end gap-2 pt-2">
-          <button type="button" onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">{t.cancel}</button>
+          <button type="button" disabled={saving} onClick={onClose} className="min-h-[42px] rounded-xl border border-line px-4 text-sm font-bold text-ink-muted hover:text-ink">{t.cancel}</button>
           <button type="submit" disabled={saving} className="press-scale min-h-[42px] rounded-xl bg-obsidian px-5 text-sm font-bold text-white hover:bg-obsidian-soft disabled:opacity-60">
             {saving ? t.savingLabel : t.assistedRegisterBtn}
           </button>

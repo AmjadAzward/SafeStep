@@ -1,3 +1,4 @@
+import { useFeedback } from '../components/Feedback';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, Copy, MessageSquareText, Search, Smartphone } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -17,6 +18,7 @@ const LANG_BADGE: Record<AppLanguage, { cls: string }> = {
 };
 
 export function SmsLogPage() {
+  const { notify } = useFeedback();
   const { profile, household, officerAreas, dataVersion, t } = useApp();
   const [entries, setEntries] = useState<SmsLogEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -86,7 +88,7 @@ export function SmsLogPage() {
       setCopiedId(id);
       window.setTimeout(() => setCopiedId((prev) => (prev === id ? null : prev)), 1800);
     } catch {
-      // Clipboard unavailable in restricted context
+      notify(t.copyFailed, 'error');
     }
   };
 

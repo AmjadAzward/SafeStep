@@ -9,6 +9,18 @@ export interface Translations {
   signUp: string;
   signUpTab: string;
   signOut: string;
+  dismiss: string;
+  signedIn: string;
+  registered: string;
+  verifyEmail: string;
+  signOutPrompt: string;
+  signedOut: string;
+  resetPrompt: string;
+  actionFailed: string;
+  deletedNotice: string;
+  followUpReopened: string;
+  dispatchPrompt: string;
+  copyFailed: string;
   email: string;
   password: string;
   passwordPlaceholder: string;
@@ -301,6 +313,18 @@ const en: Translations = {
   signUp: 'Create resident account',
   signUpTab: 'Sign up',
   signOut: 'Sign out',
+  dismiss: 'Dismiss',
+  signedIn: 'Signed in successfully.',
+  registered: 'Account created. You’re signed in.',
+  verifyEmail: 'Check your email for a confirmation link before signing in.',
+  signOutPrompt: 'Sign out of SafeStep? Unsaved changes will be lost.',
+  signedOut: 'You’ve signed out.',
+  resetPrompt: 'Replace all demo data in this browser? This removes your changes and any accounts you created.',
+  actionFailed: 'Could not complete this action. Please try again.',
+  deletedNotice: 'Household record deleted.',
+  followUpReopened: 'Follow-up reopened.',
+  dispatchPrompt: 'Send this simulated alert to all households in this area?',
+  copyFailed: 'Could not copy the message.',
   email: 'Email address',
   password: 'Password',
   passwordPlaceholder: 'Minimum 6 characters',
@@ -452,7 +476,7 @@ const en: Translations = {
   attemptLabel: 'Attempt',
   retryNow: 'Retry now',
   sendFailedTitle: 'Reply could not be sent',
-  sendFailedBody: 'Please check your connection and tap Retry. Your status has not changed on the server.',
+  sendFailedBody: 'Could not save this reply on your device. Check your connection and submit your reply again.',
   replyUpdatedBanner: 'Your reply has been recorded.',
   editShort: 'Edit',
   noExtraNeeds: 'No extra support needs recorded.',
@@ -582,7 +606,7 @@ const en: Translations = {
   keepOpenBtn: 'Keep open',
   closingLabel: 'Closing…',
   closeAlertConfirmBtn: 'Close alert',
-  alertIssuedToast: 'Alert issued! Responses and simulated SMS log created atomically.',
+  alertIssuedToast: 'Alert issued. The simulated SMS log is ready.',
   alertClosedToast: 'Alert closed. Response summary is now available.',
   officerReplySavedToast: 'Phone/visit reply recorded as Officer entry.',
   assistedRegSavedToast: 'Household registered with recorded consent.',
@@ -649,6 +673,18 @@ const si: Translations = {
   signUp: 'නිවැසි ගිණුමක් සාදන්න', // NEEDS REVIEW
   signUpTab: 'ලියාපදිංචි වන්න', // NEEDS REVIEW
   signOut: 'පිටවන්න', // NEEDS REVIEW
+  dismiss: 'වසන්න', // NEEDS REVIEW
+  signedIn: 'සාර්ථකව ඇතුළු විය.', // NEEDS REVIEW
+  registered: 'ගිණුම සාදා ඇත. ඔබ ඇතුළු වී ඇත.', // NEEDS REVIEW
+  verifyEmail: 'ඇතුළු වීමට පෙර තහවුරු කිරීමේ සබැඳිය සඳහා ඔබේ ඊමේල් බලන්න.', // NEEDS REVIEW
+  signOutPrompt: 'SafeStep වෙතින් පිටවන්නද? සුරැකී නැති වෙනස්කම් අහිමි වේ.', // NEEDS REVIEW
+  signedOut: 'ඔබ පිටවී ඇත.', // NEEDS REVIEW
+  resetPrompt: 'මෙම බ්\u200dරවුසරයේ ආදර්ශ දත්ත යළි පිහිටුවන්නද? ඔබේ වෙනස්කම් සහ ඔබ සෑදූ ගිණුම් ඉවත් වේ.', // NEEDS REVIEW
+  actionFailed: 'මෙම ක්\u200dරියාව සම්පූර්ණ කළ නොහැක. නැවත උත්සාහ කරන්න.', // NEEDS REVIEW
+  deletedNotice: 'නිවසේ වාර්තාව මකා දමන ලදී.', // NEEDS REVIEW
+  followUpReopened: 'පසු විපරම නැවත විවෘත කරන ලදී.', // NEEDS REVIEW
+  dispatchPrompt: 'මෙම ප්\u200dරදේශයේ සියලු නිවෙස්වලට මෙම අනුකරණ අනතුරු ඇඟවීම යවන්නද?', // NEEDS REVIEW
+  copyFailed: 'පණිවිඩය පිටපත් කළ නොහැක.', // NEEDS REVIEW
   email: 'විද්‍යුත් තැපැල් ලිපිනය', // NEEDS REVIEW
   password: 'මුරපදය', // NEEDS REVIEW
   passwordPlaceholder: 'අවම වශයෙන් අකුරු 6ක්', // NEEDS REVIEW
@@ -996,6 +1032,18 @@ const ta: Translations = {
   signUp: 'குடியிருப்பாளர் கணக்கை உருவாக்க', // NEEDS REVIEW
   signUpTab: 'பதிவு செய்', // NEEDS REVIEW
   signOut: 'வெளியேறு', // NEEDS REVIEW
+  dismiss: 'மூடு', // NEEDS REVIEW
+  signedIn: 'வெற்றிகரமாக உள்நுழைந்தீர்கள்.', // NEEDS REVIEW
+  registered: 'கணக்கு உருவாக்கப்பட்டது. நீங்கள் உள்நுழைந்துள்ளீர்கள்.', // NEEDS REVIEW
+  verifyEmail: 'உள்நுழையும் முன் உறுதிப்படுத்தல் இணைப்புக்கு உங்கள் மின்னஞ்சலைப் பார்க்கவும்.', // NEEDS REVIEW
+  signOutPrompt: 'SafeStep இலிருந்து வெளியேறவா? சேமிக்காத மாற்றங்கள் இழக்கப்படும்.', // NEEDS REVIEW
+  signedOut: 'நீங்கள் வெளியேறிவிட்டீர்கள்.', // NEEDS REVIEW
+  resetPrompt: 'இந்த உலாவியில் மாதிரித் தரவை மீட்டமைக்கவா? உங்கள் மாற்றங்களும் நீங்கள் உருவாக்கிய கணக்குகளும் நீக்கப்படும்.', // NEEDS REVIEW
+  actionFailed: 'இந்தச் செயலை முடிக்க முடியவில்லை. மீண்டும் முயலவும்.', // NEEDS REVIEW
+  deletedNotice: 'வீட்டுப் பதிவு நீக்கப்பட்டது.', // NEEDS REVIEW
+  followUpReopened: 'பின்தொடர்வு மீண்டும் திறக்கப்பட்டது.', // NEEDS REVIEW
+  dispatchPrompt: 'இந்தப் பகுதியின் அனைத்து வீடுகளுக்கும் இந்த மாதிரி எச்சரிக்கையை அனுப்பவா?', // NEEDS REVIEW
+  copyFailed: 'செய்தியை நகலெடுக்க முடியவில்லை.', // NEEDS REVIEW
   email: 'மின்னஞ்சல் முகவரி', // NEEDS REVIEW
   password: 'கடவுச்சொல்', // NEEDS REVIEW
   passwordPlaceholder: 'குறைந்தது 6 எழுத்துகள்', // NEEDS REVIEW

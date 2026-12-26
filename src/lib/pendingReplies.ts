@@ -14,11 +14,12 @@ function readAll(): Record<string, PendingReply> {
   }
 }
 
-function writeAll(map: Record<string, PendingReply>): void {
+function writeAll(map: Record<string, PendingReply>): boolean {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    return true;
   } catch {
-    // Storage quota full or unavailable; caller still shows explicit error banner.
+    return false;
   }
 }
 
@@ -32,7 +33,7 @@ export function savePendingReply(input: {
   status: Exclude<ResponseStatus, 'none'>;
   needType: NeedType | null;
   lastError: string | null;
-}): PendingReply {
+}): PendingReply | null {
   const map = readAll();
   const key = replyKey(input.alertId, input.householdId);
   const existing = map[key];
@@ -47,8 +48,7 @@ export function savePendingReply(input: {
   };
   // Keyed by alertId:householdId so a household never creates duplicate queued replies.
   map[key] = record;
-  writeAll(map);
-  return record;
+  return writeAll(map) ? record : null;
 }
 
 export function getPendingReply(alertId: string, householdId: string): PendingReply | null {

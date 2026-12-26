@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useFeedback } from '../components/Feedback';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -105,6 +106,7 @@ function CountdownRing({
 }
 
 export function ResidentHomePage() {
+  const { notify, confirm } = useFeedback();
   const {
     profile,
     household,
@@ -130,9 +132,7 @@ export function ResidentHomePage() {
   const [selectedNeedType, setSelectedNeedType] = useState<NeedType | null>(null);
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState<string | null>(null);
-  const [successNotice, setSuccessNotice] = useState<string | null>(null);
   const [buddyBusyId, setBuddyBusyId] = useState<string | null>(null);
-  const [buddyMessage, setBuddyMessage] = useState<string | null>(null);
 
   const openAlert = alerts.find((a) => a.status === 'open') ?? null;
   const closedAlerts = alerts.filter((a) => a.status === 'closed').slice(0, 4);
@@ -179,12 +179,13 @@ export function ResidentHomePage() {
     void loadData();
   }, [loadData, dataVersion]);
 
+  // Retry once on reconnect or initial load, never loop on a rejected reply.
+  const attempted = useRef<string | null>(null);
   const sendReply = useCallback(
     async (status: Exclude<ResponseStatus, 'none'>, needType: NeedType | null) => {
       if (!openAlert || !household) return;
       setSending(true);
       setSendError(null);
-      setSuccessNotice(null);
 
       try {
         if (!isEffectivelyOnline) {
@@ -200,7 +201,7 @@ export function ResidentHomePage() {
         setPendingReply(null);
         setActiveResponse(updated);
         setShowHelpPicker(false);
-        setSuccessNotice(t.replyUpdatedBanner);
+        notify(t.replyUpdatedBanner);
         bumpData();
       } catch (err) {
         const errMsg = err instanceof Error ? err.message : 'Network error';
@@ -211,18 +212,28 @@ export function ResidentHomePage() {
           needType: status === 'need_help' ? needType : null,
           lastError: errMsg,
         });
+        if (!saved) {
+          setPendingReply(null);
+          setSendError(t.sendFailedTitle);
+          notify(t.sendFailedTitle, 'error');
+          return;
+        }
+        attempted.current = isEffectivelyOnline ? saved.queuedAt : null;
         setPendingReply(saved);
-        setSendError(errMsg);
+
+        notify(t.replySavedLocallyTitle, 'warning');
         setShowHelpPicker(false);
       } finally {
         setSending(false);
       }
     },
-    [openAlert, household, isEffectivelyOnline, t.replyUpdatedBanner, bumpData],
+    [openAlert, household, isEffectivelyOnline, t.replyUpdatedBanner, t.replySavedLocallyTitle, t.sendFailedTitle, notify, bumpData],
   );
 
   useEffect(() => {
-    if (isEffectivelyOnline && pendingReply && openAlert && household && !sending) {
+    if (!isEffectivelyOnline) attempted.current = null;
+    if (isEffectivelyOnline && pendingReply && openAlert && household && !sending && attempted.current !== pendingReply.queuedAt) {
+      attempted.current = pendingReply.queuedAt;
       void sendReply(pendingReply.status, pendingReply.needType);
     }
   }, [isEffectivelyOnline, pendingReply, openAlert, household, sending, sendReply]);
@@ -230,14 +241,13 @@ export function ResidentHomePage() {
   const handleNomination = async (targetHouseholdId: string, accept: boolean) => {
     if (!profile) return;
     setBuddyBusyId(targetHouseholdId);
-    setBuddyMessage(null);
     try {
       await api.respondBuddyNomination(profile.id, targetHouseholdId, accept);
-      setBuddyMessage(accept ? t.buddyAcceptedNotice : t.buddyDeclinedNotice);
+      notify(accept ? t.buddyAcceptedNotice : t.buddyDeclinedNotice);
       bumpData();
       await loadData();
     } catch (err) {
-      setBuddyMessage(err instanceof Error ? err.message : 'Could not update invitation.');
+      notify(t.actionFailed, 'error');
     } finally {
       setBuddyBusyId(null);
     }
@@ -248,8 +258,13 @@ export function ResidentHomePage() {
     status: Exclude<ResponseStatus, 'none'>,
   ) => {
     if (!profile) return;
+    const action = status === 'safe' ? t.buddyReportSafe : t.buddyReportHelp;
+    if (!(await confirm({
+      title: t.buddySectionTitle,
+      body: req.household_name + ' · ' + action + '\n' + t.buddySafetyNotice,
+      action,
+    }))) return;
     setBuddyBusyId(`${req.alert_id}:${req.household_id}`);
-    setBuddyMessage(null);
     try {
       await api.submitBuddyReport({
         userId: profile.id,
@@ -258,11 +273,11 @@ export function ResidentHomePage() {
         status,
         needType: null,
       });
-      setBuddyMessage(t.buddyReportRecorded(req.household_name));
+      notify(t.buddyReportRecorded(req.household_name));
       bumpData();
       await loadData();
     } catch (err) {
-      setBuddyMessage(err instanceof Error ? err.message : 'Could not send buddy report.');
+      notify(t.actionFailed, 'error');
     } finally {
       setBuddyBusyId(null);
     }
@@ -359,6 +374,11 @@ export function ResidentHomePage() {
         </div>
       )}
 
+      {sendError && (
+        <p role="alert" className="rounded-xl border border-danger-border bg-danger-soft p-4 text-sm font-semibold text-danger-hover">
+          {sendError}. {t.sendFailedBody}
+        </p>
+      )}
       {pendingReply && (
         <div role="alert" className="animate-slide-up rounded-2xl border-2 border-warn-border bg-warn-soft p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -387,7 +407,6 @@ export function ResidentHomePage() {
                 <p className="mt-1 font-mono text-[11px] text-warn tabular-nums">
                   {new Date(pendingReply.queuedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   {' · '}{t.attemptLabel} {pendingReply.attempts}
-                  {sendError ? ` · ${sendError}` : ''}
                 </p>
               </div>
             </div>
@@ -401,13 +420,6 @@ export function ResidentHomePage() {
               <span>{t.retryNow}</span>
             </button>
           </div>
-        </div>
-      )}
-
-      {successNotice && !pendingReply && (
-        <div role="status" className="animate-slide-up flex items-center gap-2 rounded-xl border border-safe-border bg-safe-soft px-4 py-3 text-sm font-semibold text-safe">
-          <CheckCircle2 className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
-          <span>{successNotice}</span>
         </div>
       )}
 
@@ -716,12 +728,6 @@ export function ResidentHomePage() {
               <PhoneCall className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-700" aria-hidden="true" />
               <span>{t.buddySafetyNotice}</span>
             </div>
-
-            {buddyMessage && (
-              <p role="status" className="rounded-lg border border-safe-border bg-safe-soft px-3 py-2 text-xs font-semibold text-safe">
-                {buddyMessage}
-              </p>
-            )}
 
             {pendingNominations.map((nom) => (
               <div key={nom.household_id} className="space-y-2 rounded-xl border border-line bg-canvas p-3">

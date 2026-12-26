@@ -9,7 +9,7 @@
 [![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres_%2B_RLS_%2B_Realtime-0F5C5E?style=for-the-badge&logo=supabase&logoColor=3ECF8E)](https://supabase.com/)
-[![Vitest](https://img.shields.io/badge/Tests-13_Passing-16A34A?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Tests-15_Passing-16A34A?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://safestep-tau.vercel.app)
 
 </div>
@@ -68,6 +68,12 @@ SafeStep uses the same API in both modes. In local demo mode, select a demo acco
 | Household Profile (`/household`) | Manage area, language (`en` / `si` / `ta`), support needs, same-area buddy nomination, mandatory unticked consent checkbox, and cascade delete. | Resident |
 | Officer Dashboard (`/officer`) | Issue and close alerts, monitor live counts (`Need help`, `No response`, `Safe`, `% Accounted`), inspect the ranked priority list, mark follow-ups, record phone/visit replies, register households without smartphones, and view closed alert summaries. | Officer |
 | Simulated SMS Log (`/sms-log`) | Filter and inspect localized alert messages logged atomically when each alert is created. | Resident (own) / Officer (assigned areas) |
+
+## Confirmations and feedback
+
+SafeStep confirms sign-in and sign-out, and prompts new residents to check their email when verification is required. Users can cancel sign-out, demo resets, alert dispatch and buddy reports before they take effect.
+
+Resident replies remain one tap. A saved offline reply stays marked **Not sent yet** until the server accepts it. If the browser cannot store the reply, SafeStep asks the resident to try again.
 
 ## Standout Features
 
@@ -184,7 +190,7 @@ Open `http://localhost:5173`. Without `.env.local`, SafeStep launches directly i
 ### Quality Checks
 
 ```bash
-npm test          # Vitest suite (13 tests across 3 files)
+npm test          # Vitest suite (15 tests across 4 files)
 npm run typecheck # TypeScript strict check
 npm run build     # Type-check + Vite production bundle
 ```

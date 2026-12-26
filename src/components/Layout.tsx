@@ -1,3 +1,4 @@
+import { useFeedback } from './Feedback';
 import React, { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
@@ -23,6 +24,7 @@ const LANG_OPTIONS: Array<{ code: AppLanguage; short: string; label: string }> =
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const { notify, confirm } = useFeedback();
   const {
     profile,
     mode,
@@ -30,12 +32,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
     language,
     setLanguage,
     signOut,
+    refreshSession,
     bumpData,
     simulatedOffline,
     setSimulatedOffline,
     isEffectivelyOnline,
   } = useApp();
-  const [resetDone, setResetDone] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -82,11 +85,38 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return t.pageResidentAlerts;
   })();
 
-  const handleResetDemo = () => {
-    resetDemoDatabase();
-    bumpData();
-    setResetDone(true);
-    window.setTimeout(() => setResetDone(false), 2600);
+  const handleSignOut = async () => {
+    if (signingOut || !(await confirm({
+      title: t.signOut,
+      body: t.signOutPrompt,
+      action: t.signOut,
+    }))) return;
+    setSigningOut(true);
+    try {
+      await signOut();
+      notify(t.signedOut);
+    } catch {
+      notify(t.actionFailed, 'error');
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
+  const handleResetDemo = async () => {
+    if (!(await confirm({
+      title: t.resetData,
+      body: t.resetPrompt,
+      action: t.resetData,
+      destructive: true,
+    }))) return;
+    try {
+      resetDemoDatabase();
+      await refreshSession();
+      bumpData();
+      notify(t.dataResetDone);
+    } catch {
+      notify(t.actionFailed, 'error');
+    }
   };
 
   const initials = (profile?.full_name || profile?.email || 'SS')
@@ -210,7 +240,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     className="flex w-full items-center gap-2 rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-xs font-semibold text-teal-50 hover:border-white/40 hover:text-white"
                   >
                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{resetDone ? t.dataResetDone : t.resetData}</span>
+                    <span>{t.resetData}</span>
                   </button>
                 </div>
               )}
@@ -233,7 +263,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </div>
               <button
                 type="button"
-                onClick={() => void signOut()}
+                disabled={signingOut}
+                onClick={handleSignOut}
                 aria-label={t.signOut}
                 title={t.signOut}
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-teal-100/80 transition-colors hover:bg-white/10 hover:text-rose-200"
@@ -312,7 +343,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {profile && (
               <button
                 type="button"
-                onClick={() => void signOut()}
+                disabled={signingOut}
+                onClick={handleSignOut}
                 aria-label={t.signOut}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink lg:hidden"
               >
