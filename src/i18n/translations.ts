@@ -308,14 +308,14 @@ const en: Translations = {
   phoneOptional: 'Phone number (optional)',
 
   authWelcomeTitle: 'Sign in to SafeStep',
-  authWelcomeSubtitle: 'Access live alerts for your area or manage household responses.',
+  authWelcomeSubtitle: 'Check local alerts or manage household responses.',
   authSignupTitle: 'Create resident account',
   authSignupSubtitle: 'Register once to receive alerts and protect your household.',
-  authSecurityNote: 'Public sign-up creates resident accounts only. Protected by Row Level Security.',
+  authSecurityNote: 'Sign up as a resident. Officers sign in with an assigned account.',
   authPlatformLabel: 'SafeStep Platform',
-  authHeroTitle: 'Turn every alert into a verified response.',
+  authHeroTitle: 'Know who’s safe. See who needs help.',
   authHeroBody:
-    'Clear flood and landslide actions for residents in English, Sinhala, and Tamil. Transparent priority ranking and accountability for duty officers.',
+    'Practice responding to floods and landslides. Households can check in or request help, and officers can see who still needs a call.',
   authPreviewQueueTitle: 'Live Priority Queue',
   authPreviewSynced: 'Synced',
   authPreviewNeedHelp: 'Need help · Medical · Elderly',
@@ -329,7 +329,7 @@ const en: Translations = {
   authFeatureBuddyBody: 'Neighbours see only the household name once the reply window expires.',
   authFeatureOfflineTitle: 'Offline Saved Reply',
   authFeatureOfflineBody: 'Failed replies stay queued locally and auto-send on reconnect without duplicates.',
-  authQuickAccess: 'Quick Access Accounts',
+  authQuickAccess: 'Try a demo account',
   authShowPassword: 'Show password',
   authHidePassword: 'Hide password',
 

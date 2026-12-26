@@ -162,7 +162,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       onClick={() => setLanguage(opt.code)}
                       aria-label={opt.label}
                       aria-pressed={language === opt.code}
-                      className={`min-h-[30px] rounded-md text-xs font-bold transition-all ${
+                      className={`min-h-10 rounded-md text-xs font-bold transition-all ${
                         language === opt.code
                           ? 'bg-surface text-obsidian shadow-xs'
                           : 'text-ink-subtle hover:text-ink'
@@ -217,7 +217,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <div className="border-t border-line p-3">
             <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-canvas p-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-obsidian text-[11px] font-bold text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-obsidian text-[11px] font-bold text-white">
                   {initials || 'U'}
                 </div>
                 <div className="min-w-0 leading-tight">
@@ -232,7 +232,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 onClick={() => void signOut()}
                 aria-label={t.signOut}
                 title={t.signOut}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-subtle transition-colors hover:bg-surface hover:text-danger"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-subtle transition-colors hover:bg-surface hover:text-danger"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -294,7 +294,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   onClick={() => setLanguage(opt.code)}
                   aria-label={opt.label}
                   aria-pressed={language === opt.code}
-                  className={`min-h-[28px] min-w-[28px] rounded-md px-1.5 text-[11px] font-bold transition-all ${
+                  className={`min-h-10 min-w-9 rounded-md px-1.5 text-[11px] font-bold transition-all ${
                     language === opt.code
                       ? 'bg-surface text-obsidian shadow-xs'
                       : 'text-ink-subtle hover:text-ink'
@@ -310,7 +310,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => void signOut()}
                 aria-label={t.signOut}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink lg:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink lg:hidden"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -349,7 +349,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 {({ isActive }) => (
                   <>
                     <span
-                      className={`flex h-7 w-12 items-center justify-center rounded-full transition-all ${
+                      className={`flex h-9 w-12 items-center justify-center rounded-full transition-all ${
                         isActive ? 'bg-obsidian text-white shadow-xs' : 'bg-transparent'
                       }`}
                     >

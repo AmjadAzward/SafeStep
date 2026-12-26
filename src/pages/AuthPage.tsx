@@ -4,9 +4,7 @@ import {
   AlertTriangle,
   ArrowRight,
   BellRing,
-  CheckCircle2,
   ClipboardCheck,
-  Clock,
   Eye,
   EyeOff,
   Globe,
@@ -15,7 +13,6 @@ import {
   Phone,
   User,
   Users,
-  WifiOff,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { DEMO_ACCOUNTS } from '../lib/api';
@@ -84,33 +81,15 @@ export function AuthPage() {
   };
 
   return (
-    <div className="grid min-h-dvh w-full grid-cols-1 lg:grid-cols-12">
-      {/* Right on mobile (sign-in first), Right column on desktop */}
-      <section className="relative order-1 flex flex-col justify-between gap-3 overflow-hidden bg-canvas px-5 py-5 sm:px-8 lg:order-2 lg:col-span-5 lg:gap-2.5 lg:px-9 lg:py-4">
-        {/* Subtle ambient backdrop matching dark stage */}
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-teal-400/12 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-indigo-400/8 blur-3xl"
-          aria-hidden="true"
-        />
-        <div className="dot-grid-light pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-
-        {/* Top micro-bar */}
-        <div className="relative flex items-center justify-between gap-2">
+    <div className="grid min-h-dvh bg-white lg:grid-cols-2">
+      <section className="flex min-w-0 flex-col gap-8 px-5 py-6 sm:px-12 lg:order-2">
+        <div className="flex items-center justify-between gap-2 lg:justify-end">
           <div className="flex items-center gap-2 lg:hidden">
             <BrandMark size="sm" />
             <span className="font-display text-lg font-extrabold tracking-tight text-obsidian">
               SafeStep
             </span>
           </div>
-          <span className="hidden items-center gap-2 rounded-full border border-line bg-white/85 px-3 py-1 text-[11px] font-semibold text-ink-muted shadow-[var(--shadow-xs)] backdrop-blur-sm lg:inline-flex">
-            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
-            {t.authPlatformLabel}
-          </span>
-
           <div
             className="inline-flex items-center gap-1 rounded-full border border-line bg-white/85 p-1 shadow-[var(--shadow-xs)] backdrop-blur-sm"
             role="group"
@@ -130,7 +109,7 @@ export function AuthPage() {
                 onClick={() => setLanguage(opt.code)}
                 aria-label={opt.label}
                 aria-pressed={language === opt.code}
-                className={`min-h-[26px] min-w-[28px] rounded-full px-2 text-[11px] font-bold transition-all ${
+                className={`min-h-9 min-w-9 rounded-full px-2 text-[11px] font-bold transition-all ${
                   language === opt.code
                     ? 'bg-obsidian text-white shadow-xs'
                     : 'text-ink-subtle hover:bg-surface-subtle hover:text-ink'
@@ -142,22 +121,21 @@ export function AuthPage() {
           </div>
         </div>
 
-        {/* Auth Card Container */}
-        <div className="relative mx-auto w-full max-w-[420px]">
-          <div className="rounded-[24px] border border-line/90 bg-white/95 p-5 shadow-[0_24px_60px_-28px_rgba(10,15,28,0.18),0_2px_8px_rgba(10,15,28,0.03)] backdrop-blur-md sm:p-5">
-            <div className="mb-3.5 space-y-1">
+        <div className="mx-auto my-auto w-full max-w-[420px]">
+          <div>
+            <div className="mb-6 space-y-1">
               <h1
                 className={`font-display font-extrabold tracking-tight text-obsidian ${
                   isIndic
-                    ? 'text-[19px] leading-snug sm:text-[21px]'
-                    : 'text-[23px] leading-tight sm:text-[25px]'
+                    ? 'text-2xl leading-snug'
+                    : 'text-3xl leading-tight sm:text-4xl'
                 }`}
               >
                 {tab === 'signin' ? t.authWelcomeTitle : t.authSignupTitle}
               </h1>
               <p
                 className={`text-ink-muted ${
-                  isIndic ? 'text-[12px] leading-snug' : 'text-[13px] leading-relaxed'
+                  isIndic ? 'text-[13px] leading-snug' : 'text-sm leading-relaxed'
                 }`}
               >
                 {tab === 'signin' ? t.authWelcomeSubtitle : t.authSignupSubtitle}
@@ -165,7 +143,7 @@ export function AuthPage() {
             </div>
 
             {/* Smooth Sliding Segmented Control */}
-            <div className="relative mb-3.5 grid grid-cols-2 rounded-xl border border-line bg-canvas p-1">
+            <div className="relative mb-6 grid grid-cols-2 rounded-xl border border-line bg-canvas p-1">
               <span
                 aria-hidden="true"
                 className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-surface shadow-[0_1px_3px_rgba(10,15,28,0.08),0_1px_2px_rgba(10,15,28,0.04)] ring-1 ring-black/[0.04] transition-transform duration-200 ease-out ${
@@ -174,24 +152,30 @@ export function AuthPage() {
               />
               <button
                 type="button"
+                aria-pressed={tab === 'signin'}
+                disabled={submitting}
                 onClick={() => {
+                  setShowPassword(false);
                   setTab('signin');
                   setError(null);
                 }}
-                className={`relative z-10 min-h-[34px] rounded-lg font-bold transition-colors focus-visible:outline-offset-[-2px] ${
-                  isIndic ? 'text-[12px]' : 'text-[13px]'
+                className={`relative z-10 min-h-10 rounded-lg font-bold transition-colors focus-visible:outline-offset-[-2px] ${
+                  isIndic ? 'text-[13px]' : 'text-sm'
                 } ${tab === 'signin' ? 'text-obsidian' : 'text-ink-muted hover:text-ink'}`}
               >
                 {t.signIn}
               </button>
               <button
                 type="button"
+                aria-pressed={tab === 'signup'}
+                disabled={submitting}
                 onClick={() => {
+                  setShowPassword(false);
                   setTab('signup');
                   setError(null);
                 }}
-                className={`relative z-10 min-h-[34px] rounded-lg font-bold transition-colors focus-visible:outline-offset-[-2px] ${
-                  isIndic ? 'text-[12px]' : 'text-[13px]'
+                className={`relative z-10 min-h-10 rounded-lg font-bold transition-colors focus-visible:outline-offset-[-2px] ${
+                  isIndic ? 'text-[13px]' : 'text-sm'
                 } ${tab === 'signup' ? 'text-obsidian' : 'text-ink-muted hover:text-ink'}`}
               >
                 {t.signUpTab}
@@ -208,13 +192,13 @@ export function AuthPage() {
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-2.5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               {tab === 'signup' && (
                 <>
                   <div className="group">
                     <label
                       htmlFor="auth-fullname"
-                      className={`mb-1 block font-semibold text-ink ${isIndic ? 'text-[11.5px]' : 'text-[12px]'}`}
+                      className={`mb-2 block font-semibold text-ink ${isIndic ? 'text-[13px]' : 'text-[13px]'}`}
                     >
                       {t.fullName}
                     </label>
@@ -225,19 +209,19 @@ export function AuthPage() {
                       />
                       <input
                         id="auth-fullname"
-                        type="text"
+                        type="text" autoComplete="name"
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Kasun Perera"
-                        className="input-modern h-10.5 w-full rounded-xl pl-10 pr-3.5 text-sm placeholder:text-ink-subtle/80"
+                        className="input-modern h-12 w-full rounded-xl pl-10 pr-3.5 text-sm placeholder:text-ink-subtle/80"
                       />
                     </div>
                   </div>
                   <div className="group">
                     <label
                       htmlFor="auth-phone"
-                      className={`mb-1 block font-semibold text-ink ${isIndic ? 'text-[11.5px]' : 'text-[12px]'}`}
+                      className={`mb-2 block font-semibold text-ink ${isIndic ? 'text-[13px]' : 'text-[13px]'}`}
                     >
                       {t.phoneOptional}
                     </label>
@@ -248,11 +232,11 @@ export function AuthPage() {
                       />
                       <input
                         id="auth-phone"
-                        type="tel"
+                        type="tel" autoComplete="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+94 77 123 4567"
-                        className="input-modern h-10.5 w-full rounded-xl pl-10 pr-3.5 text-sm placeholder:text-ink-subtle/80"
+                        className="input-modern h-12 w-full rounded-xl pl-10 pr-3.5 text-sm placeholder:text-ink-subtle/80"
                       />
                     </div>
                   </div>
@@ -262,7 +246,7 @@ export function AuthPage() {
               <div className="group">
                 <label
                   htmlFor="auth-email"
-                  className={`mb-1 block font-semibold text-ink ${isIndic ? 'text-[11.5px]' : 'text-[12px]'}`}
+                  className={`mb-2 block font-semibold text-ink ${isIndic ? 'text-[13px]' : 'text-[13px]'}`}
                 >
                   {t.email}
                 </label>
@@ -279,7 +263,7 @@ export function AuthPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@example.com"
-                    className="input-modern h-10.5 w-full rounded-xl pl-10 pr-3.5 text-sm placeholder:text-ink-subtle/80"
+                    className="input-modern h-12 w-full rounded-xl pl-10 pr-3.5 text-sm placeholder:text-ink-subtle/80"
                   />
                 </div>
               </div>
@@ -287,7 +271,7 @@ export function AuthPage() {
               <div className="group">
                 <label
                   htmlFor="auth-password"
-                  className={`mb-1 block font-semibold text-ink ${isIndic ? 'text-[11.5px]' : 'text-[12px]'}`}
+                  className={`mb-2 block font-semibold text-ink ${isIndic ? 'text-[13px]' : 'text-[13px]'}`}
                 >
                   {t.password}
                 </label>
@@ -305,13 +289,13 @@ export function AuthPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder={t.passwordPlaceholder}
-                    className="input-modern h-10.5 w-full rounded-xl pl-10 pr-10 text-sm placeholder:text-ink-subtle/80"
+                    className="input-modern h-12 w-full rounded-xl pl-10 pr-12 text-sm placeholder:text-ink-subtle/80"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? t.authHidePassword : t.authShowPassword}
-                    className="absolute right-1.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-ink-subtle transition-colors hover:bg-surface-subtle hover:text-ink"
+                    className="absolute right-0.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-ink-subtle transition-colors hover:bg-surface-subtle hover:text-ink"
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
@@ -321,8 +305,8 @@ export function AuthPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className={`group press-scale mt-1 flex h-10.5 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-[#172235] to-obsidian px-4 font-bold text-white shadow-[0_8px_20px_-6px_rgba(10,15,28,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] transition-all hover:from-[#1d2b42] hover:to-[#0d1424] hover:shadow-[0_12px_24px_-6px_rgba(10,15,28,0.52),inset_0_1px_0_rgba(255,255,255,0.18)] disabled:opacity-60 ${
-                  isIndic ? 'text-[13px]' : 'text-sm'
+                className={`group press-scale mt-1 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-hover px-4 font-bold text-white shadow-sm transition-colors hover:bg-teal-900 disabled:opacity-60 ${
+                  isIndic ? 'text-sm' : 'text-sm'
                 }`}
               >
                 <span>{submitting ? t.loading : tab === 'signin' ? t.signIn : t.signUp}</span>
@@ -335,7 +319,7 @@ export function AuthPage() {
 
             {/* Local Demo Quick Access (shown only when Supabase env vars are unset) */}
             {mode === 'demo' && (
-              <div className="mt-3.5 space-y-1.5 border-t border-line pt-3">
+              <div className="mt-6 space-y-2 border-t border-line pt-3">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-ink-subtle">
                   {t.authQuickAccess}
                 </p>
@@ -360,7 +344,7 @@ export function AuthPage() {
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                         </div>
                         <div className="min-w-0 flex items-center gap-1.5">
-                          <span className="truncate text-[12px] font-bold text-ink">{acct.label}</span>
+                          <span className="text-[13px] font-bold text-ink">{acct.label}</span>
                           <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-bold uppercase ${style.pill}`}>
                             {style.badge}
                           </span>
@@ -378,116 +362,31 @@ export function AuthPage() {
           </div>
         </div>
 
-        <div className="relative flex justify-center">
-          <p
-            className={`inline-flex items-center gap-2 rounded-full border border-line/90 bg-white/80 px-3.5 py-1 text-center font-medium text-ink-subtle shadow-[var(--shadow-xs)] backdrop-blur-sm ${
-              isIndic ? 'text-[10.5px] leading-snug' : 'text-[11px]'
-            }`}
-          >
-            <Lock className="h-3 w-3 shrink-0 text-brand" aria-hidden="true" />
-            <span>{t.authSecurityNote}</span>
-          </p>
-        </div>
+        <p className="mx-auto flex max-w-sm items-center gap-2 text-xs leading-relaxed text-ink-muted">
+          <Lock className="size-4 shrink-0 text-brand-hover" aria-hidden="true" />
+          {t.authSecurityNote}
+        </p>
       </section>
 
-      {/* Left Architectural Product Showcase Stage */}
-      <section className="stage-dark relative order-2 flex flex-col gap-7 overflow-hidden px-6 py-8 text-white sm:px-10 lg:order-1 lg:col-span-7 lg:gap-6 lg:px-12 lg:py-8">
-        <div className="dot-grid-dark pointer-events-none absolute inset-0" aria-hidden="true" />
-
-        {/* Brand Lockup */}
-        <div className="relative flex shrink-0 items-center gap-3">
-          <BrandMark size="md" />
-          <div className="leading-tight">
-            <p className="font-display text-lg font-extrabold tracking-tight text-white">
-              SafeStep
-            </p>
-            <p className={`mt-0.5 font-medium text-slate-400 ${isIndic ? 'text-[11px]' : 'text-xs'}`}>
-              {t.brandSubtitle}
-            </p>
+      <section className="flex min-w-0 flex-col bg-[#073b42] text-white">
+        <div className="flex flex-1 flex-col px-6 pt-10 sm:px-12 xl:px-18">
+          <div className="hidden items-center gap-3 font-display text-2xl font-extrabold tracking-tight lg:flex">
+            <BrandMark /> SafeStep
           </div>
-        </div>
-
-        {/* Hero Headline & Floating Product Bento */}
-        <div className="relative flex max-w-2xl flex-1 flex-col justify-center space-y-5 lg:space-y-6">
-          <div className="space-y-2.5 lg:space-y-3">
-            <h2
-              className={`font-display font-extrabold tracking-tight text-white ${
-                isIndic
-                  ? 'text-[24px] leading-[1.28] sm:text-[28px] lg:text-[30px] xl:text-[34px]'
-                  : 'text-3xl leading-[1.08] sm:text-[38px] lg:text-[40px] xl:text-[44px]'
-              }`}
-            >
+          <div className="my-auto max-w-xl pt-10">
+            <p className="mb-5 flex items-center gap-2 text-sm font-semibold text-teal-200">
+              <BellRing className="size-4" aria-hidden="true" />
+              {t.authPlatformLabel}
+            </p>
+            <h2 className={isIndic
+              ? 'text-3xl font-bold leading-snug xl:text-4xl'
+              : 'text-balance text-4xl font-extrabold leading-[1.06] tracking-[-0.04em] lg:text-[clamp(2.5rem,4vw,4.5rem)]'}>
               {t.authHeroTitle}
             </h2>
-            <p
-              className={`text-slate-300 ${
-                isIndic
-                  ? 'text-[12.5px] leading-relaxed lg:text-[13px]'
-                  : 'text-[14px] leading-relaxed lg:text-[14.5px]'
-              }`}
-            >
-              {t.authHeroBody}
-            </p>
-          </div>
-
-          {/* Floating Modern Bento Preview Cards */}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:gap-3">
-            <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-3.5 backdrop-blur-md sm:col-span-2">
-              <div className="mb-2.5 flex items-center justify-between">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-teal-300">
-                  {t.authPreviewQueueTitle}
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-emerald-300">
-                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  {t.authPreviewSynced}
-                </span>
-              </div>
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-400/20 bg-rose-500/15 px-3 py-1.5 text-[11.5px]">
-                  <span className="flex min-w-0 items-center gap-2 font-semibold text-rose-100">
-                    <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-rose-300" />
-                    <span className="truncate">{t.authPreviewNeedHelp}</span>
-                  </span>
-                  <span className="shrink-0 font-mono text-[11px] font-bold text-rose-200 tabular-nums">{t.authPreviewNeedHelpSub}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-400/20 bg-amber-500/15 px-3 py-1.5 text-[11.5px]">
-                  <span className="flex min-w-0 items-center gap-2 font-semibold text-amber-100">
-                    <Clock className="h-3.5 w-3.5 shrink-0 text-amber-300" />
-                    <span className="truncate">{t.authPreviewNoResponse}</span>
-                  </span>
-                  <span className="shrink-0 font-mono text-[11px] font-bold text-amber-200 tabular-nums">{t.authPreviewNoResponseSub}</span>
-                </div>
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-400/20 bg-emerald-500/12 px-3 py-1.5 text-[11.5px]">
-                  <span className="flex min-w-0 items-center gap-2 font-semibold text-emerald-100">
-                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-300" />
-                    <span className="truncate">{t.authPreviewSafe}</span>
-                  </span>
-                  <span className="shrink-0 font-mono text-[10px] font-bold uppercase text-emerald-200">{t.authPreviewLast}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-sm">
-              <Users className="mb-1.5 h-4 w-4 text-indigo-300" aria-hidden="true" />
-              <p className={`font-display font-bold text-white ${isIndic ? 'text-[12.5px] leading-snug' : 'text-[13px]'}`}>
-                {t.authFeatureBuddyTitle}
-              </p>
-              <p className={`mt-1 text-slate-400 ${isIndic ? 'text-[11px] leading-snug' : 'text-[11.5px] leading-relaxed'}`}>
-                {t.authFeatureBuddyBody}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur-sm">
-              <WifiOff className="mb-1.5 h-4 w-4 text-amber-300" aria-hidden="true" />
-              <p className={`font-display font-bold text-white ${isIndic ? 'text-[12.5px] leading-snug' : 'text-[13px]'}`}>
-                {t.authFeatureOfflineTitle}
-              </p>
-              <p className={`mt-1 text-slate-400 ${isIndic ? 'text-[11px] leading-snug' : 'text-[11.5px] leading-relaxed'}`}>
-                {t.authFeatureOfflineBody}
-              </p>
-            </div>
+            <p className="mt-5 max-w-md leading-relaxed text-teal-50/85">{t.authHeroBody}</p>
           </div>
         </div>
+        <img src="/valley.svg" alt="" width="800" height="460" className="w-full" />
       </section>
     </div>
   );
